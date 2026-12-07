@@ -77,7 +77,8 @@ ordinary/observer byte identity and independent ARM2 instruction audits.
 
 The opt-in `ArcLibreDesktopDefaults` changes only the kernel's CMOS-reset
 configuration: one floppy, zero assumed hard drives, Drive 0, NoBoot, Desktop
-language 10 and Wimp mode 12. The real reset machinery still controls when
+language 10 and WimpMode Auto (mode 12 on a standard monitor, 27 on VGA or
+multisync, as RISC OS 3.11 chooses). The real reset machinery still controls when
 these defaults apply. Valid saved configurations are respected; an existing
 machine configured to boot an absent drive still needs its settings changed
 or a Delete power-on reset. MacArch already sets attached ST506 drive counts.

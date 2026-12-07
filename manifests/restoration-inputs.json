@@ -804,7 +804,7 @@
       "revision": "3da129d209b2c78d19f6c28d9a8f15cd6f1c3bfc",
       "upstream_path": "s/NewReset",
       "upstream_sha256": "7938662542c8ace007a02b981470a3399b06e7f49b55778b39e0c69aaab55c40",
-      "sha256": "58f8e934dde15b84cca125d317d8d746d17ce0fce7f267862d92418af2f71f25"
+      "sha256": "495568970847fc18a921f8ada857eb3072ea6e9302d5eab47c380e2d68275b15"
     },
     {
       "component": "Kernel",

@@ -103,7 +103,8 @@ by_model={m:[x for x in results if x['model']==m] for m,_ in MODELS}
 by_monitor={mon:[x for x in monitors if x['monitor']==mon] for mon in ['standard','multisync','vga']}
 same(*by_model.values(),*by_monitor.values())
 assert [by_monitor[m][0]['monitor_type'] for m in ['standard','multisync','vga']]==['MONITOR 0','MONITOR 1','MONITOR 3'],by_monitor
-assert [by_monitor[m][0]['pixel_clock_select'] for m in ['standard','multisync','vga']]==[0,0,1],by_monitor
+# WimpMode Auto, as 3.11: mode 12 (24 MHz) on a standard monitor, mode 27 (25.175 MHz) on multisync and VGA.
+assert [by_monitor[m][0]['pixel_clock_select'] for m in ['standard','multisync','vga']]==[0,1,1],by_monitor
 obs=dict(models={m:v[0] for m,v in by_model.items()},monitors={m:v[0] for m,v in by_monitor.items()})
 (out/'observations.json').write_text(json.dumps(obs,indent=2)+'\n')
 probe_exit(out,root/'arclibre.rom',obs,'New I/O')

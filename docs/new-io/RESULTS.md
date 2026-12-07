@@ -40,7 +40,7 @@ IDE) and A3020 (ARM250, IDE), and types at the F12 command line:
 | IDE (A5000, A3020) | catalogues a host-built ADFS hard disc and copies a file each way; both checked on the host |
 | Serial | `OS_SerialOp` 9600 baud sets the UART's divisor latch to 12 (1.8432 MHz / 16 / 9600), from MacArch's trace of 82C711 writes |
 | Parallel | a byte for the printer reaches the 82C711's data port, strobed through its control port |
-| Monitor (A5000) | the ID lines read as monitor types 0, 1 and 3 for standard, multisync and VGA; on VGA the 25.175 MHz pixel clock is selected |
+| Monitor (A5000) | the ID lines read as monitor types 0, 1 and 3 for standard, multisync and VGA; after a CMOS reset the desktop starts in mode 12 on standard and mode 27, on the 25.175 MHz pixel clock, on multisync and VGA, as RISC OS 3.11 does |
 
 The negative control is the frozen baseline ROM (`HasIOEB` false) on the same
 A5000: its ADFS drives the absent 1772, never touches the 82C711, and

@@ -1,6 +1,6 @@
 # Status
 
-ArcLibre 0.9.1. The exact ROMs, disc and test reports of the current release
+ArcLibre 0.10.0. The exact ROMs, disc and test reports of the current release
 are recorded in [manifests/arclibre-desktop-release.json](../manifests/arclibre-desktop-release.json)
 and summarised in [the integration record](archimedes-desktop/reports/integration.json).
 

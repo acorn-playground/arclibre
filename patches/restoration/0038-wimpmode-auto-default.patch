@@ -1,0 +1,15 @@
+--- a/src/Kernel/s/NewReset
++++ b/src/Kernel/s/NewReset
+@@ -1053,8 +1053,10 @@
+                               ;                                    tiled window background
+ 
+  [ :DEF: ArcLibreDesktopDefaults
+-        =       WimpModeCMOS,12        ; original VIDC 640x256, 16 colours
+-        =       SystemSpeedCMOS,(1:SHL:0):OR:(1:SHL:2):OR:(1:SHL:6) ; explicit mode
++        =       WimpModeCMOS,12        ; 640x256, 16 colours, used if WimpMode Auto is turned off
++        =       SystemSpeedCMOS,(1:SHL:0):OR:(1:SHL:2):OR:(1:SHL:4):OR:(1:SHL:6) ; WimpMode Auto, as 3.11:
++                              ; the monitor lead picks mode 12 on a standard monitor and 27 on
++                              ; VGA or multisync, which show mode 12 letterboxed (squashed)
+  |
+         =       SystemSpeedCMOS,(1:SHL:0):OR:(0:SHL:1):OR:(1:SHL:2):OR:(0:SHL:3):OR:(1:SHL:4):OR:(0:SHL:5):OR:(1:SHL:6):OR:(0:SHL:7)
+  ]
