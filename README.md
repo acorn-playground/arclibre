@@ -74,6 +74,12 @@ fail. [BUILD.md](BUILD.md) lists the tiers and the gates;
 
 ## Licensing and provenance
 
+This project is publicly distributed under the Apache License, version 2.0.
+
+James Randall, as copyright holder of his own contributions to ArcLibre, retains the right to distribute and license his original code under alternative terms, including incorporation into proprietary commercial products published under the Playable Things brand.
+
+Third-party components, including the RISC OS sources ArcLibre is built from, remain subject to their respective licences. This statement does not alter the rights granted to recipients under the Apache License.
+
 ArcLibre is distributed under the Apache License 2.0. The sources come from
 the public RISC OS source repositories at pinned revisions, each recorded with
 its upstream hash in `manifests/`. They are cited from the 4corn mirror of

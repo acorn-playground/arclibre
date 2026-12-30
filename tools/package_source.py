@@ -6,7 +6,7 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--arclibre',action='store_true')
 parser.add_argument('--output-dir',type=pathlib.Path,default=REPO/'dist')
 args=parser.parse_args()
-names=['Makefile','README.md','BUILD.md','CONTRIBUTING.md','LICENSING.md','.gitignore','.gitattributes','src','tools','tests','third_party','manifests','patches','licenses','docs']
+names=['Makefile','README.md','BUILD.md','CONTRIBUTING.md','CONTRIBUTOR_LICENSE_AGREEMENT.md','LICENSING.md','.gitignore','.gitattributes','src','tools','tests','third_party','manifests','patches','licenses','docs']
 files=[]
 for name in names:
  p=REPO/name
