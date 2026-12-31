@@ -25,7 +25,7 @@ which sources, how it was tested, and its limits.
 
 | Area | Results |
 |---|---|
-| Desktop and appearance | [startup](desktop-startup/RESULTS.md), [appearance and !Palette](archimedes-desktop/RESULTS.md), [actions](desktop-actions/RESULTS.md), [menus](menu-messages/RESULTS.md) |
+| Desktop and appearance | [startup](desktop-startup/RESULTS.md), [appearance](archimedes-desktop/RESULTS.md), [palette](palette/RESULTS.md), [actions](desktop-actions/RESULTS.md), [menus](menu-messages/RESULTS.md) |
 | Graphics and fonts | [renderers](renderers/RESULTS.md), [fonts](font-stack/RESULTS.md), [Wimp](wimp-stack/RESULTS.md), [SpriteUtils](spriteutils/RESULTS.md) |
 | Tasks | [multitasking](multitask/RESULTS.md), [TaskWindow and FilterManager](task-services/RESULTS.md), [FPEmulator](fpemulator/RESULTS.md) |
 | Applications | [Edit](desktop-apps/RESULTS.md), [Draw and Paint](graphics-apps/RESULTS.md), [editing workflows](graphics-apps/EDITING.md), [Calc](calc/RESULTS.md), [Configure](configure/RESULTS.md), [Chars, Help, Squash, Alarm](desktop-utilities/RESULTS.md) |

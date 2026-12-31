@@ -15,7 +15,7 @@ Base
         DCD Title-Base,Help-Base,0
         DCD 0,0,0,0                     ; no SWIs
 Title   DCB "!Configure",0
-Help    DCB "!Configure",9,9,"1.00 (ArcLibre, 27 Oct 2026)",0
+Help    DCB "!Configure",9,9,"2.00 (ArcLibre, 31 Dec 2026)",0
         ALIGN
 Init
         STMFD sp!,{r0,lr}

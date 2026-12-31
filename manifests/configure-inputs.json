@@ -5,9 +5,9 @@
     "revision": null,
     "repository": null,
     "origin": "new ArcLibre code",
-    "upstream_sha256": "fe3c1954b8704b7b6da471cedb4f3d554fda8377673fcabc75068b5b8ddde978",
-    "sha256": "fe3c1954b8704b7b6da471cedb4f3d554fda8377673fcabc75068b5b8ddde978",
-    "bytes": 22801
+    "upstream_sha256": "5a0c4dcd959dc3c942ea7b1e3e388b4066fad193f6caba92da587bd9803653b5",
+    "sha256": "5a0c4dcd959dc3c942ea7b1e3e388b4066fad193f6caba92da587bd9803653b5",
+    "bytes": 22805
   },
   {
     "component": "ArcConfigure",
@@ -15,8 +15,8 @@
     "revision": null,
     "repository": null,
     "origin": "new ArcLibre code",
-    "upstream_sha256": "d1e880deab8986b39a198d5d835d60c250d5c7e14e132fc71b3e53ca28e76ad1",
-    "sha256": "d1e880deab8986b39a198d5d835d60c250d5c7e14e132fc71b3e53ca28e76ad1",
+    "upstream_sha256": "615633b9fad593e2a4abaa96e4b2d48edec4f80c9a747a57239908891dcc5a0e",
+    "sha256": "615633b9fad593e2a4abaa96e4b2d48edec4f80c9a747a57239908891dcc5a0e",
     "bytes": 1434
   },
   {

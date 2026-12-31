@@ -62,15 +62,16 @@ because of them (`2b04994`, `6430f4d`).
 
 | Aspect | Source named in the repository |
 |---|---|
-| Windows | RISC OS 3 User Guide (3.10), Applications Guide ch. 5; "measured 3.11 screenshots" of the Configuration, Mouse, Keyboard, Screen and Window manager windows ([results](../configure/RESULTS.md)) |
-| Net window | The published 3.60 Configure's template, checked against the owner's 3.11 ROM ([network](../network/RESULTS.md)) |
-| CMOS encodings | The published 3.60 Configure source and the ROM's own modules |
+| Version 2.00 (31 December 2026): window | An original design by a separate AI agent, given only [a brief](../configure/BRIEF.md) and ArcLibre's settings code without its windows; it reported reading nothing else. The brief was written by an AI session that had seen version 1.00 |
+| Version 1.00 (up to 0.10.0): windows | RISC OS 3 User Guide (3.10), Applications Guide ch. 5; "measured 3.11 screenshots" of the Configuration, Mouse, Keyboard, Screen and Window manager windows ([results](../configure/RESULTS.md)) |
+| Version 1.00: Net window | The published 3.60 Configure's template, checked against the owner's 3.11 ROM ([network](../network/RESULTS.md)) |
+| CMOS encodings, both versions | The published 3.60 Configure source and the ROM's own modules |
 | Nine section icons | The published 3.60 Configure, Apache-2.0, unmodified images renamed `cfg_*` ([manifest](../../manifests/configure-inputs.json)) |
 | Other icons | The pinned Wimp sprites |
 
-The statement that !Configure uses "no Acorn code or templates" is right about
-what is in the module, but too broad about its sources: the Net window's layout
-follows Acorn's published 3.60 template, and the encodings follow its source.
+The statement that !Configure 1.00 used "no Acorn code or templates" is right about
+what was in the module, but too broad about its sources: the Net window's layout
+followed Acorn's published 3.60 template, and the encodings, still in use, follow its source.
 Both are Apache-2.0.
 
 **Not established:** which web sites the screenshots came from.
@@ -79,7 +80,8 @@ Both are Apache-2.0.
 
 | Aspect | Source named in the repository |
 |---|---|
-| Window and behaviour | RISC OS 3 User Guide (3.10), pp. 115–118; Programmer's Reference Manual vol. 3; "measured 3.11 screenshots" ([results](../archimedes-desktop/RESULTS.md)) |
+| Version 1.00 (31 December 2026): window and menu | An original design by a separate AI agent, given only [a brief](../palette/BRIEF.md) and ArcLibre's code without its window; it reported reading nothing else, and a vague general memory of the RISC OS palette program, which its [design notes](../palette/DESIGN.md) say how it avoided. The brief was written by an AI session that had seen version 0.10 |
+| Version 0.10 (up to 0.10.0): window and behaviour | RISC OS 3 User Guide (3.10), pp. 115–118; Programmer's Reference Manual vol. 3; "measured 3.11 screenshots" ([results](../archimedes-desktop/RESULTS.md)) |
 | Icon | `palette` in the pinned Wimp sprites |
 
 **Not established:** which web sites the screenshots came from.
@@ -247,7 +249,7 @@ listed with the basis recorded for it.
 
 ## The screenshots
 
-- **Measurement screenshots** (used for !Calc 1.00, !Configure and PaletteUtil):
+- **Measurement screenshots** (used for !Calc 1.00, !Configure 1.00 and PaletteUtil 0.10):
   the project owner took them from the Internet. Which sites, and where the
   images are now, is **not established**. None is in the repository. All 23 committed PNG files were looked at: 16 are
   ArcLibre captures, three are the ArcLibre icon, and the other four, since

@@ -33,8 +33,8 @@ Presence and bounded gates do not certify complete 3.11 compatibility.
 | !Calc | Not established (unpublished) | New ArcLibre `!Calc` 2.00, an original four-function design; not the original code or layout. |
 | !Chars | `Apps/Chars` @ `6360d0336eff` | Implemented from original BASIC/resources; Select/Shift, outline-font menu and task-close gates. |
 | !Help | `Apps/Help` @ `01f0e2d2ee06` | Implemented from original BASIC/resources; real Filer help exchange, Quit/restart and flat template. |
-| !Configure | Not established (3.11 unpublished; 3.60 C version ~105 KB) | New ArcLibre `!Configure` 1.00 reproducing the 3.1 Configuration window and eleven sections on original-machine CMOS settings, with Save/Load; Net shaded (no NetFS); not the original code. |
-| PaletteUtil | Not established (unpublished) | New ArcLibre `PaletteUtil` 0.10 reproducing the 3.1 window, menu, save/load and grey coupling; not the original code. |
+| !Configure | Not established (3.11 unpublished; 3.60 C version ~105 KB) | New ArcLibre `!Configure` 2.00: an original design for the original machines' CMOS settings, with Save/Load; not the original code or layout. |
+| PaletteUtil | Not established (unpublished) | New ArcLibre `PaletteUtil` 1.00: an original design with save/load and grey coupling; not the original code or layout. |
 
 ## Printing
 

@@ -563,7 +563,7 @@ if target=="!Configure" {
  func iconText(_ p:UInt32)->String {word(p+16)&0x100 != 0 ? text(word(p+20)):text(p+20)}
  func validation(_ p:UInt32)->String {word(p+16)&0x101==0x101 && Int32(bitPattern:word(p+24)) > 0 ? text(word(p+24)):""}
  func iconCentre(_ h:UInt32,_ p:UInt32)->(Int,Int) {(signed(h+field("w_wax0"))+(signed(p)+signed(p+8))/2-signed(h+field("w_scx")),signed(h+field("w_way1"))+(signed(p+4)+signed(p+12))/2-signed(h+field("w_scy")))}
- func icons(_ h:UInt32)->[UInt32] {let n=word(h+field("w_nicons")),base=word(h+field("w_icons"));return (0..<n).map{base+$0*32}}
+ func icons(_ h:UInt32)->[UInt32] {let n=word(h+field("w_nicons")),base=word(h+field("w_icons"));return (0..<n).map{base+$0*32}.filter{word($0+16)&0x800000==0}}
  func press(_ k:UInt8){m.keyDown(k);run(1_920_000);m.keyUp(k);run(2_400_000)}
  func type(_ s:String){for ch in s{let (k,shift)=ArcKey.forCharacter(ch)!;if shift{m.keyDown(0x4c);run(720_000)};press(k);if shift{m.keyUp(0x4c);run(720_000)}};run(4_800_000)}
  func clearField(){m.keyDown(0x3b);press(ArcKey.forCharacter("u")!.0);m.keyUp(0x3b);run(720_000)}
@@ -571,20 +571,19 @@ if target=="!Configure" {
  // BASIC on an ARM2 takes up to a second to refresh a full window.
  func tap(_ h:UInt32,_ p:UInt32){let (x,y)=iconCentre(h,p);move(x,y);select();run(24_000_000)}
  func labelled(_ h:UInt32,_ s:String)->UInt32 {guard let p=icons(h).first(where:{iconText($0)==s}) else {check(false,"icon \(s) in \(title(h))");exit(1)};return p}
- // The control of a value row: the icon with this validation level with the label.
- func rowIcon(_ h:UInt32,_ label:String,_ v:String,_ nth:Int=0)->UInt32 {
-  let l=labelled(h,label),row=(signed(l+4)+signed(l+12))/2
-  let c=icons(h).filter{p in validation(p)==v && abs((signed(p+4)+signed(p+12))/2-row)<8 && signed(p)>=signed(l)}.sorted{signed($0)<signed($1)}
-  check(c.count>nth,"\(v) control beside \(label)");return c[nth]
- }
- func rowField(_ h:UInt32,_ label:String)->String {let l=rowIcon(h,label,"Sleft"),row=(signed(l+4)+signed(l+12))/2
-  return iconText(icons(h).first{p in word(p+16)&4 != 0 && validation(p)=="" && abs((signed(p+4)+signed(p+12))/2-row)<8 && signed(p)>signed(l)}!)}
- // The top-most icon with this validation (the first group's control).
- func topIcon(_ h:UInt32,_ v:String)->UInt32 {guard let p=icons(h).filter({validation($0)==v}).max(by:{signed($0+12)<signed($1+12)}) else {check(false,"\(v) in \(title(h))");exit(1)};return p}
+ // The icons on a label's row, left to right.
+ func row(_ h:UInt32,_ label:String)->[UInt32] {let l=labelled(h,label);return icons(h).filter{signed($0+4)==signed(l+4) && signed($0+12)==signed(l+12) && signed($0)>signed(l)}.sorted{signed($0)<signed($1)}}
+ func control(_ h:UInt32,_ label:String,_ s:String)->UInt32 {guard let p=row(h,label).first(where:{iconText($0)==s}) else {check(false,"\(s) beside \(label)");exit(1)};return p}
+ func value(_ h:UInt32,_ label:String)->UInt32 {guard let p=row(h,label).first(where:{validation($0).hasPrefix("R2") && (word($0+16)>>28)==0}) else {check(false,"value beside \(label)");exit(1)};return p}
+ func shown(_ h:UInt32,_ label:String)->String {iconText(value(h,label))}
+ func shaded(_ p:UInt32)->Bool {word(p+16)&0x400000 != 0}
+ func ticked(_ p:UInt32)->Bool {word(p+16)&0x200000 != 0}
+ // A key that stays in is sunken; the others are raised.
+ func pressedIn(_ p:UInt32)->Bool {validation(p).hasPrefix("R2")}
  func closeWindow(_ h:UInt32){move(signed(h+field("w_wax0"))+58,signed(h+field("w_way1"))+20);json(["window":[signed(h+field("w_wax0")),signed(h+field("w_way1"))],"pointer":[word(1452),word(1456)]],"configure-close");select();run(9_600_000)}
  check(initialisations.contains{($0["name"] as? String)=="Configure"},"Configure initialises Wimp as Configure")
  check(errors.isEmpty && taskCount()==desktopTasks+1,"Configure owns a real desktop task without errors")
- // 3.11: double-clicking installs an icon on the icon bar and opens no window.
+ // Double-clicking installs an icon on the icon bar and opens no window.
  check(basicWindows.isEmpty,"starting Configure opens no window")
  let bar=word(moduleWorkspace("Wimp")+field("iconbarhandle")) & ~UInt32(3)
  guard let created=alarmIcons.first(where:{Int32(bitPattern:$0[0]) == -1}),let icon=icons(bar).first(where:{p in iconText(p)=="!configure" && (0..<3).allSatisfy{word(p+20+UInt32($0*4))==created[6+$0]}}) else {check(false,"Configure puts its !configure icon on the right of the icon bar");exit(1)}
@@ -592,45 +591,38 @@ if target=="!Configure" {
  guard let main=window("Configuration") else {check(false,"Select on the icon opens the Configuration window");exit(1)}
  capture("configure-main")
  check(word(main+field("w_flags")) & 0x7F000000 == 0x07000000,"Configuration has only Back, Close and title")
- let sections=["Discs","Floppies","Net","Printer","Mouse","Keyboard","Memory","Sound","Screen","Fonts","Windows","Applications"]
- let mainIcons=icons(main)
- check(mainIcons.map(iconText)==sections,"the twelve 3.11 sections in order")
- check(mainIcons.enumerated().allSatisfy{(i,p) in (word(p+16)&0x400000 != 0)==(i==2 && !netTest) && word(p+16)&3==3},"sprite-and-text section icons; Net shaded without NetFS")
+ let sections=["Input","Screen","Sound","Windows","Fonts","Start up","Memory","Discs","Printer","Network"]
  // Positions now, while Configure is paged in: indirected text is in its slot.
- var sectionAt:[String:(Int,Int)]=[:];for (s,p) in zip(sections,mainIcons) {sectionAt[s]=iconCentre(main,p)}
+ var sectionAt:[String:(Int,Int)]=[:];for s in sections {sectionAt[s]=iconCentre(main,labelled(main,s))}
+ func section(_ s:String){let (x,y)=sectionAt[s]!;move(x,y);select();run(24_000_000*3);check(sections.allSatisfy{pressedIn(labelled(main,$0))==($0==s)},"only the \(s) key stays in");capture("configure-"+s.lowercased().replacingOccurrences(of:" ",with:"-"))}
+ check(sections.allSatisfy{s in icons(main).filter{iconText($0)==s}.count==1} && pressedIn(labelled(main,"Input")),"ten section keys; Input shows first")
  if netTest {
-  // The Net window on station 1: servers through NetFS's and NetPrint's own
-  // *Configure FS / PS, shown from CMOS RAM; options write their CMOS bits.
-  let (nx,ny)=sectionAt["Net"]!;move(nx,ny);select();run(24_000_000*2)
-  guard let net=window("Net") else {check(false,"Net opens the Net window");exit(1)}
-  capture("configure-net")
-  func texts()->[String] {icons(net).map(iconText)}
-  check(["This station","File server","Print server","Use Arthurlib","Enable","Colour hourglass when used"].allSatisfy{texts().contains($0)} && texts().contains{$0.hasPrefix("Broadcast Loader")},"Net has the 3.11 controls")
-  check(texts().contains("0.1"),"This station shows net 0, station 1")
-  let fields=icons(net).filter{(word($0+16)>>12)&15==15}.sorted{signed($0+12)>signed($1+12)}
-  check(fields.count==2,"a writable field for each server");let fs=fields[0],ps=fields[1]
-  var seen:[String:Any]=["station":"0.1","initial":["fs":iconText(fs),"ps":iconText(ps),"cmos":[cm(1),cm(2),cm(3),cm(4)]]]
-  func enter(_ f:UInt32,_ s:String){tap(net,f);clearField();type(s);press(0x47);run(24_000_000*2)}
-  enter(fs,"0.254");check(cm(1)==254 && cm(2)==0 && iconText(fs)=="0.254","file server by number")
-  enter(fs,"Fred");check(cm(1)==0 && cm(2)==0x46 && [cm(0x9e),cm(0x9f),cm(0xa0)]==[0x72,0x65,0x64] && iconText(fs)=="Fred","file server by name")
+  // The network settings on station 1: servers through NetFS's and NetPrint's
+  // own *Configure FS / PS, shown from CMOS RAM; options write their CMOS bits.
+  section("Network")
+  check(shown(main,"This station's number")=="0.1","Network shows net 0, station 1")
+  func enter(_ label:String,_ s:String){tap(main,value(main,label));clearField();type(s);press(0x47);run(24_000_000*2)}
+  var seen:[String:Any]=["station":"0.1","initial":["fs":shown(main,"File server"),"cmos":[cm(1),cm(2),cm(3),cm(4)]]]
+  enter("File server","0.254");check(cm(1)==254 && cm(2)==0 && shown(main,"File server")=="0.254","file server by number")
+  enter("File server","Fred");check(cm(1)==0 && cm(2)==0x46 && [cm(0x9e),cm(0x9f),cm(0xa0)]==[0x72,0x65,0x64] && shown(main,"File server")=="Fred","file server by name")
   seen["fs_name_cmos"]=(0x9e..<0xad).map{cm($0)}
-  enter(ps,"0.235");check(cm(3)==235 && cm(4)==0 && iconText(ps)=="0.235","printer server by number")
   check(errors.isEmpty,"server changes report no error")
-  let lib=cm(0x11);tap(net,labelled(net,"Use Arthurlib"));check(cm(0x11)==lib^2,"Use Arthurlib toggles CMOS &11 bit 1")
-  let hourglass=labelled(net,"Colour hourglass when used"),loader=cm(0xc3)
-  check((word(hourglass+16)&0x400000 != 0)==(loader&0x40 != 0),"Colour hourglass shaded only while broadcast loading is off")
-  tap(net,labelled(net,"Enable"));check(cm(0xc3)==loader^0x40 && (word(hourglass+16)&0x400000 != 0)==(cm(0xc3)&0x40 != 0),"Enable toggles CMOS &C3 bit 6 (clear when enabled)")
-  tap(net,labelled(net,"Enable"));check(cm(0xc3)==loader,"Enable toggles back")
-  if cm(0xc3)&0x40 == 0 {tap(net,hourglass);check(cm(0xc3)==loader^0x80,"Colour hourglass toggles CMOS &C3 bit 7")}
-  // No servers answer on this one-station network: neither button opens a
-  // menu, and neither reports an error.
-  let menusBefore=menus.count
-  for f in [fs,ps] {let b=icons(net).filter{validation($0)=="Sgright,pgright" && abs((signed($0+4)+signed($0+12))/2-(signed(f+4)+signed(f+12))/2)<8};check(b.count==1,"a server menu button beside each field");tap(net,b[0]);run(24_000_000*6)}
-  check(menus.count==menusBefore && errors.isEmpty,"no servers: no menu and no error")
-  capture("configure-net-changed")
-  seen["final"]=["fs":iconText(fs),"ps":iconText(ps),"cmos":[cm(1),cm(2),cm(3),cm(4)],"lib":cm(0x11),"loader":cm(0xc3)]
+  let lib=cm(0x11);tap(main,labelled(main,"Use the Arthur library"));check(cm(0x11)==lib^2,"the Arthur library option toggles CMOS &11 bit 1")
+  let hourglass=labelled(main,"Colour the hourglass during a broadcast"),broadcast=labelled(main,"Load programs by broadcast"),loader=cm(0xc3)
+  check(shaded(hourglass)==(loader&0x40 != 0),"hourglass option shaded only while broadcast loading is off")
+  tap(main,broadcast);check(cm(0xc3)==loader^0x40 && shaded(hourglass)==(cm(0xc3)&0x40 != 0),"broadcast option toggles CMOS &C3 bit 6 (clear when enabled)")
+  tap(main,broadcast);check(cm(0xc3)==loader,"broadcast option toggles back")
+  if cm(0xc3)&0x40 == 0 {tap(main,hourglass);check(cm(0xc3)==loader^0x80,"hourglass option toggles CMOS &C3 bit 7")}
+  // No servers answer on this one-station network: the menu says so.
+  tap(main,control(main,"File server","Choose"));run(24_000_000*6)
+  check((menus.last?["items"] as? [[String:Any]])?.map{$0["text"] as? String}==["None found"] && errors.isEmpty,"no file servers: the menu says so, without an error")
+  press(0x00);run(4_800_000);capture("configure-net-changed")
+  let fs=shown(main,"File server")
+  section("Printer")
+  enter("Printer server","0.235");check(cm(3)==235 && cm(4)==0 && shown(main,"Printer server")=="0.235","printer server by number")
+  seen["final"]=["fs":fs,"ps":shown(main,"Printer server"),"cmos":[cm(1),cm(2),cm(3),cm(4)],"lib":cm(0x11),"loader":cm(0xc3)]
   json(seen,"configure-net-observations")
-  closeWindow(net)
+  closeWindow(main)
   move(bx,by);m.keyDown(0x71);run(960_000);m.keyUp(0x71);run(24_000_000)
   guard let qm=menus.last,let qi=qm["items"] as? [[String:Any]],let quit=qi.firstIndex(where:{$0["text"] as? String=="Quit"}) else {check(false,"Configure menu has Quit");exit(1)}
   let qb=menuBounds(),qh=Int(qm["height"] as! UInt32),qg=Int(qm["gap"] as! UInt32)
@@ -651,66 +643,58 @@ if target=="!Configure" {
  clearField();type("ADFS::0.$.Cfg");press(0x47);run(24_000_000*4)
  check(errors.isEmpty,"Configure saves without error")
  try Data(disc.mergedImage()).write(to:out.appendingPathComponent("saved.adf"))
- var changes:[[String:Any]]=[],openTimes:[String:Int]=[:]
- func open(_ s:String,_ t:String)->UInt32 {let (x,y)=sectionAt[s]!;move(x,y);select();var waited=0;while window(t)==nil && waited<40 {run(2_400_000);waited+=1};openTimes[s]=waited;json(openTimes,"configure-open-times");run(24_000_000);guard let h=window(t) else {capture("configure-missing-"+s.lowercased());check(false,"\(s) opens \(t)");exit(1)};capture("configure-"+s.lowercased());return h}
+ var changes:[[String:Any]]=[]
  func expect(_ s:String,_ ok:Bool,_ bytes:[Int]){changes.append(["change":s,"cmos":bytes.map{["byte":$0,"value":cm($0)]}]);json(changes,"configure-changes");check(ok,s)}
- // Mouse: the drag-delay arrow and the fastest speed.
- var h=open("Mouse","Mouse")
- check(rowField(h,"Drag delay")=="5" && rowField(h,"Double click delay")=="10","Mouse shows the Wimp's configured values")
- tap(h,rowIcon(h,"Drag delay","Sright"));expect("Drag delay up writes WimpDragDelay 6",cm(0xdd)==6^5 && rowField(h,"Drag delay")=="6",[0xdd])
- let radios=icons(h).filter{validation($0)=="Sradiooff,radioon"}.sorted{signed($0)<signed($1)}
- check(radios.count==5,"five mouse speed radios");tap(h,radios[4]);expect("fast radio writes MouseStep 5",cm(0xc2)==5 && word(radios[4]+16)&0x200000 != 0,[0xc2])
- // The new speed applies at once (OS_Word 21): five OS units per count now.
- let (rx,ry)=iconCentre(h,radios[1]);m.mouseMove(dx:(rx-Int(word(1452)))/5,dy:(ry-Int(word(1456)))/5);run(4_800_000);select();run(4_800_000)
- expect("second radio restores MouseStep 2 and its multiplier",cm(0xc2)==2 && word(radios[1]+16)&0x200000 != 0,[0xc2])
- capture("configure-mouse-changed");closeWindow(h)
- h=open("Keyboard","Keyboard")
- tap(h,labelled(h,"Shift caps"));expect("Shift caps writes ShCaps",(cm(0x0b)>>3)&7==1,[0x0b])
- let delay=cm(0x0c);tap(h,rowIcon(h,"Delay for","Sright"));expect("Delay arrow writes Delay",cm(0x0c)==delay+1,[0x0c])
- closeWindow(h)
- h=open("Memory","Memory allocation")
- let page=cm(0x92);tap(h,rowIcon(h,"Module area","Sright"));expect("Module area arrow adds one page",cm(0x92)==page+1,[0x92])
- tap(h,icons(h).first{p in (word(p+16)>>12)&15==15 && abs(signed(p+4)-signed(rowIcon(h,"Module area","Sleft")+4))<4}!)
- clearField();type("96");press(0x47);run(4_800_000)
- expect("typed 96K and Return writes RMASize 96K",Int(cm(0x92))*32==96 && rowField(h,"Module area")=="96",[0x92])
- closeWindow(h)
- h=open("Screen","Screen")
- tap(h,rowIcon(h,"Blank delay","Sright"));expect("Blank delay arrow writes 30 seconds",(cm(0xbc)>>3)&7==1 && rowField(h,"Blank delay")=="30 Sec.",[0xbc])
- capture("configure-screen-changed");closeWindow(h)
- h=open("Sound","Sound")
- let volume=(cm(0x94)>>4)&7;tap(h,rowIcon(h,"Volume","Sleft"));expect("Volume arrow writes SoundDefault volume",(cm(0x94)>>4)&7==(volume==0 ? 0:volume-1),[0x94])
- check(icons(h).contains{iconText($0)=="WaveSynth-Beep"},"Sound names the configured voice")
- capture("configure-sound-changed");closeWindow(h)
- h=open("Printer","Printer")
- tap(h,labelled(h,"Serial"));expect("Serial writes Print 2",(cm(0x0f)>>5)&7==2,[0x0f])
- closeWindow(h)
- h=open("Windows","Window manager")
- let flags=cm(0xc5);tap(h,labelled(h,"Open submenus automatically"));expect("submenus option toggles WimpFlags bit 7",cm(0xc5)==flags^0x80,[0xc5])
- tap(h,labelled(h,"None"));expect("None clears the instant-drag flags",cm(0xc5)&15==0,[0xc5])
- capture("configure-windows-changed");closeWindow(h)
- h=open("Applications","Application auto-start")
- // !Alarm is on its own disc, not in Resources:, so it is shaded and All
- // leaves its bit (0) clear.
- tap(h,labelled(h,"All"));expect("All selects every ROM application",cm(0xd7)==0xfe,[0xd7])
- capture("configure-applications-all")
- tap(h,labelled(h,"None"));expect("None clears auto-start",cm(0xd7)==0,[0xd7])
- tap(h,labelled(h,"!Calc"));expect("!Calc toggles its auto-start bit",cm(0xd7)==2,[0xd7])
- tap(h,labelled(h,"!Alarm"));expect("shaded !Alarm ignores clicks",cm(0xd7)==2,[0xd7])
- closeWindow(h)
- h=open("Floppies","Floppy disc drives")
- func drives(_ h:UInt32,_ s:String)->Int {icons(h).filter{validation($0)==s && word($0+16)&0xC00000==0}.count}
- check(drives(h,"Sfloppydisc")==1,"one floppy drive shown");tap(h,topIcon(h,"Sup"))
- check(drives(h,"Sfloppydisc")==2 && cm(0x87)&7==1,"up arrow shows two drives; nothing written before OK")
- capture("configure-floppies-two");tap(h,labelled(h,"OK"));expect("OK writes Floppies 2",cm(0x87)&7==2,[0x87])
- check(window("Floppy disc drives").map{word($0+field("w_flags"))&0x10000==0} ?? false,"OK closes Floppy disc drives")
- h=open("Discs","Hard disc drives")
- check(drives(h,"Sharddisc")==0,"no ST506 or IDE drives shown");tap(h,topIcon(h,"Sup"))
- tap(h,labelled(h,"OK"));expect("OK writes HardDiscs 1",(cm(0x87)>>3)&7==1,[0x87])
- h=open("Fonts","Fonts")
- // FontMax2 is held EOR 12 (FontManager's default); OK applies the pending value.
- let fontMax2=cm(0xca)^12;check(rowField(h,"up to")==String(fontMax2),"Fonts shows the configured FontMax2")
- tap(h,rowIcon(h,"up to","Sright"));check(cm(0xca)^12==fontMax2,"nothing written before OK")
- tap(h,labelled(h,"OK"));expect("OK writes FontMax2 one point larger",cm(0xca)^12==fontMax2+1,[0xca])
+ func plus(_ s:String){tap(main,control(main,s,"+"))}
+ func minus(_ s:String){tap(main,control(main,s,"-"))}
+ // Without NetFS the network controls are shaded.
+ section("Network");check(shaded(value(main,"File server")) && shaded(labelled(main,"Use the Arthur library")),"network controls shaded without NetFS")
+ section("Input")
+ let drag="A held button starts a drag after"
+ check(shown(main,drag)=="5" && shown(main,"A double click is two clicks within")=="10","Input shows the Wimp's configured values")
+ plus(drag);expect("drag delay + writes WimpDragDelay 6",cm(0xdd)==6^5 && shown(main,drag)=="6",[0xdd])
+ // The new speed applies at once (OS_Word 21), so type it back without the mouse.
+ let speed=value(main,"Mouse speed");tap(main,speed);clearField();type("5");press(0x47);run(24_000_000)
+ expect("typed mouse speed writes MouseStep 5",cm(0xc2)==5 && iconText(speed)=="5",[0xc2])
+ let px=Int(word(1452));m.mouseMove(dx:-20,dy:0);run(4_800_000);check(px-Int(word(1452))==100,"the pointer moves five units a count")
+ clearField();type("2");press(0x47);run(24_000_000);expect("typing 2 restores MouseStep",cm(0xc2)==2,[0xc2])
+ let shift=labelled(main,"On, Shift for lower case");tap(main,shift);expect("Shift choice writes ShCaps and stays in",(cm(0x0b)>>3)&7==1 && pressedIn(shift) && !pressedIn(control(main,"Caps Lock at the start","On")),[0x0b])
+ let delay=cm(0x0c);plus("The first repeat comes after");expect("repeat delay + writes Delay",cm(0x0c)==delay+1,[0x0c])
+ let rate=labelled(main,"Repeat a key while it is held down");tap(main,rate);expect("unticking repeat writes Delay 0",cm(0x0d)==0 || cm(0x0c)==0,[0x0c,0x0d]);tap(main,rate)
+ capture("configure-input-changed")
+ section("Memory")
+ let page=cm(0x92);plus("For relocatable modules");expect("module area + adds one page",cm(0x92)==page+1,[0x92])
+ tap(main,value(main,"For relocatable modules"));clearField();type("96");press(0x47);run(24_000_000)
+ expect("typed 96K and Return writes RMASize 96K",Int(cm(0x92))*32==96 && shown(main,"For relocatable modules")=="96",[0x92])
+ section("Screen")
+ plus("Blank an idle screen after");expect("blanking + writes 30 seconds",(cm(0xbc)>>3)&7==1 && shown(main,"Blank an idle screen after")=="30 Sec.",[0xbc])
+ let auto=labelled(main,"Detect the monitor type automatically")
+ check(ticked(auto)==shaded(labelled(main,"Multiscan")),"monitor choices shaded while detection is on")
+ let monitor=cm(0x85);tap(main,auto);expect("detection toggles, with the choices' shading",cm(0x85) != monitor && ticked(auto)==shaded(labelled(main,"Multiscan")),[0x85])
+ capture("configure-screen-changed")
+ section("Sound")
+ let volume=(cm(0x94)>>4)&7;minus("Volume");expect("volume - writes SoundDefault volume",(cm(0x94)>>4)&7==(volume==0 ? 0:volume-1),[0x94])
+ check(shown(main,"Voice name")=="WaveSynth-Beep","Sound names the configured voice")
+ let beep=cm(0x10);tap(main,labelled(main,(beep>>1)&1==1 ? "Quiet":"Loud"));expect("beep choice toggles its bit",cm(0x10)==beep^2,[0x10])
+ section("Printer")
+ tap(main,labelled(main,"Serial"));expect("Serial writes Print 2",(cm(0x0f)>>5)&7==2 && pressedIn(labelled(main,"Serial")),[0x0f])
+ section("Windows")
+ let flags=cm(0xc5);tap(main,labelled(main,"Open submenus without a click"));expect("submenus option toggles WimpFlags bit 7",cm(0xc5)==flags^0x80,[0xc5])
+ tap(main,labelled(main,"Moved"));expect("Moved toggles WimpFlags bit 0",cm(0xc5)==flags^0x81,[0xc5])
+ section("Start up")
+ // !Alarm is on its own disc, not in Resources:, so it is shaded.
+ let boot=cm(0xd7);tap(main,labelled(main,"Calc"));expect("Calc toggles its auto-start bit",cm(0xd7)==boot^2 && ticked(labelled(main,"Calc")),[0xd7])
+ check(shaded(labelled(main,"Alarm")),"Alarm is shaded");tap(main,labelled(main,"Alarm"));expect("shaded Alarm ignores clicks",cm(0xd7)==boot^2,[0xd7])
+ section("Discs")
+ check(shaded(labelled(main,"Apply")) && shown(main,"Floppy disc drives")=="1","one floppy drive; nothing waits to be applied")
+ plus("Floppy disc drives");check(shown(main,"Floppy disc drives")=="2" && cm(0x87)&7==1 && !shaded(labelled(main,"Apply")),"nothing written before Apply")
+ capture("configure-discs-waiting")
+ plus("ST506 hard discs");tap(main,labelled(main,"Apply"));expect("Apply writes Floppies 2 and HardDiscs 1",cm(0x87)&7==2 && (cm(0x87)>>3)&7==1 && shaded(labelled(main,"Apply")),[0x87])
+ section("Fonts")
+ // FontMax2 is held EOR 12 (FontManager's default).
+ let fontMax2=cm(0xca)^12;check(shown(main,"Drawn with smooth edges")==String(fontMax2),"Fonts shows the configured FontMax2")
+ plus("Drawn with smooth edges");check(cm(0xca)^12==fontMax2,"nothing written before Apply")
+ tap(main,labelled(main,"Apply"));expect("Apply writes FontMax2 one point larger",cm(0xca)^12==fontMax2+1,[0xca])
  cmosRow("changed")
  // Load the saved file: double-click it in the Filer window, so Configure
  // receives Message_DataOpen and restores the recorded CMOS RAM bits.
@@ -721,11 +705,10 @@ if target=="!Configure" {
  move(fx,fy);select();select();run(24_000_000*5);capture("configure-loaded")
  cmosRow("loaded")
  check(errors.isEmpty && taskCount()==desktopTasks+1,"the running Configure loads the file (one task)")
- for (a,mask) in [(0x0b,0x38),(0x0c,0xff),(0x0f,0xe2),(0x87,0xff),(0x92,0x7f),(0x94,0xff),(0xbc,0x38),(0xc2,0xff),(0xc5,0xff),(0xca,0xff),(0xd7,0xff),(0xdd,0xff)] {
+ for (a,mask) in [(0x0b,0x38),(0x0c,0xff),(0x0d,0xff),(0x0f,0xe2),(0x10,0x02),(0x85,0x7c),(0x87,0xff),(0x92,0x7f),(0x94,0xff),(0xbc,0x38),(0xc2,0xff),(0xc5,0xff),(0xca,0xff),(0xd7,0xff),(0xdd,0xff)] {
   check(cm(a)&UInt8(mask)==cmosSeen["initial"]![a]&UInt8(mask),"loading restores CMOS byte \(a)")
  }
- // Texts as checked while Configure was paged in.
- json(["cmos":cmosSeen,"changes":changes,"main_icons":sections,"windows":openTimes.keys.sorted(),"open_polls":openTimes],"configure-observations")
+ json(["cmos":cmosSeen,"changes":changes,"sections":sections],"configure-observations")
  barMenu()
  let qb=menuBounds();move(qb[0]+40,qb[3]-2*(mh+mg)-mh/2);select();run(24_000_000*3);capture("configure-quit")
  check(taskCount()==desktopTasks,"Quit removes the Configure task")

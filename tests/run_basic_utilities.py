@@ -35,12 +35,12 @@ def trial(spec):
   assert result['calc']['sum']=='15' and result['calc']['error']=='Error'
  elif app=='Configure':
   o=json.loads((p/'configure-observations.json').read_text())
-  assert len(o['changes'])>=18 and o['main_icons'][2]=='Net'
+  assert len(o['changes'])>=18 and len(o['sections'])==10
   # The saved file: Cfg, type &FF2, two bytes per recorded CMOS RAM location.
   sys.path.insert(0,str(R/'tests'));from verify_filer_disc import read_directory
   b=(p/'saved.adf').read_bytes();row=read_directory(b,4)['Cfg']
   assert (row['load']>>8)&0xfff==0xff2 and row['length']==64,row
-  result['configure']=dict(changes=o['changes'],main_icons=o['main_icons'],windows=o['windows'],saved_bytes=row['length'],saved_sha256=hashlib.sha256(b[row['address']*256:row['address']*256+row['length']]).hexdigest())
+  result['configure']=dict(changes=o['changes'],sections=o['sections'],saved_bytes=row['length'],saved_sha256=hashlib.sha256(b[row['address']*256:row['address']*256+row['length']]).hexdigest())
  elif app=='ConfigureNet':
   o=json.loads((p/'configure-net-observations.json').read_text())
   assert o['station']=='0.1' and o['final']['fs']=='Fred' and o['final']['ps']=='0.235' and o['final']['cmos'][:2]==[0,0x46],o

@@ -114,6 +114,12 @@ as stations 1 and 2, and runs three cold boots:
 
 ## !Configure's Net section
 
+Version 2.00 of !Configure (31 December 2026) has a new design, described in
+[its report](../configure/RESULTS.md): the station number and file server are on its
+Network panel and the printer server on its Printer panel. The settings and the way
+they are stored are as below. The window and the checks described here are version
+1.00's, in releases up to 0.10.0.
+
 On an Econet station NetFS starts, and !Configure's Net section is no longer
 shaded. Its window follows the 3.60 template, which matches 3.11's (observed
 on the owner's ROM with an emulated Econet station): This station, File

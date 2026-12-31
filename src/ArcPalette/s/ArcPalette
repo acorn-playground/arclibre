@@ -1,10 +1,7 @@
 ; SPDX-License-Identifier: Apache-2.0
 ; Copyright 2026 ArcLibre contributors.
-; New original-VIDC palette utility, not the unpublished Acorn PaletteUtil.
-; Its window, menus and file handling follow the RISC OS 3 User Guide
-; (3.10, pp.115-118), the PRM (vol. 3) and measured 3.11 screenshots; no
-; Acorn code, templates or artwork are used. Uses the maintained Wimp task,
-; menu, icon, drag and 20-word palette APIs; live sliders use Wimp_ResizeIcon.
+; Palette utility for the original VIDC: a rack of the sixteen desktop colours and
+; three upright wells, one for each gun, whose number tags slide up and down.
         AREA |ArcPalette$$Code|, CODE, READONLY
 Base
         GET Hdr:ListOpts
@@ -19,29 +16,45 @@ Task    * 0
 Started * 4
 Window  * 8
 BarIcon * 12
-Selected * 16                      ; 0-15 swatch, 16-19 Bor/Ms1/Ms2/Ms3
-Dragging * 20                      ; slider being dragged (0-2) or -1
-MenuX * 24
-MenuY * 28
+Chosen  * 16                       ; colour being edited: 0-15, 16 border, 17-19 pointer
+Gun     * 20                       ; well being dragged: 0 none, 1 red, 2 green, 3 blue
+Changed * 24                       ; non-zero once this drag has altered the colour
+Shown   * 28                       ; three bytes: the levels the wells now show
 Palette * 32                       ; 20 BGR0 words (16 desktop, border, pointer)
 Block   * 112                      ; 256-byte Wimp poll / call block
 SaveBox * 368
 SaveDrag * 372
 SaveRef * 376
-MainMenu * 384                     ; 28 + 4*24 bytes
-ModesMenu * 512                    ; 28 + 5*24 bytes
-ModeText * 660
-SwatchText * 680                   ; 16 indirected two-character labels
+MainMenu * 384                     ; 4 items
+ModeMenu * 508                     ; 5 items
+NumberMenu * 656                   ; 1 writable item
+ModeText * 708                     ; the typed mode, two digits
+NameText * 712                     ; 20 bytes: name of the colour being edited
+LevelText * 732                    ; three 4-byte numbers: red, green, blue
 FileName * 752                     ; 64 bytes
 Path    * 832                      ; 256 bytes
 FileData * 1088                    ; 120-byte VDU 19 palette file
-StackTop * 4096                    ; full descending user stack above byte 1216
+Edges   * 1216                     ; validation strings of icons 0-19, 4 bytes each:
+                                   ; "R1" raised, "R2" pressed in (the chosen one)
+StackTop * 4096                    ; full descending user stack above byte 1296
 FileSize * 120
+; Icons of the main window. Icon n is colour n for all twenty colours.
+FirstLabel * 20                    ; the numbers beside slabs 0-15
+FirstWell * 36                     ; wells, then columns, then tags, three of each
+FirstColumn * 39
+FirstTag * 42
+NameIcon * 45
+IconCount * 49
+; The wells, in work-area units: a tag is 40 high and moves 24 for each level.
+WellLeft * 408
+TagFloor * -484                    ; bottom of a tag at level 0
+Selected * &00200000
+RaisedEdge * &3152                 ; as a word, the string "R1"
         DCD Start-Base,Init-Base,Die-Base,Service-Base
         DCD Title-Base,Help-Base,Commands-Base
         DCD 0,0,0,0,0
 Title   DCB "PaletteUtil",0
-Help    DCB "PaletteUtil",9,"0.10 (ArcLibre, 27 Oct 2026)",0
+Help    DCB "PaletteUtil",9,"1.00 (ArcLibre, 31 Dec 2026)",0
 TaskName DCB "Palette Utility",0
 CommandName DCB "Desktop_PaletteUtil",0
         ALIGN
@@ -66,7 +79,6 @@ Init
         MOV r0,#0
         STR r0,[r2,#Task]
         STR r0,[r2,#Started]
-        STR r0,[r2,#Selected]
 InitDone
         LDMFD sp!,{r0-r3,pc}
 Die
@@ -130,8 +142,6 @@ Command
 Start
         LDR r12,[r12]
         ADD sp,r12,#StackTop
-        MOV r0,#-1
-        STR r0,[r12,#Dragging]
         MOV r0,#0
         STR r0,[r12,#SaveDrag]
         STR r0,[r12,#SaveRef]
@@ -159,47 +169,48 @@ Start
         SWI XWimp_CreateWindow
         BVS Fatal
         STR r0,[r12,#Window]
- ; Sixteen contiguous swatches, 4x4, each 64x44 OS units. Each has an
- ; indirected label: empty, or the logical colour number when selected.
-        MOV r8,#0
-MakeSwatch
-        ADD r1,r12,#Block
+        MOV r0,#0
+        STR r0,[r12,#Chosen]
+        STR r0,[r12,#Gun]
+        STR r0,[r12,#Changed]
+        STR r0,[r12,#Shown]              ; the definitions draw every well at 0
+        STR r0,[r12,#NameText]
+        MOV r0,#'0'                      ; as a word, the string "0"
+        STR r0,[r12,#LevelText]
+        STR r0,[r12,#LevelText+4]
+        STR r0,[r12,#LevelText+8]
+        LDR r0,=RaisedEdge
+        ADD r1,r12,#Edges
+        MOV r2,#20
+FitEdge
+        STR r0,[r1],#4
+        SUBS r2,r2,#1
+        BNE FitEdge
+ ; Indirected definitions hold offsets: from Base, or if negative, into workspace.
+        ADRL r9,IconDefinitions
+        MOV r8,#IconCount
+FitIcon
+        LDMIA r9!,{r2-r7,r10,r11}
+        TST r6,#&100
+        BEQ FitReady
+        ADRL r0,Base
+        CMP r10,#0
+        ADDGE r10,r10,r0
+        SUBLT r10,r12,r10
+        CMP r7,#0
+        ADDGE r7,r7,r0
+        SUBLT r7,r12,r7
+FitReady
         LDR r0,[r12,#Window]
-        STR r0,[r1]
-        AND r0,r8,#3
-        MOV r3,r0,LSL #6
-        ADD r3,r3,#16
-        STR r3,[r1,#4]
-        ADD r3,r3,#64
-        STR r3,[r1,#12]
-        MOV r0,r8,LSR #2
-        MOV r2,#44
-        MUL r3,r0,r2
-        RSB r3,r3,#0
-        SUB r3,r3,#164
-        STR r3,[r1,#8]
-        ADD r3,r3,#44
-        STR r3,[r1,#16]
-        BL SwatchFlags
-        STR r0,[r1,#20]
-        ADD r0,r12,#SwatchText
-        ADD r0,r0,r8,LSL #2
-        MOV r2,#0
-        STRB r2,[r0]
-        STR r0,[r1,#24]
-        MOV r0,#-1
-        STR r0,[r1,#28]
-        MOV r0,#4
-        STR r0,[r1,#32]
+        ADD r1,r12,#Block
+        STR r0,[r1],#4
+        STMIA r1,{r2-r7,r10,r11}
+        MOV r0,#0
+        ADD r1,r12,#Block
         SWI XWimp_CreateIcon
         BVS Fatal
-        ADD r8,r8,#1
-        CMP r8,#16
-        BNE MakeSwatch
-        ADRL r9,ControlDefinitions
-        MOV r8,#13
-        BL MakeIcons
-        BVS Fatal
+        SUBS r8,r8,#1
+        BNE FitIcon
  ; The save box is a dialogue opened as the Save submenu.
         ADRL r0,SaveDefinition
         ADD r1,r12,#Block
@@ -235,18 +246,18 @@ MakeSwatch
         LDR r0,[r12,#SaveBox]
         BL MakeIconsIn                   ; 2: OK
         BVS Fatal
-        BL Refresh
+        BL ShowChosen
         BVS Fatal
 Poll
-        LDR r0,[r12,#Dragging]
+        LDR r0,[r12,#Gun]                ; null events only while a tag is dragged
         CMP r0,#0
-        MOVLT r0,#null_bit
-        MOVGE r0,#0                     ; null events only during live slider drag
+        MOVEQ r0,#null_bit
+        MOVNE r0,#0
         ADD r1,r12,#Block
         SWI XWimp_Poll
         BVS Fatal
-        CMP r0,#Null_Reason
-        BEQ DragUpdate
+        CMP r0,#0
+        BEQ Follow
         CMP r0,#Redraw_Window_Request
         BEQ Redraw
         CMP r0,#Open_Window_Request
@@ -296,8 +307,6 @@ Open
 Close
         SWI XWimp_CloseWindow
         BVS Fatal
-        MOV r0,#-1
-        STR r0,[r12,#Dragging]
         B Poll
 Key
         LDR r0,[r1]
@@ -313,201 +322,189 @@ KeyPass
         BVS Fatal
         B Poll
 Click
-        LDR r0,[r1,#8]
-        TST r0,#2
-        BNE MenuClick
-        LDR r2,[r1,#12]
+        LDR r0,[r1,#12]                  ; window
+        LDR r2,[r1,#8]                   ; buttons
+        LDR r4,[r1,#16]                  ; icon
         LDR r3,[r12,#SaveBox]
-        CMP r2,r3
-        BEQ SaveBoxClick
-        CMN r2,#2
-        BNE WindowClick
-        BL Refresh
-        BVS Fatal
-        ADRL r0,OpenDefinition
-        ADD r1,r12,#Block+4
-        MOV r2,#28
-        BL Copy
-        ADD r1,r12,#Block
-        LDR r0,[r12,#Window]
-        STR r0,[r1]
-        B Open
-WindowClick
-        LDR r0,[r12,#Window]
-        CMP r2,r0
+        CMP r0,r3
+        BNE ClickElsewhere
+        TST r2,#2                        ; Menu means nothing in the save box
         BNE Poll
-        LDR r8,[r1,#16]
-        CMP r8,#20
-        BCS SliderClick
-        STR r8,[r12,#Selected]
-        BL Refresh
+        B SaveBoxClick
+ClickElsewhere
+        TST r2,#2
+        BNE ShowMenu
+        CMN r0,#2
+        BEQ BarClick
+        CMP r4,#0
+        BLT Poll                         ; the case itself
+        CMP r4,#FirstWell
+        BHS WellClick
+        CMP r4,#FirstLabel
+        SUBHS r4,r4,#FirstLabel          ; a number stands for its slab
+        BL Choose
         BVS Fatal
         B Poll
-SliderClick
-        CMP r8,#26
-        BCS Poll
-        CMP r8,#23
-        SUBCS r8,r8,#3
-        SUB r8,r8,#20
-        STR r8,[r12,#Dragging]
-DragUpdate
+WellClick
+        CMP r4,#NameIcon
+        BHS Poll
+        SUB r4,r4,#FirstWell
+WellGun
+        CMP r4,#3                        ; well, column and tag are all the control
+        SUBHS r4,r4,#3
+        BHS WellGun
+        ADD r4,r4,#1
+        STR r4,[r12,#Gun]
+        MOV r0,#0
+        STR r0,[r12,#Changed]
+        LDR r5,[r1,#4]
+        BL Track                         ; a quick click counts without a null event
+        BVS Fatal
+        B Poll
+ ; A null event during a drag.
+Follow
+        LDR r0,[r12,#Gun]
+        CMP r0,#0
+        BEQ Poll
         ADD r1,r12,#Block
         SWI XWimp_GetPointerInfo
         BVS Fatal
+        LDR r5,[r1,#4]
         LDR r0,[r1,#8]
         TST r0,#5
-        BEQ DragReleased
-        LDR r8,[r12,#Dragging]
-        CMP r8,#0
-        BLT Poll
-        LDR r9,[r1]                     ; screen x
-        LDR r0,[r12,#Window]
-        STR r0,[r1]
-        SWI XWimp_GetWindowState
-        BVS Fatal
-        LDR r0,[r1,#4]
-        SUB r9,r9,r0
-        LDR r0,[r1,#20]
-        ADD r9,r9,r0                    ; work-area x
-        SUB r9,r9,#16
-        MOVS r9,r9,ASR #4               ; sixteen equal steps across the bar
-        MOVMI r9,#0
-        CMP r9,#15
-        MOVGT r9,#15
-        BL Read
-        BVS Fatal
-        ADD r1,r12,#Palette
-        BL SelectedEntry
-        LDR r2,[r1,r0,LSL #2]
-        MOV r4,r8,LSL #3
-        ADD r4,r4,#12
-        MOV r5,r2,LSR r4
-        AND r5,r5,#15
-        CMP r5,r9
-        BEQ Poll
-        MOV r6,#15
-        BIC r2,r2,r6,LSL r4
-        ORR r2,r2,r9,LSL r4
-        STR r2,[r1,r0,LSL #2]
-        BL SetPalette                   ; the whole screen follows the drag
-        BVS RecoverError
-        BL Refresh
+        BEQ Released
+        BL Track
         BVS Fatal
         B Poll
- ; On release, colours 0 and 7 re-spread the grey tones 1-6 between them,
- ; and the change is announced once with Message_PaletteChange.
-DragReleased
-        LDR r8,[r12,#Dragging]
-        MOV r0,#-1
-        STR r0,[r12,#Dragging]
-        CMP r8,#0
-        BLT Poll
-        LDR r0,[r12,#Selected]
+Released
+        MOV r0,#0
+        STR r0,[r12,#Gun]
+        LDR r0,[r12,#Changed]            ; a click that altered nothing must not
+        CMP r0,#0                        ; respread greys that were set by hand
+        BEQ Announce
+        LDR r0,[r12,#Chosen]
         CMP r0,#0
         CMPNE r0,#7
         BNE Announce
-        BL Read
-        BVS Fatal
         BL SpreadGreys
         BL SetPalette
         BVS RecoverError
 Announce
-        BL Broadcast
-        BVS Fatal
         BL Refresh
         BVS Fatal
-        B Poll
-MenuClick
-        LDR r2,[r1]
-        SUB r2,r2,#64
-        LDR r3,[r1,#4]
-        CMP r3,#340
-        MOVLT r3,#340
-        STR r2,[r12,#MenuX]
-        STR r3,[r12,#MenuY]
-        ADRL r0,MainDefinition
-        ADD r1,r12,#MainMenu
-        MOV r2,#124
-        BL Copy
-        ADRL r0,ModesDefinition
-        ADD r1,r12,#ModesMenu
-        MOV r2,#148
-        BL Copy
-        ADRL r0,Mode12Label
-        STR r0,[r12,#ModesMenu+40]
-        ADRL r0,Mode15Label
-        STR r0,[r12,#ModesMenu+64]
-        ADRL r0,Mode35Label
-        STR r0,[r12,#ModesMenu+88]
-        ADRL r0,Mode36Label
-        STR r0,[r12,#ModesMenu+112]
-        ADD r0,r12,#ModesMenu
-        STR r0,[r12,#MainMenu+56]        ; Mode submenu
-        LDR r0,[r12,#SaveBox]
-        STR r0,[r12,#MainMenu+80]        ; Save dialogue box
-        ADD r0,r12,#ModeText
-        STR r0,[r12,#ModesMenu+136]      ; writable fifth item text
-        ADRL r0,Digits
-        STR r0,[r12,#ModesMenu+140]
-        MOV r0,#1
-        SWI XWimp_ReadSysInfo
+        MOV r0,#-1
+        BL Repaint
         BVS Fatal
-        MOV r4,r0
-        MOV r2,#0
-ModeDecimal
-        CMP r0,#10
-        SUBGE r0,r0,#10
-        ADDGE r2,r2,#1
-        BGE ModeDecimal
-        ADD r1,r12,#ModeText
-        CMP r2,#0
-        ADDNE r2,r2,#'0'
-        STRNEB r2,[r1],#1
-        ADD r0,r0,#'0'
-        STRB r0,[r1],#1
-        MOV r0,#0
-        STRB r0,[r1]
-        ADRL r1,ModeNumbers
-        MOV r0,#0
-TickMode
-        LDR r2,[r1,r0,LSL #2]
-        CMP r2,r4
-        MOVEQ r2,#mi_it_tick
-        MOVNE r2,#0
-        MOV r3,#24
-        MUL r3,r0,r3
-        ADD r3,r3,#ModesMenu+28
-        STR r2,[r12,r3]
-        ADD r0,r0,#1
-        CMP r0,#4
-        BNE TickMode
+        BL Broadcast
+        BVS Fatal
+        B Poll
+ ; Select or Adjust on the icon bar: bring the window forward where it is, or
+ ; open it at its first position, which fits every mode.
+BarClick
+        ADD r1,r12,#Block
+        LDR r0,[r12,#Window]
+        STR r0,[r1]
+        SWI XWimp_GetWindowState
+        BVS Fatal
+        LDR r0,[r1,#32]
+        TST r0,#&10000                   ; open already?
+        MOVNE r0,#-1
+        STRNE r0,[r1,#28]
+        BNE BarOpen
+        ADRL r0,OpenDefinition
+        ADD r1,r12,#Block+4
+        MOV r2,#28
+        BL Copy
+BarOpen
+        ADD r1,r12,#Block
+        SWI XWimp_OpenWindow
+        BVS Fatal
+        B Poll
+ ; Build the menus afresh, so that the ticks are right, and open the first.
+ShowMenu
+        MOV r6,r0                        ; window
+        LDMIA r1,{r4,r5}                 ; pointer
+        ADRL r0,MenuDefinitions
         ADD r1,r12,#MainMenu
-        LDR r2,[r12,#MenuX]
-        LDR r3,[r12,#MenuY]
+        MOV r2,#MenuEnd-MenuDefinitions
+        BL Copy
+        ADD r0,r12,#ModeMenu
+        STR r0,[r12,#MainMenu+28+48+4]
+        LDR r0,[r12,#SaveBox]
+        STR r0,[r12,#MainMenu+28+72+4]
+        ADD r0,r12,#NumberMenu
+        STR r0,[r12,#ModeMenu+28+96+4]
+        ADD r0,r12,#ModeText
+        STR r0,[r12,#NumberMenu+28+12]
+        ADRL r0,Digits
+        STR r0,[r12,#NumberMenu+28+16]
+        MOV r0,#135                      ; read the screen mode
+        SWI XOS_Byte
+        MOVVS r2,#0
+        MOV r7,r2
+        ADRL r9,Base
+        ADRL r10,ModeNumbers
+        ADD r1,r12,#ModeMenu+28
+        MOV r8,#4
+        MOV r11,#1                       ; tick Other unless a listed mode matches
+MenuMode
+        LDR r0,[r1,#12]
+        ADD r0,r0,r9
+        STR r0,[r1,#12]
+        LDRB r0,[r10],#1
+        CMP r0,r7
+        LDREQ r0,[r1]
+        ORREQ r0,r0,#1
+        STREQ r0,[r1]
+        MOVEQ r11,#0
+        ADD r1,r1,#24
+        SUBS r8,r8,#1
+        BNE MenuMode
+        LDR r0,[r1]
+        ORR r0,r0,r11
+        STR r0,[r1]
+        MOV r0,r7
+        ADD r1,r12,#ModeText
+        BL Decimal
+        SUB r2,r4,#64
+        MOV r3,r5
+        CMN r6,#2
+        MOVEQ r3,#296                    ; clear of the icon bar: 96+4*44+24
+        ADD r1,r12,#MainMenu
         SWI XWimp_CreateMenu
         BVS Fatal
         B Poll
 MenuSelection
-        LDR r8,[r1]
-        LDR r9,[r1,#4]
-        CMP r8,#2
-        BEQ Poll                         ; Save works through its dialogue box
-        MOV r1,#-1
+        LDMIA r1,{r4-r6}
+        CMP r4,#0
+        BLT Poll
+        CMP r4,#2
+        BEQ ModeSelection
+        BHI Poll                         ; Save colours is only the way to its box
+        SWI XWimp_GetPointerInfo         ; Adjust keeps the menu up
+        BVS Fatal
+        LDMIA r1,{r2,r3,r5}
+        TST r5,#1
+        BEQ MenuAct
+        SUB r2,r2,#64
+        ADD r1,r12,#MainMenu
         SWI XWimp_CreateMenu
         BVS Fatal
-        CMP r8,#0
+MenuAct
+        CMP r4,#0
         BEQ Invert
-        CMP r8,#1
-        BEQ SelectMode
-        CMP r8,#3
-        BEQ Defaults
-        B Poll
-SelectMode
-        CMP r9,#4
-        BHI Poll
-        ADRL r1,ModeNumbers
-        LDRCC r0,[r1,r9,LSL #2]
-        BCC SetMode
+        B Defaults
+ModeSelection
+        CMP r5,#0
+        BLT Poll
+        CMP r5,#4
+        ADRLOL r0,ModeNumbers
+        LDRLOB r0,[r0,r5]
+        BLO SetMode
+        CMP r6,#0                        ; Other counts only from its number
+        BNE Poll
+ ; A typed mode number, in your buffer ModeText. SetMode takes a number in r0.
+TypedMode
         MOV r0,#10
         ADD r1,r12,#ModeText
         MOV r2,#46
@@ -830,19 +827,233 @@ Read
         MOV r2,#0
         SWI XWimp_ReadPalette
         LDMFD sp!,{pc}
- ; r0 = palette word index for the current selection (swatch, border, pointer).
-SelectedEntry
-        LDR r0,[r12,#Selected]
+ ; Edit colour r4 instead of the present one.
+Choose
+        STMFD sp!,{lr}
+        LDR r0,[r12,#Chosen]
+        CMP r0,r4
+        BEQ ChooseDone
+        MOV r2,#0
+        BL Mark
+        BVS ChooseDone
+        STR r4,[r12,#Chosen]
+        BL ShowChosen
+ChooseDone
+        LDMFD sp!,{pc}
+ ; Press in the chosen colour, name it, and set the wells to its levels.
+ShowChosen
+        STMFD sp!,{r4,lr}
+        LDR r4,[r12,#Chosen]
+        MOV r0,r4
+        MOV r2,#Selected
+        BL Mark
+        BVS ShowChosenDone
+        CMP r4,#16
+        ADRL r0,PointerWords
+        ADRLOL r0,ColourWord
+        ADREQL r0,BorderWords
+        ADD r1,r12,#NameText
+NameLetter
+        LDRB r2,[r0],#1
+        STRB r2,[r1],#1
+        CMP r2,#0
+        BNE NameLetter
+        CMP r4,#16
+        BEQ NameWritten
+        SUBHI r4,r4,#16
+        MOV r0,r4
+        SUB r1,r1,#1
+        BL Decimal
+NameWritten
+        LDR r0,[r12,#Window]
+        ADD r1,r12,#Block
+        STR r0,[r1]
+        MOV r0,#NameIcon
+        STR r0,[r1,#4]
+        MOV r0,#0                        ; no flag changes: only a redraw
+        STR r0,[r1,#8]
+        STR r0,[r1,#12]
+        SWI XWimp_SetIconState
+        BVS ShowChosenDone
+        BL Refresh
+ShowChosenDone
+        LDMFD sp!,{r4,pc}
+ ; Show colour r0 as chosen (r2 = Selected) or not (r2 = 0). The Wimp itself clears
+ ; the selected bit of an R5 or R6 icon when the button comes up, so slabs and keys
+ ; are pressed in by their validation strings instead, and never have that bit set.
+Mark
+        STMFD sp!,{r4-r7,lr}
+        MOV r4,r0
+        MOV r7,r2
+        ADD r1,r12,#Edges
+        ADD r1,r1,r4,LSL #2
+        CMP r7,#0
+        MOVEQ r0,#'1'
+        MOVNE r0,#'2'
+        STRB r0,[r1,#1]
+        CMP r4,#16
+        MOVLO r5,#0                      ; a slab keeps its colour: only a redraw
+        MOVLO r6,#0
+        MOVHS r6,#&F0000000              ; a key turns from light blue to orange
+        MOVHS r5,#&F0000000
+        CMPHS r7,#1
+        MOVHS r5,#&E0000000
+        BL MarkIcon
+        BVS MarkDone
+        CMP r4,#16
+        BHS MarkDone
+        ADD r4,r4,#FirstLabel            ; its number has no border: reverse it
+        MOV r5,r7
+        MOV r6,#Selected
+        BL MarkIcon
+MarkDone
+        LDMFD sp!,{r4-r7,pc}
+MarkIcon
+        LDR r0,[r12,#Window]
+        ADD r1,r12,#Block
+        STMIA r1,{r0,r4-r6}              ; window, icon, EOR, clear
+        STMFD sp!,{lr}
+        SWI XWimp_SetIconState
+        LDMFD sp!,{pc}
+ ; Move the dragged gun to the level at screen height r5, and show it at once.
+Track
+        STMFD sp!,{r4-r7,lr}
+        ADD r1,r12,#Block
+        LDR r0,[r12,#Window]
+        STR r0,[r1]
+        SWI XWimp_GetWindowState
+        BVS TrackDone
+        LDR r0,[r1,#16]
+        LDR r2,[r1,#24]
+        SUB r0,r0,r2                     ; screen y of work area 0
+        SUB r5,r5,r0
+        ADD r5,r5,#476                   ; level n is the 24 units from 24n here
+        MOV r4,#0
+TrackLevel
+        SUBS r5,r5,#24
+        BLT TrackSet
+        ADD r4,r4,#1
+        CMP r4,#15
+        BLO TrackLevel
+TrackSet
+        ORR r4,r4,r4,LSL #4              ; both halves of the byte
+        LDR r6,[r12,#Gun]
+        MOV r1,r6,LSL #3                 ; red is byte 1, green 2, blue 3
+        LDR r7,[r12,#Chosen]
+        ADD r2,r12,#Palette
+        LDR r0,[r2,r7,LSL #2]
+        MOV r3,#255
+        BIC r3,r0,r3,LSL r1
+        ORR r3,r3,r4,LSL r1
+        CMP r3,r0
+        BEQ TrackDone
+        STR r3,[r2,r7,LSL #2]
+        MOV r0,#1
+        STR r0,[r12,#Changed]
+        BL SetPalette
+        BVS TrackDone
+        SUB r0,r6,#1
+        BL ShowLevel
+        BVS TrackDone
+        LDR r0,[r12,#Window]
+        BL Repaint
+TrackDone
+        LDMFD sp!,{r4-r7,pc}
+ ; Bring well r0 (0 red, 1 green, 2 blue) to the chosen colour's level.
+ShowLevel
+        STMFD sp!,{r4-r10,lr}
+        MOV r6,r0
+        LDR r1,[r12,#Chosen]
+        ADD r2,r12,#Palette
+        LDR r0,[r2,r1,LSL #2]
+        MOV r1,r6,LSL #3
+        ADD r1,r1,#12
+        MOV r0,r0,LSR r1
+        AND r8,r0,#15                    ; new level
+        ADD r1,r12,#Shown
+        LDRB r7,[r1,r6]                  ; level shown
+        CMP r8,r7
+        BEQ ShowLevelDone
+        STRB r8,[r1,r6]
+        MOV r0,r8
+        ADD r1,r12,#LevelText
+        ADD r1,r1,r6,LSL #2
+        BL Decimal
+        MOV r0,#112                      ; from one well to the next
+        MUL r9,r6,r0
+        ADD r9,r9,#WellLeft
+        ADD r10,r8,r8,LSL #1
+        MOV r10,r10,LSL #3               ; 24 a level
+        LDR r3,=TagFloor
+        ADD r10,r10,r3                   ; bottom of the tag
+        LDR r0,[r12,#Window]             ; the column ends behind the tag's middle
+        ADD r1,r6,#FirstColumn
+        ADD r2,r9,#28
+        ADD r4,r9,#68
+        ADD r5,r10,#20
+        SWI XWimp_ResizeIcon
+        BVS ShowLevelDone
+        LDR r0,[r12,#Window]
+        ADD r1,r6,#FirstTag
+        ADD r2,r9,#8
+        MOV r3,r10
+        ADD r4,r9,#88
+        ADD r5,r10,#40
+        SWI XWimp_ResizeIcon
+        BVS ShowLevelDone
+        SUB r0,r7,r8                     ; redraw only from old tag to new
+        ADD r0,r0,r0,LSL #1
+        MOV r0,r0,LSL #3                 ; signed distance to the old tag
+        CMP r0,#0
+        ADDLT r2,r10,r0
+        MOVGE r2,r10
+        ADDGE r4,r10,r0
+        MOVLT r4,r10
+        ADD r4,r4,#40
+        LDR r0,[r12,#Window]
+        ADD r1,r9,#8
+        ADD r3,r9,#88
+        SWI XWimp_ForceRedraw
+ShowLevelDone
+        LDMFD sp!,{r4-r10,pc}
+ ; With more than 16 colours the screen holds nearest matches, which a new palette
+ ; does not alter: redraw the rack (r0 = Window) or the whole screen (r0 = -1).
+Repaint
+        STMFD sp!,{r4,lr}
+        MOV r4,r0
+        MOV r0,#-1
+        MOV r1,#3                        ; highest logical colour
+        SWI XOS_ReadModeVariable
+        MOVVS r2,#0
+        CMP r2,#15
+        BLS RepaintDone
+        MOV r0,r4
+        MOV r1,#0
+        CMN r4,#1
+        MOVEQ r2,#0
+        MOVEQ r3,#&4000
+        MOVEQ r4,#&4000
+        LDRNE r2,=-488
+        MOVNE r3,#376
+        MOVNE r4,#-80
+        SWI XWimp_ForceRedraw
+RepaintDone
+        LDMFD sp!,{r4,pc}
+ ; Write r0 (0-99) in decimal at r1 with a zero byte. Corrupts r0-r2.
+Decimal
+        MOV r2,#'0'
+DecimalTen
+        CMP r0,#10
+        SUBHS r0,r0,#10
+        ADDHS r2,r2,#1
+        BHS DecimalTen
+        CMP r2,#'0'
+        STRNEB r2,[r1],#1
+        ADD r0,r0,#'0'
+        STRB r0,[r1],#1
+        MOV r2,#0
+        STRB r2,[r1]
         MOV pc,lr
- ; r0 = flags for swatch r8: its own background colour, contrasting text.
-SwatchFlags
-        STMFD sp!,{r1,lr}
-        LDR r0,SwatchBase
-        ORR r0,r0,r8,LSL #28
-        ADRL r1,Contrast
-        LDRB r1,[r1,r8]
-        ORR r0,r0,r1,LSL #24
-        LDMFD sp!,{r1,pc}
  ; Create r8 icons from 32-byte definitions at r9 in r0 (default: Window).
 MakeIcons
         LDR r0,[r12,#Window]
@@ -864,99 +1075,23 @@ MakeIcon
         BNE MakeIcon
 MakeIconsDone
         LDMFD sp!,{r4,pc}
- ; Show the selection: its number in the swatch, or the control inverted.
 Refresh
-        STMFD sp!,{r4-r9,lr}
+ ; Read the palette and bring the window up to date. Preserves r4-r11.
+        STMFD sp!,{r4,lr}
         BL Read
         BVS RefreshDone
-        MOV r8,#0
-RefreshSwatch
-        ADD r0,r12,#SwatchText
-        ADD r0,r0,r8,LSL #2
-        LDR r2,[r12,#Selected]
-        CMP r2,r8
-        MOVNE r3,#0
-        BNE RefreshText
-        CMP r8,#10
-        MOVLT r3,#'0'
-        ADDLT r3,r3,r8
-        SUBGE r3,r8,#10
-        ADDGE r3,r3,#'0'
-        MOVGE r4,#'1'
-        ORRGE r3,r4,r3,LSL #8
-RefreshText
-        STR r3,[r0]
-        ADD r1,r12,#Block
-        LDR r0,[r12,#Window]
-        STR r0,[r1]
-        STR r8,[r1,#4]
-        LDR r2,[r12,#Selected]
-        CMP r2,r8
-        MOVEQ r0,#4                      ; outline the selected swatch
-        MOVNE r0,#0
-        STR r0,[r1,#8]
-        MOV r0,#4
-        STR r0,[r1,#12]
-        SWI XWimp_SetIconState
-        BVS RefreshDone
-        ADD r8,r8,#1
-        CMP r8,#16
-        BNE RefreshSwatch
-RefreshControl
-        ADD r1,r12,#Block
-        LDR r0,[r12,#Window]
-        STR r0,[r1]
-        STR r8,[r1,#4]
-        LDR r2,[r12,#Selected]
-        CMP r2,r8
-        MOVEQ r0,#&70000000              ; inverted: black background, white text
-        MOVNE r0,#&07000000              ; white background, black text
-        STR r0,[r1,#8]
-        MOV r0,#&FF000000
-        STR r0,[r1,#12]
-        SWI XWimp_SetIconState
-        BVS RefreshDone
-        ADD r8,r8,#1
-        CMP r8,#20
-        BNE RefreshControl
-        BL ResizeSliders
-RefreshDone
-        LDMFD sp!,{r4-r9,pc}
- ; Slider fills are real window icons, resized through the maintained Wimp API.
-ResizeSliders
-        STMFD sp!,{r8-r10,lr}
-        BL SelectedEntry
-        ADD r1,r12,#Palette
-        LDR r10,[r1,r0,LSL #2]
-        MOV r8,#0
-ResizeSlider
-        MOV r3,r8,LSL #3
-        ADD r3,r3,#12
-        MOV r4,r10,LSR r3
-        AND r4,r4,#15
-        MOV r2,r4,LSL #4                 ; 16 OS units per step, full at 240
-        ADD r4,r2,#20
-        MOV r2,#32
-        MUL r3,r8,r2
-        RSB r3,r3,#0
-        SUB r5,r3,#20                    ; fill top, inside the outline
-        SUB r3,r3,#36                    ; fill bottom
-        MOV r2,#20
-        ADD r1,r8,#23
-        LDR r0,[r12,#Window]
-        SWI XWimp_ResizeIcon
-        BVS ResizeDone
-        ADD r8,r8,#1
-        CMP r8,#3
-        BNE ResizeSlider
-        LDR r0,[r12,#Window]             ; redraw the slider band
-        MOV r1,#0
-        MOV r2,#-112
-        MOV r3,#288
         MOV r4,#0
-        SWI XWimp_ForceRedraw
-ResizeDone
-        LDMFD sp!,{r8-r10,pc}
+RefreshWell
+        MOV r0,r4
+        BL ShowLevel
+        BVS RefreshDone
+        ADD r4,r4,#1
+        CMP r4,#3
+        BNE RefreshWell
+        LDR r0,[r12,#Window]
+        BL Repaint
+RefreshDone
+        LDMFD sp!,{r4,pc}
 
 Copy
         LDRB r3,[r0],#1
@@ -978,53 +1113,99 @@ Quit
         LTORG
 TaskMagic DCB "TASK"
 TrueWord DCB "TRUE"
-SwatchBase DCD &00003139             ; text, centred, filled, indirected, click
 PaletteType DCD &FED
 ModeMessage DCD &400C1
 Messages DCD 2,3,9,&400C1,0
-ModeNumbers DCD 12,15,35,36
- ; Contrasting text colour for each swatch's own Wimp colour.
-Contrast DCB 7,7,7,7,0,0,0,0,0,7,7,0,7,0,7,7
+ModeNumbers DCB 12,15,35,36
 BarDefinition
         DCD -1,0,0,68,68,&0000301A
         DCB "palette",0,0,0,0,0
 WindowDefinition
-OpenDefinition
-        DCD 500,260,788,620,0,0,-1
-        DCD &87000002 ; owner redraws live sliders; Wimp draws the icon definitions
-        DCB 7,2,7,1,3,1,12,0
-        DCD 0,-360,288,0
-        DCD &3D,0,1,0
+        DCD 264,240,1016,808,0,0,-1
+        DCD &87000012
+        DCB 7,2,7,8,3,1,12,0
+        DCD 0,-568,752,0
+        DCD &3D,&3000,1,0
         DCB "Palette",0,0,0,0,0
         DCD 0
- ; Icons 16-19 Bor/Ms1/Ms2/Ms3, 20-22 slider outlines, 23-25 fills, 26-28 R/G/B.
-ControlDefinitions
-        DCD 16,-344,76,-300,&0700303D
-        DCB "Bor",0,0,0,0,0,0,0,0,0
-        DCD 82,-344,142,-300,&0700303D
-        DCB "Ms1",0,0,0,0,0,0,0,0,0
-        DCD 148,-344,208,-300,&0700303D
-        DCB "Ms2",0,0,0,0,0,0,0,0,0
-        DCD 212,-344,272,-300,&0700303D
-        DCB "Ms3",0,0,0,0,0,0,0,0,0
-        DCD 16,-40,260,-16,&17003024
-        DCB "",0,0,0,0,0,0,0,0,0,0,0,0
-        DCD 16,-72,260,-48,&17003024
-        DCB "",0,0,0,0,0,0,0,0,0,0,0,0
-        DCD 16,-104,260,-80,&17003024
-        DCB "",0,0,0,0,0,0,0,0,0,0,0,0
-        DCD 20,-36,21,-20,&50003020
-        DCD 0,0,0
-        DCD 20,-68,21,-52,&50003020
-        DCD 0,0,0
-        DCD 20,-100,21,-84,&50003020
-        DCD 0,0,0
-        DCD 264,-44,288,-12,&17000011
-        DCB "R",0,0,0,0,0,0,0,0,0,0,0
-        DCD 264,-76,288,-44,&17000011
-        DCB "G",0,0,0,0,0,0,0,0,0,0,0
-        DCD 264,-108,288,-76,&17000011
-        DCB "B",0,0,0,0,0,0,0,0,0,0,0
+OpenDefinition
+        DCD 264,240,1016,808,0,0,-1
+ ; Main window icons: box, flags, then text, validation and length, or the text.
+IconDefinitions
+ ; 0-15: the colour slabs, each filled with its own colour.
+        DCD 72,-124,184,-80,&0700313D,NoText-Base,-Edges,1
+        DCD 72,-176,184,-132,&1700313D,NoText-Base,-Edges-4,1
+        DCD 72,-228,184,-184,&2700313D,NoText-Base,-Edges-8,1
+        DCD 72,-280,184,-236,&3700313D,NoText-Base,-Edges-12,1
+        DCD 72,-332,184,-288,&4700313D,NoText-Base,-Edges-16,1
+        DCD 72,-384,184,-340,&5700313D,NoText-Base,-Edges-20,1
+        DCD 72,-436,184,-392,&6700313D,NoText-Base,-Edges-24,1
+        DCD 72,-488,184,-444,&7700313D,NoText-Base,-Edges-28,1
+        DCD 256,-124,368,-80,&8700313D,NoText-Base,-Edges-32,1
+        DCD 256,-176,368,-132,&9700313D,NoText-Base,-Edges-36,1
+        DCD 256,-228,368,-184,&A700313D,NoText-Base,-Edges-40,1
+        DCD 256,-280,368,-236,&B700313D,NoText-Base,-Edges-44,1
+        DCD 256,-332,368,-288,&C700313D,NoText-Base,-Edges-48,1
+        DCD 256,-384,368,-340,&D700313D,NoText-Base,-Edges-52,1
+        DCD 256,-436,368,-392,&E700313D,NoText-Base,-Edges-56,1
+        DCD 256,-488,368,-444,&F700313D,NoText-Base,-Edges-60,1
+ ; 16-19: the colours that can only be named.
+        DCD 24,-552,152,-504,&F700313D,BorderKey-Base,-Edges-64,7
+        DCD 168,-552,344,-504,&F700313D,Pointer1Key-Base,-Edges-68,10
+        DCD 360,-552,536,-504,&F700313D,Pointer2Key-Base,-Edges-72,10
+        DCD 552,-552,728,-504,&F700313D,Pointer3Key-Base,-Edges-76,10
+ ; 20-35: the numbers beside the slabs.
+        DCD 24,-124,68,-80,&80003039
+        DCB "0",0,0,0,0,0,0,0,0,0,0,0
+        DCD 24,-176,68,-132,&80003039
+        DCB "1",0,0,0,0,0,0,0,0,0,0,0
+        DCD 24,-228,68,-184,&80003039
+        DCB "2",0,0,0,0,0,0,0,0,0,0,0
+        DCD 24,-280,68,-236,&80003039
+        DCB "3",0,0,0,0,0,0,0,0,0,0,0
+        DCD 24,-332,68,-288,&80003039
+        DCB "4",0,0,0,0,0,0,0,0,0,0,0
+        DCD 24,-384,68,-340,&80003039
+        DCB "5",0,0,0,0,0,0,0,0,0,0,0
+        DCD 24,-436,68,-392,&80003039
+        DCB "6",0,0,0,0,0,0,0,0,0,0,0
+        DCD 24,-488,68,-444,&80003039
+        DCB "7",0,0,0,0,0,0,0,0,0,0,0
+        DCD 208,-124,252,-80,&80003039
+        DCB "8",0,0,0,0,0,0,0,0,0,0,0
+        DCD 208,-176,252,-132,&80003039
+        DCB "9",0,0,0,0,0,0,0,0,0,0,0
+        DCD 208,-228,252,-184,&80003039
+        DCB "10",0,0,0,0,0,0,0,0,0,0
+        DCD 208,-280,252,-236,&80003039
+        DCB "11",0,0,0,0,0,0,0,0,0,0
+        DCD 208,-332,252,-288,&80003039
+        DCB "12",0,0,0,0,0,0,0,0,0,0
+        DCD 208,-384,252,-340,&80003039
+        DCB "13",0,0,0,0,0,0,0,0,0,0
+        DCD 208,-436,252,-392,&80003039
+        DCB "14",0,0,0,0,0,0,0,0,0,0
+        DCD 208,-488,252,-444,&80003039
+        DCB "15",0,0,0,0,0,0,0,0,0,0
+ ; 36-38: the wells of red, green and blue.
+        DCD 408,-488,504,-80,&C700313D,NoText-Base,Sunken-Base,1
+        DCD 520,-488,616,-80,&C700313D,NoText-Base,Sunken-Base,1
+        DCD 632,-488,728,-80,&C700313D,NoText-Base,Sunken-Base,1
+ ; 39-41: their columns, and 42-44: their number tags, all at level 0.
+        DCD 436,-484,476,-464,&B7003020,0,0,0
+        DCD 548,-484,588,-464,&A7003020,0,0,0
+        DCD 660,-484,700,-464,&87003020,0,0,0
+        DCD 416,-484,496,-444,&E700313D,-LevelText,Raised-Base,4
+        DCD 528,-484,608,-444,&E700313D,-LevelText-4,Raised-Base,4
+        DCD 640,-484,720,-444,&E700313D,-LevelText-8,Raised-Base,4
+ ; 45: what is being edited; 46-48: the headings.
+        DCD 24,-64,368,-16,&C800013D,-NameText,Sunken-Base,20
+        DCD 408,-64,504,-16,&80000019
+        DCB "Red",0,0,0,0,0,0,0,0,0
+        DCD 520,-64,616,-16,&80000019
+        DCB "Green",0,0,0,0,0,0,0
+        DCD 632,-64,728,-16,&80000019
+        DCB "Blue",0,0,0,0,0,0,0,0
 SaveDefinition
         DCD 0,0,296,180,0,0,-1
         DCD &84000012
@@ -1041,37 +1222,48 @@ SaveIconDefinitions
         DCD 0,-1,64
         DCD 224,-168,280,-120,&C700303D
         DCB "OK",0,0,0,0,0,0,0,0,0,0
-MainDefinition
+ ; Menus: copied to workspace, where their pointers are filled in.
+MenuDefinitions
         DCB "Palette",0,0,0,0,0
         DCB 7,2,7,0
-        DCD 160,44,0
-        DCD 0,-1,&07000001
-        DCB "Invert",0,0,0,0,0,0
-        DCD 0,-1,&07000001
-        DCB "Mode",0,0,0,0,0,0,0,0
-        DCD 0,-1,&07000001
-        DCB "Save",0,0,0,0,0,0,0,0
-        DCD 128,-1,&07000001
-        DCB "Default",0,0,0,0,0
-ModesDefinition
-        DCB "Mode",0,0,0,0,0,0,0,0
+        DCD 208,44,0
+        DCD 0,-1,&07000021
+        DCB "Invert greys"
+        DCD 2,-1,&07000021
+        DCB "Standard set"
+        DCD 0,-1,&07000021
+        DCB "Screen mode",0
+        DCD &80,-1,&07000021
+        DCB "Save colours"
+        DCB "Screen mode",0
         DCB 7,2,7,0
-        DCD 288,44,0
-        DCD 0,-1,&07000101
-        DCD 0,-1,16
-        DCD 0,-1,&07000101
-        DCD 0,-1,17
-        DCD 0,-1,&07000101
-        DCD 0,-1,13
-        DCD 0,-1,&07000101
-        DCD 0,-1,14
-        DCD 132,-1,&07000101
-        DCD 0,0,8
-Mode12Label DCB "12 (16 colours)",0
-Mode15Label DCB "15 (256 colours)",0
-Mode35Label DCB "35 (wide 16)",0
-Mode36Label DCB "36 (wide 256)",0
-Digits DCB "D",0
+        DCD 432,44,0
+        DCD 0,-1,&07000121,Mode12Text-Base,-1,26
+        DCD 0,-1,&07000121,Mode15Text-Base,-1,27
+        DCD 0,-1,&07000121,Mode35Text-Base,-1,26
+        DCD 2,-1,&07000121,Mode36Text-Base,-1,27
+        DCD &80,-1,&07000021
+        DCB "Other",0,0,0,0,0,0,0
+        DCB "Mode number",0
+        DCB 7,2,7,0
+        DCD 192,44,0
+        DCD &84,-1,&07000121,0,0,3
+MenuEnd
+Raised DCB "R1",0
+Sunken DCB "R2",0
+NoText DCB 0
+BorderKey DCB "Border",0
+Pointer1Key DCB "Pointer 1",0
+Pointer2Key DCB "Pointer 2",0
+Pointer3Key DCB "Pointer 3",0
+ColourWord DCB "Colour ",0
+BorderWords DCB "Screen border",0
+PointerWords DCB "Pointer colour ",0
+Mode12Text DCB "12  640 x 256, 16 colours",0
+Mode15Text DCB "15  640 x 256, 256 colours",0
+Mode35Text DCB "35  768 x 288, 16 colours",0
+Mode36Text DCB "36  768 x 288, 256 colours",0
+Digits DCB "A0-9",0
 DefaultName DCB "Palette",0
 WimpPaletteCommand DCB "WimpPalette "
         ALIGN

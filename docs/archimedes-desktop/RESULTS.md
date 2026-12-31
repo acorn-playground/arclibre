@@ -52,30 +52,9 @@ source cohorts. DisplayManager is a mode chooser, not a substitute palette
 editor. The icon uses the existing `palette` sprite in the pinned Apache-licensed
 Wimp source assets; no proprietary ROM image or external artwork is used.
 
-Version 0.10 (module title `PaletteUtil`, task "Palette Utility") follows the
-3.11 utility closely: the RISC OS 3 User Guide (3.10, pp.115-118), the PRM
-(vol. 3) and measured 3.11 screenshots. It starts through Service_StartWimp.
-Its window (288 × 360 OS units, Back and Close only) has three outlined R/G/B
-sliders, sixteen contiguous swatches (the selected one shows its logical colour
-number in a contrasting colour inside an outline) and Bor/Ms1/Ms2/Ms3 boxes,
-inverted when selected. Dragging a slider changes the screen live;
-Message_PaletteChange is broadcast on release. Releasing after editing colour 0
-or 7 re-spreads greys 1-6 in VIDC1's four-bit steps (`n0 + (n7-n0)·i/7`,
-truncated), which reproduces the standard greys exactly.
-
-The icon-bar menu is the original Invert, Mode ⇒, Save ⇒, Default. Mode lists
-12 (16 colours), 15 (256 colours), 35 (wide 16) and 36 (wide 256) for the
-standard monitor, plus a writable mode field; unsupported modes report the real
-error. Save opens a "Save as" box with the palette-file icon: drag it to a
-directory (DataSave/DataSaveAck/DataLoad) or enter a full pathname. The file is
-type &FED in the PRM's VDU 19 form (colours 0-15, border, pointer 1-3).
-Dropping a palette file on the icon or window applies it through the Wimp's
-`*WimpPalette`. Invert reverses greys 0-7; Default applies Wimp_SetPalette's
-standard palette. There is no Quit, as in the original.
-
-This is new ArcLibre code reproducing the documented appearance and behaviour,
-not Acorn's unpublished implementation. Not modelled: other monitor types' mode
-lists, 256-colour slider behaviour, and an Info box (the 3.1 menu has none).
+The module title is `PaletteUtil` and the task "Palette Utility". Its design was
+replaced after release 0.10.0; [the palette report](../palette/RESULTS.md) describes
+the present one. The history and measurements below are of version 0.10 and earlier.
 
 ### Default border colour
 

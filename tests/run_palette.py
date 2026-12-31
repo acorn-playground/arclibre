@@ -21,7 +21,7 @@ def trial(n):
  p=out/f'cold-{n}';shutil.rmtree(p,ignore_errors=True);print('palette-cold-'+str(n),flush=True)
  with (out/f'cold-{n}.log').open('w') as log:subprocess.run([str(REPO/'build/harness-patched/release/PaletteProbe'),str(root/'arclibre.rom'),str(root),str(p)],stdout=log,stderr=subprocess.STDOUT,check=True)
  r=json.loads((p/'result.json').read_text());assert r['status']=='PASS' and r['task_count']==desktop_task_count(root) and not r['errors']
- assert r['palette_closes']==1 and r['palette_redraws']>0
+ assert r['palette_closes']==1
  assert r['mode_calls']==[15,35,36,12,15,12,3] and len(r['expected_errors'])==1
  assert any(v['component']=='ArcPalette' and v['psr']&3==0 for v in r['initialisations'])
  t=verify(p,required=['ArcPalette','Wimp','Colours'],root=root)
@@ -33,7 +33,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:results=list(p
 same(results)
 probe_exit(out,root/'arclibre.rom',results[0],'Palette')
 finish(out,dict(status='PASS',rom_sha256=results[0]['result']['rom_sha256'],identical_repetitions=True,actual_vidc_rgb_changes=True,channel_clamping=True,
- selected_swatch_numbered_and_outlined=True,selected_control_inverted=True,menu_items_match_311=['Invert','Mode','Save','Default'],default_palette=True,invert=True,
+ choice_named_and_marked=True,levels_shown_as_numbers=True,menu_items=['Invert greys','Standard set','Screen mode','Save colours'],default_palette=True,invert=True,
  greys_follow_colours_0_and_7=True,save_box_writes_vdu19_palette_file=True,dropped_palette_file_loads=True,modes=[12,15,35,36],typed_mode=True,rejected_mode_recovery=True,
  close_reopen=True,pointer_leave_preserves_window=True,title_drag=True,border_and_pointer_colours=True,default_border_matches_desktop_background=True,
  plain_original_furniture=True,bitmap_font_and_flat_cmos=True,no_guest_code_injection=True,emulator_unchanged=True,observations=results[0]))

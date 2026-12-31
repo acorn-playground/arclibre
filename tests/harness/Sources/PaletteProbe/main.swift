@@ -114,8 +114,11 @@ func menuItem(_ n:Int){let m=menus.last{$0["pointer"] != 0xffffffff}!;click(Int(
 let original=m.vidc.palette, border=m.vidc.border, pointer=m.vidc.cursorPalette
 // RISC OS 3.11 shows the desktop background grey (Wimp colour 4) in the border.
 check(border & 0xfff == 0x777 && original.contains{$0 & 0xfff == border & 0xfff},"default border matches desktop background")
+func screenBytes()->[UInt8] {let screen=word(0x10c0),line=word(0x1088);return (0..<Int(line)*256).map{m.memc.debugRead(screen+UInt32($0),space:.logical)!}}
+let closedScreen=screenBytes()
 click(1148,60);run(24_000_000);capture("palette-open")
-check(isOpen() && paletteRedraws>0,"real redraw request paints open editor")
+// The Wimp draws the whole window: it has no redraw requests of its own.
+check(isOpen() && zip(closedScreen,screenBytes()).filter{$0 != $1}.count>20000,"the open editor is painted on the screen")
 move(800,900);move(600,500);move(100,400);run(4_800_000);capture("pointer-left")
 check(isOpen() && paletteCloses==0 && taskCount()==desktopTasks,"leaving editor does not close window or task")
 let beforeDrag=editor("w_wax0")
@@ -127,76 +130,83 @@ capture("dragged")
 let tools=wimp("tool_list")
 for name in ["tool_tbarlcap","tool_vwelltcap","tool_hwelllcap"] {check(word(tools+wimpSyms[name]!["value"]!.uint32Value)==0,"plain furniture: \(name)")}
 let ws=moduleWorkspace("ArcPalette")
-func label(_ n:Int)->String {text(ws+680+UInt32(n*4))}
-func swatchFlags(_ n:Int)->UInt32 {word(editor("w_icons")+UInt32(n*32)+16)}
-// 3.11 layout: the selected swatch shows its number inside an outline.
-check(label(0)=="0" && swatchFlags(0)&4 != 0 && (1..<16).allSatisfy{label($0).isEmpty && swatchFlags($0)&4==0},"initial selection numbered and outlined")
-// Select swatch one to avoid changing standard white/black, then drag all RGB channels.
-clickWork(112,-142)
-check(word(ws+16)==1 && label(1)=="1" && swatchFlags(1)&4 != 0 && label(0).isEmpty && swatchFlags(0)&4==0,"swatch selection shows its number")
-for (i,y) in [-28,-60,-92].enumerated(){
- clickWork(24,y);run(2_400_000)
- check((m.vidc.palette[1] >> UInt32(i*4)) & 15 == 0,"slider low endpoint")
- let x=Int(editor("w_wax0")),top=Int(editor("w_way1"))
- move(x+24,top+y);m.keyDown(0x70);run(2_400_000);move(x+144,top+y);run(2_400_000)
- check((m.vidc.palette[1] >> UInt32(i*4)) & 15 == 8,"live slider changes before release")
- move(x+400,top+y);run(2_400_000)
- check((m.vidc.palette[1] >> UInt32(i*4)) & 15 == 15,"drag clamps beyond high endpoint")
+// Icons 0-15 are the colours, 16-19 the border and pointer keys and 20-35 the
+// colours' numbers; the workspace names the choice (712) and shows the levels (732).
+func iconFlags(_ n:Int)->UInt32 {word(editor("w_icons")+UInt32(n*32)+16)}
+func chosen(_ n:Int,_ name:String)->Bool {word(ws+16)==UInt32(n) && text(ws+712)==name && (0..<20).allSatisfy{text(ws+1216+UInt32($0*4))==($0==n ? "R2":"R1") && iconFlags($0)&0x200000==0 && ($0<16 || iconFlags($0)>>28==($0==n ? 14:15))} && (20..<36).allSatisfy{(iconFlags($0)&0x200000 != 0)==(n<16 && $0==n+20)}}
+func choose(_ n:Int){clickWork(n<8 ? 128:312,-102-52*(n%8))}
+func levelText(_ gun:Int)->String {text(ws+732+UInt32(gun*4))}
+let wellX=[456,568,680]
+func levelY(_ level:Int)->Int {-464+24*level}
+check(chosen(0,"Colour 0"),"initial choice named, pressed and reversed")
+// Edit colour one to avoid changing standard white/black, then drag all RGB channels.
+choose(1)
+check(chosen(1,"Colour 1"),"choosing a colour shows its name")
+choose(14);check(chosen(14,"Colour 14"),"second column chooses");clickWork(46,-154);check(chosen(1,"Colour 1"),"a number chooses its colour")
+for (i,wx) in wellX.enumerated(){
+ clickWork(wx,levelY(0));run(2_400_000)
+ check((m.vidc.palette[1] >> UInt32(i*4)) & 15 == 0 && levelText(i)=="0","well low endpoint")
+ let x=Int(editor("w_wax0"))+wx,top=Int(editor("w_way1"))
+ move(x,top+levelY(0));m.keyDown(0x70);run(2_400_000);move(x,top+levelY(8));run(2_400_000)
+ check((m.vidc.palette[1] >> UInt32(i*4)) & 15 == 8 && levelText(i)=="8","live level changes before release")
+ if i==0 {capture("dragging")}
+ move(x,top+60);run(2_400_000)
+ check((m.vidc.palette[1] >> UInt32(i*4)) & 15 == 15 && levelText(i)=="15","drag clamps beyond high endpoint")
  m.keyUp(0x70);run(4_800_000)
  check(isOpen(),"drag outside does not close editor")
 }
 capture("sliders")
 check(m.vidc.border==border && m.vidc.cursorPalette==pointer,"desktop colour editing preserves border and pointer")
 for i in 0..<4 {
- clickWork(46+i*66,-322)
- // The control being edited is inverted: black background, white text.
- check((word(editor("w_icons")+UInt32((16+i)*32)+16)>>24)==0x70,"selected Bor/Ms control is inverted")
+ clickWork([88,256,448,640][i],-528)
+ check(chosen(16+i,i==0 ? "Screen border":"Pointer colour \(i)"),"border or pointer key chosen and named")
  let previous=i==0 ? m.vidc.border:m.vidc.cursorPalette[i]
  let target:UInt32=previous&15==0 ? 15:0
- clickWork(target==15 ? 258:24,-28);run(2_400_000)
+ clickWork(wellX[0],levelY(Int(target)));run(2_400_000)
  let actual=i==0 ? m.vidc.border:m.vidc.cursorPalette[i]
  check(actual==(previous & ~UInt32(15))|target,"border/pointer RGB changes actual VIDC register")
 }
 capture("border-pointer")
-// The original icon-bar menu: Invert, Mode, Save, Default (no Restore or Quit).
+// The icon-bar menu; there is no Quit.
 menu();capture("palette-menu")
-check((0..<4).map{text(ws+384+28+UInt32($0*24)+12)}==["Invert","Mode","Save","Default"],"3.11 menu items")
-menuItem(3);capture("defaulted")
+check((0..<4).map{String(text(ws+384+28+UInt32($0*24)+12).prefix(12))}==["Invert greys","Standard set","Screen mode","Save colours"],"menu items")
+menuItem(1);capture("defaulted")
 check(m.vidc.palette==original && m.vidc.border & 0xfff==0x777 && m.vidc.cursorPalette==pointer,"Default restores standard colours, grey border and pointer")
 // Colour 0 or 7: releasing re-spreads grey tones 1-6 between them.
-clickWork(48,-142)
+choose(0)
 let x0=Int(editor("w_wax0")),top0=Int(editor("w_way1"))
-move(x0+144,top0-28);m.keyDown(0x70);run(2_400_000);move(x0+16,top0-28);run(2_400_000);m.keyUp(0x70);run(9_600_000)
+move(x0+wellX[0],top0+levelY(8));m.keyDown(0x70);run(2_400_000);move(x0+wellX[0],top0+levelY(0));run(2_400_000);m.keyUp(0x70);run(9_600_000)
 check(m.vidc.palette[0] & 15==0 && (1...6).allSatisfy{m.vidc.palette[$0] & 15==0} && (1...6).allSatisfy{(m.vidc.palette[$0]>>4)&15==(original[$0]>>4)&15},"greys 1-6 follow colour 0 on release")
 capture("greys-spread")
-menu();menuItem(3)
+menu();menuItem(1)
 menu();menuItem(0);capture("inverted")
 check(Array(m.vidc.palette.prefix(8))==Array(original.prefix(8).reversed()),"Invert reverses desktop greys")
 let inverted=m.vidc.palette
 func menuWindow(_ level:Int,_ name:String)->UInt32 {let h=word(moduleWorkspace("Wimp")+wimpSyms["menuhandles"]!["value"]!.uint32Value+UInt32(level*4));return word(h-1+wimpSyms[name]!["value"]!.uint32Value)}
 func press(_ k:UInt8){m.keyDown(k);run(1_920_000);m.keyUp(k);run(2_400_000)}
+let divider=24 // the Wimp's dotted line below an item
 func submenu(_ item:Int){
  menu()
- move(Int(menuWindow(0,"w_wax1"))-20,Int(menuWindow(0,"w_way1"))-22-item*44);run(24_000_000)
+ move(Int(menuWindow(0,"w_wax1"))-20,Int(menuWindow(0,"w_way1"))-22-item*44-(item>1 ? divider:0));run(24_000_000)
  check(Int32(bitPattern:wimp("menuSP"))>=4,"real submenu opens")
 }
 // Save: the real save box, typed full pathname, then Return.
-submenu(2);capture("save-box")
+submenu(3);capture("save-box")
 m.keyDown(0x3b);press(ArcKey.forCharacter("u")!.0);m.keyUp(0x3b);run(720_000)
 for ch in "ADFS::0.$.Pal" {let (k,shift)=ArcKey.forCharacter(ch)!;if shift{m.keyDown(0x4c);run(720_000)};press(k);if shift{m.keyUp(0x4c);run(720_000)}}
 press(0x47);run(48_000_000);capture("saved")
 check(Int32(bitPattern:wimp("menuSP"))<0,"saving closes the menu")
 try Data(disc.mergedImage()).write(to:out.appendingPathComponent("saved.adf"))
-menu();menuItem(3);check(m.vidc.palette==original,"Default before reload")
+menu();menuItem(1);check(m.vidc.palette==original,"Default before reload")
 // Load: drag the saved file from a real Filer window onto the Palette window.
 click(64,60);run(24_000_000*10);capture("floppy-root")
 guard let fw=filingWindows.last?["definition"] as? [UInt32],let fi=filingIcons.last(where:{$0["text"] as? String=="Pal"})?["definition"] as? [UInt32] else {check(false,"Filer shows the saved palette file");exit(1)}
 let fx=Int(Int32(bitPattern:fw[0]))+(Int(Int32(bitPattern:fi[0]))+Int(Int32(bitPattern:fi[2])))/2-Int(Int32(bitPattern:fw[4]))
 let fy=Int(Int32(bitPattern:fw[3]))+(Int(Int32(bitPattern:fi[1]))+Int(Int32(bitPattern:fi[3])))/2-Int(Int32(bitPattern:fw[5]))
 move(fx,fy);m.keyDown(0x70);run(4_800_000);m.mouseMove(dx:8,dy:-8);run(4_800_000)
-move(Int(editor("w_wax0"))+144,Int(editor("w_way1"))-230);run(4_800_000);m.keyUp(0x70);run(48_000_000);capture("loaded")
+move(Int(editor("w_wax0"))+700,Int(editor("w_way1"))-540);run(4_800_000);m.keyUp(0x70);run(48_000_000);capture("loaded")
 check(m.vidc.palette==inverted,"a palette file dropped on the window is loaded")
-menu();menuItem(3)
+menu();menuItem(1)
 // Close the Filer window, which opened over the Palette window's title bar.
 click(Int(Int32(bitPattern:fw[0]))+64,Int(Int32(bitPattern:fw[3]))+20);run(24_000_000)
 // The close gadget must really close, and moving the pointer afterwards must not reopen it.
@@ -205,8 +215,8 @@ check(!isOpen() && paletteCloses==1,"close request closes editor exactly once")
 move(100,400);check(!isOpen(),"closed window stays closed")
 click(1148,60);run(2_400_000);capture("reopened")
 check(isOpen(),"icon bar reopens editor")
-func modeMenu(){submenu(1);capture("mode-menu")}
-func modeChoice(_ index:Int){let x=Int(menuWindow(1,"w_wax0"))+64,y=Int(menuWindow(1,"w_way1"))-22-index*44;click(x,y);run(24_000_000)}
+func modeMenu(){submenu(2);capture("mode-menu")}
+func modeChoice(_ index:Int){let x=Int(menuWindow(1,"w_wax0"))+64,y=Int(menuWindow(1,"w_way1"))-22-index*44;click(x,y);run(24_000_000*4)}
 for (index,number,bpp) in [(1,15,3),(2,35,2),(3,36,3),(0,12,2)] {
  modeMenu();modeChoice(index);capture("mode-"+String(number))
  check(modeCalls.last==UInt32(number) && wimp("currentmode")==UInt32(number),"menu calls real Wimp_SetMode")
@@ -215,12 +225,13 @@ for (index,number,bpp) in [(1,15,3),(2,35,2),(3,36,3),(0,12,2)] {
 }
 func enterMode(_ value:String){
  modeMenu()
- // Moving into a writable menu item gives it the caret; clicking selects it.
- move(Int(menuWindow(1,"w_wax0"))+64,Int(menuWindow(1,"w_way1"))-198)
- run(4_800_000)
+ // Other leads to a writable item, which has the caret once the pointer is in it.
+ move(Int(menuWindow(1,"w_wax1"))-20,Int(menuWindow(1,"w_way1"))-198-divider);run(24_000_000)
+ check(Int32(bitPattern:wimp("menuSP"))>=8,"Other opens the mode number")
+ move(Int(menuWindow(2,"w_wax0"))+64,Int(menuWindow(2,"w_way1"))-22);run(4_800_000)
  m.keyDown(0x3b);press(ArcKey.forCharacter("u")!.0);m.keyUp(0x3b);run(720_000)
  for ch in value {press(ArcKey.forCharacter(ch)!.0)}
- check(text(ws+660)==value,"typed mode reaches the actual writable menu buffer")
+ check(text(ws+708)==value,"typed mode reaches the actual writable menu buffer")
  capture("typed-mode")
  press(0x47);run(96_000_000)
 }

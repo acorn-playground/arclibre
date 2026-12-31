@@ -21,7 +21,7 @@ from verify_filer_disc import read_directory
 import basic_squish,check_basic_squish
 def sha(b):return hashlib.sha256(b).hexdigest()
 # The section icons of Configure 3.60's own Sprites file (Apache-2.0, pinned in
-# manifests/configure-inputs.json) that the 3.11 Configuration window shows;
+# manifests/configure-inputs.json) that !Configure's panel shows;
 # renamed so that they cannot replace sprites already in the Wimp's pool.
 # (pinned name, ROM name): cfg_ keeps them apart in the Wimp pool; 12 characters at most.
 CONFIGURE_SPRITES=['discs','floppies','mouse','keyboard','memory','sound','screen','fonts','windows','n_net','n_fs',('n_spooler','n_spool')]
