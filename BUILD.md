@@ -16,6 +16,10 @@ flex, GNU M4, pkg-config's aclocal macros and the zlib headers. On Ubuntu:
 sudo apt install make patch libtool bison flex m4 pkgconf zlib1g-dev
 ```
 
+**Tests:** the desktop drag gate (`tests/run_desktop_actions.py`, part of the
+release suite) also needs Python's Pillow (`pip install Pillow`, in a virtual
+environment if you prefer).
+
 Tested on Ubuntu 26.04 (x86-64) with Swift 6.4.1, Clang 21, glibc 2.43, GNU
 Libtool 2.5.4, Bison 3.8.2 and flex 2.6.4. Windows has not been tried.
 
