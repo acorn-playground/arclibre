@@ -146,7 +146,7 @@ gives the evidence, and lists what the repository does not establish.
 
 | Component | Sources used |
 |---|---|
-| !Calc | RISC OS 3 User Guide (3.10) and the RISC OS 2 A3000 guide; screenshots of 3.11; an icon from the published Wimp sprites |
+| !Calc | An original design, from a list of functions; an icon from the published Wimp sprites. Up to 0.10.0 there was an earlier version, which followed the RISC OS 3 User Guide (3.10), the RISC OS 2 A3000 guide and screenshots of 3.11 |
 | !Configure | RISC OS 3 User Guide (3.10); screenshots of 3.11; Acorn's published 3.60 Configure, for the CMOS encodings, the Net window's layout and nine icons; the owner's 3.11 ROM, run to check the Net window |
 | PaletteUtil | RISC OS 3 User Guide (3.10) and Programmer's Reference Manual; screenshots of 3.11; an icon from the published Wimp sprites |
 | ARM3Support | RISC OS 3 Programmer's Reference Manual; default values from the published 3.60 kernel; most wording from the published `HWSupport/ARM` module. Its "ARM3 not fitted" error, of unknown source, was replaced after 0.10.0 |
@@ -166,7 +166,7 @@ The project owner confirmed these on 31 December 2026:
 
 - No unpublished Acorn source or internal document was consulted for any
   component above.
-- The screenshots used for !Calc, !Configure and PaletteUtil came from the
+- The screenshots used for !Calc (up to 0.10.0), !Configure and PaletteUtil came from the
   Internet.
 - The boot code that DOSFSBoot replaces was not used in writing it.
 - The project knows of no code, templates, sprites or other resources copied

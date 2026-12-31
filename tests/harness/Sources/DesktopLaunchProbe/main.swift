@@ -522,26 +522,32 @@ if target=="!Calc" {
  let (bx,by)=iconCentre(bar,icon);move(bx,by);select();run(24_000_000*2)
  guard let win=basicWindows.reversed().map({$0[0] & ~UInt32(3)}).first(where:{title($0)=="Calculator"}) else {check(false,"Select on the icon opens the Calculator window");exit(1)}
  capture("calc-window")
- // 3.11 furniture: Back, Close and title only; no toggle, scroll bars or resize.
+ // Back, Close and title only; no toggle, scroll bars or resize.
  check(word(win+field("w_flags")) & 0x7F000000 == 0x07000000,"Calculator has only Back, Close and title")
- let all=icons(win),display=all[0]
+ let all=icons(win),display=all[5],slip=Array(all[2...4])
  func key(_ label:String)->UInt32 {all.first{iconText($0)==label}!}
- func colours(_ label:String)->(UInt32,UInt32) {let f=word(key(label)+16);return ((f>>24)&15,f>>28)}
- check(colours("C")==(12,11) && colours("7")==(7,3) && colours(".")==(7,2) && colours("=")==(7,12) && colours("+")==(7,12) && colours("\u{F7}")==(7,12),"key colours match 3.11")
+ let legends=["0","1","2","3","4","5","6","7","8","9",".","+","-","\u{D7}","\u{F7}","=","C"]
+ check(all.count==23 && legends.allSatisfy{l in all[6...].filter{iconText($0)==l}.count==1},"every digit, sign and command has one key")
  func tap(_ label:String){let (x,y)=iconCentre(win,key(label));move(x,y);select();run(2_400_000)}
  func shown()->String {iconText(display)}
  check(shown()=="0","display starts at 0")
- for k in ["1","2","+","3","="] {tap(k)};let sum=shown()
+ for k in ["1","2","+","3","="] {tap(k)};let sum=shown(),slipped=iconText(slip[2])
+ capture("calc-sum")
  type("7*6\n");let product=shown()
- for k in ["2","+","3","x","4","="] {tap(k)};let chained=shown()
+ for k in ["2","+","3","\u{D7}","4","="] {tap(k)};let chained=shown(),steps=slip.map{iconText($0)}
+ capture("calc-chained")
+ type("1/3*3\n");let thirds=shown()
+ type("1.5+.25-2=");let decimals=shown()
+ type("99999999*9=");let overflow=shown();press(0x34);run(2_400_000)
  tap("9");tap("\u{F7}");tap("0");tap("=");let error=shown()
  tap("5");let stillError=shown()
  tap("C");let cleared=shown()
  type("8");press(0x34);run(2_400_000);let deleted=shown()
  capture("calc-used")
- check(sum=="15" && product=="42" && chained=="20","four-function arithmetic by click and keyboard")
+ check(sum=="15" && product=="42" && chained=="20" && thirds=="1" && decimals=="-0.25" && overflow=="Error","four-function arithmetic by click and keyboard")
+ check(slipped=="12 + 3 = 15" && Array(steps[1...])==["2 + 3 = 5","5 \u{D7} 4 = 20"],"the slip shows each step")
  check(error=="Error" && stillError=="Error" && cleared=="0" && deleted=="0","division by zero shows Error until C; Delete clears")
- json(["sum":sum,"product":product,"chained":chained,"error":error,"cleared":cleared,"deleted":deleted,"icons":all.map{iconText($0)}],"calc-observations")
+ json(["sum":sum,"product":product,"chained":chained,"thirds":thirds,"decimals":decimals,"overflow":overflow,"steps":steps,"error":error,"cleared":cleared,"deleted":deleted,"icons":all.map{iconText($0)}],"calc-observations")
  move(bx,by);m.keyDown(0x71);run(960_000);m.keyUp(0x71);run(24_000_000)
  guard let menu=menus.last,let items=menu["items"] as? [[String:Any]],let quit=items.firstIndex(where:{$0["text"] as? String=="Quit"}) else {check(false,"Calc menu has Quit");exit(1)}
  let b=menuBounds(),height=Int(menu["height"] as! UInt32),gap=Int(menu["gap"] as! UInt32)

@@ -50,10 +50,11 @@ because of them (`2b04994`, `6430f4d`).
 
 | Aspect | Source named in the repository |
 |---|---|
-| Layout and behaviour | RISC OS 3 User Guide (3.10), Applications Guide ch. 6; the RISC OS 2 A3000 guide; "measured 3.11 screenshots" ([results](../calc/RESULTS.md)) |
+| Version 2.00 (31 December 2026) | An original design by a separate AI agent, given only [a brief](../calc/BRIEF.md) of functions and technical limits; it reported reading no other file. The brief was written by an AI session that had seen version 1.00 |
+| Version 1.00 (up to 0.10.0): layout and behaviour | RISC OS 3 User Guide (3.10), Applications Guide ch. 6; the RISC OS 2 A3000 guide; "measured 3.11 screenshots" ([results](../calc/RESULTS.md)) |
 | Icon | `!calc` in the pinned Apache-2.0 Wimp sprites |
 | Info box | ArcLibre's own; Acorn's wording "is not documented anywhere" |
-| Digits and overflow | ArcLibre's choice; 3.11's are recorded as unknown |
+| Digits and overflow | ArcLibre's choice |
 
 **Not established:** which web sites the screenshots came from.
 
@@ -246,7 +247,7 @@ listed with the basis recorded for it.
 
 ## The screenshots
 
-- **Measurement screenshots** (used for !Calc, !Configure and PaletteUtil):
+- **Measurement screenshots** (used for !Calc 1.00, !Configure and PaletteUtil):
   the project owner took them from the Internet. Which sites, and where the
   images are now, is **not established**. None is in the repository. All 23 committed PNG files were looked at: 16 are
   ArcLibre captures, three are the ArcLibre icon, and the other four, since
