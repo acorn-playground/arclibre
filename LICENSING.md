@@ -150,7 +150,7 @@ gives the evidence, and lists what the repository does not establish.
 | !Configure | RISC OS 3 User Guide (3.10); screenshots of 3.11; Acorn's published 3.60 Configure, for the CMOS encodings, the Net window's layout and nine icons; the owner's 3.11 ROM, run to check the Net window |
 | PaletteUtil | RISC OS 3 User Guide (3.10) and Programmer's Reference Manual; screenshots of 3.11; an icon from the published Wimp sprites |
 | ARM3Support | RISC OS 3 Programmer's Reference Manual; default values from the published 3.60 kernel; most wording from the published `HWSupport/ARM` module. The source of its "ARM3 not fitted" error is not established |
-| !System and !Scrap | Written to behave as Acorn's 1992 !System 0.56 and !Scrap 0.58 did. How that behaviour was determined is not established |
+| !System and !Scrap | Written to behave as Acorn's 1992 !System 0.56 and !Scrap 0.58 did. Acorn's own files, on its Level 4 File Server discs, were very probably read; no record confirms it |
 | Podule's 3.11 wording | Partly in Acorn's published Podule source. The source of the rest is not established; the `*Podules` listing was compared with the owner's 3.11 ROM |
 | DOSFS boot sector | The sector layout in Acorn's published DOSFS source |
 
@@ -158,23 +158,28 @@ gives the evidence, and lists what the repository does not establish.
 was run in the MacArch emulator, and what it did was compared with ArcLibre:
 command output, SWI results, screens, and memory from address 0 after a reset.
 Some ArcLibre changes to recovered components follow from those comparisons.
-Nothing from that ROM is recorded as having been kept.
+Nothing from that ROM is recorded as having been kept. The repository also gives
+the sizes of six 3.11 modules, and says that two contain no code, without
+saying how that was found out.
+
+The project owner confirmed these on 31 December 2026:
+
+- No unpublished Acorn source or internal document was consulted for any
+  component above.
+- The screenshots used for !Calc, !Configure and PaletteUtil came from the
+  Internet.
+- The boot code that DOSFSBoot replaces was not used in writing it.
 
 The following are drafts. They are **not statements of fact until the project
 owner confirms them**:
 
 - **[JAMES TO CONFIRM]** No RISC OS 3.11 or other proprietary ROM was
   disassembled, and no code, templates, sprites or other data were extracted
-  from one, in writing any component above.
-- **[JAMES TO CONFIRM]** No unpublished Acorn source or internal document was
-  consulted for any component above.
-- **[JAMES TO CONFIRM]** The screenshots used for !Calc, !Configure and
-  PaletteUtil were taken from (source to be given), and only sizes, positions,
-  colours and visible text were taken from them.
-- **[JAMES TO CONFIRM]** The files of Acorn's !System 0.56 and !Scrap 0.58 were
-  (or were not) looked at when writing ArcLibre's.
-- **[JAMES TO CONFIRM]** The boot code that DOSFSBoot replaces was not used in
-  writing it.
+  from one, in writing any component above. *The project owner believes this,
+  but the module sizes are unexplained: see the evidence in
+  [Independent components](docs/provenance/independent-components.md#a-risc-os-311-rom-was-run-and-observed).*
+- **[JAMES TO CONFIRM]** Only sizes, positions, colours and visible text were
+  taken from those screenshots.
 
 ## What the retained notices and assessments mean
 

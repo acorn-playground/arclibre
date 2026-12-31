@@ -32,8 +32,21 @@ it. That is an absence of records, not evidence that it did not happen.
 
 [hardware](../hardware/RESULTS.md) also gives the sizes in bytes of 3.11's
 Podule, SerialDeviceDriver, SerialDeviceSupport, ParallelDeviceDriver, IRQUtils
-and WindowUtils modules, and says the last two have "no code". **Not
-established:** where those sizes, and that statement, came from.
+and WindowUtils modules, and says the last two have a title, a help string and
+"no code". The project's private development repository has the same text from
+its first appearance, in commit `6430f4d` (28 October 2026), with no source.
+The same report compares ArcLibre with the owner's 3.11 ROM. Module sizes, and
+whether a module holds code, are not things a running desktop shows. **They
+suggest that something read module data from a 3.11 ROM**, but no record says
+what did, or how.
+
+The project owner's recollection, on 31 December 2026, is that the ROM was not
+used in development, that any comparison was run by a separate agent, and that
+the sizes came from another agent working in a "clean room". No record of a
+separate agent, or of what passed between it and the agents writing ArcLibre,
+was found. The agent logs from October 2026 no longer exist. The development
+repository's commits from the comparisons also contain the code changes made
+because of them (`2b04994`, `6430f4d`).
 
 ## !Calc (`src/ArcCalc`)
 
@@ -44,7 +57,7 @@ established:** where those sizes, and that statement, came from.
 | Info box | ArcLibre's own; Acorn's wording "is not documented anywhere" |
 | Digits and overflow | ArcLibre's choice; 3.11's are recorded as unknown |
 
-**Not established:** the source of the screenshots.
+**Not established:** which web sites the screenshots came from.
 
 ## !Configure (`src/ArcConfigure`)
 
@@ -61,7 +74,7 @@ what is in the module, but too broad about its sources: the Net window's layout
 follows Acorn's published 3.60 template, and the encodings follow its source.
 Both are Apache-2.0.
 
-**Not established:** the source of the screenshots.
+**Not established:** which web sites the screenshots came from.
 
 ## PaletteUtil (`src/ArcPalette`)
 
@@ -70,7 +83,7 @@ Both are Apache-2.0.
 | Window and behaviour | RISC OS 3 User Guide (3.10), pp. 115–118; Programmer's Reference Manual vol. 3; "measured 3.11 screenshots" ([results](../archimedes-desktop/RESULTS.md)) |
 | Icon | `palette` in the pinned Wimp sprites |
 
-**Not established:** the source of the screenshots.
+**Not established:** which web sites the screenshots came from.
 
 ## ARM3Support (`src/ARM3Support`)
 
@@ -84,7 +97,9 @@ Both are Apache-2.0.
 | Dormant without an ARM3 | The `*ROMModules` screenshots |
 
 **Not established:** the source of "ARM3 not fitted". The histories of the 90
-mirrored RISC OS repositories don't contain it.
+mirrored RISC OS repositories don't contain it. It was in the module's first
+version (development commit `c3cb656`, 27 October 2026), which gives no source.
+The project owner does not know.
 
 ## !System and !Scrap (`src/ArcLibre/system`)
 
@@ -92,9 +107,24 @@ New obey files and help, with icons drawn by `tools/system_apps.py`. That file
 says they are "set up as Acorn's were (their !System 0.56 and !Scrap 0.58,
 January 1992)": the first one seen is used, and double-clicking one selects it.
 
-**Not established: how the behaviour of Acorn's versions was determined.** The
-exact versions and date suggest that a copy was looked at, but the repository
-does not say. The variable names (`System$Path`, `Wimp$Scrap`, `Wimp$ScrapDir`)
+**Acorn's files were very probably read.** Researched on 31 December 2026; the
+project owner does not remember. The evidence:
+
+- Acorn's Level 4 File Server discs (Issue 2 and Release 3) hold both
+  applications, and their files contain the exact version texts "!System,
+  version 0.56 (7-Jan-1992)" and "!Scrap/!System, version 0.58 (20-Jan-1992)".
+- Copies of those discs were saved in the MacArch project on 24 October 2026,
+  six days before ArcLibre's !System and !Scrap were committed. MacArch's
+  Level 4 support was written from "the disc's own files".
+- MacArch gained the same two applications on the same day as ArcLibre
+  (`78ff42e`, 30 October 2026). Its source gives the same versions and date,
+  and says that the files, help text and icons "are new, not copied from
+  Acorn's discs".
+
+No log shows the files being opened. ArcLibre's files have not been compared
+with Acorn's.
+
+The variable names (`System$Path`, `Wimp$Scrap`, `Wimp$ScrapDir`)
 also appear in the published Draw, Paint and !Printers sources.
 
 ## Podule's 3.11 wording (`src/Podule`)
@@ -150,7 +180,11 @@ no match.
 **Not established: the source of the other changed strings**, and in
 particular of `NotAcrn`, which is not a simple substitution. Some of these
 messages may not have existed in 3.11 (EASI space came with the Risc PC); for
-those "3.11's wording" can only mean its vocabulary.
+those "3.11's wording" can only mean its vocabulary. All the changes came in one
+development commit, `6430f4d`, which says only "3.11's podule wording". The
+project owner does not know the source. `NotAcrn` is an error about a fitted
+card, and the recorded comparison had no card fitted, so that comparison does
+not explain it.
 
 ## DOSFS boot sector (`src/ArcLibre/s/DOSFSBoot`)
 
@@ -163,8 +197,9 @@ waits for a key and calls INT 19h.
 | What it replaces | An MS-DOS 3.3-labelled sector in DOSFS's published source, which `tools/import_dosfs.py` removes ([results](../dosfs/RESULTS.md)) |
 | Checks | `tools/check_dosfs_boot.py` |
 
-**Not established:** whether its author had read the x86 code it replaces. The
-import tool identifies that block exactly, so the project had it.
+The project owner confirmed on 31 December 2026 that the x86 code it replaces
+was not used in writing it. The import tool identifies that block exactly, so
+the project did have it.
 
 The relocation code beside it is covered in
 [Drlink relocation code](drlink-relocation.md).
@@ -187,8 +222,8 @@ listed with the basis recorded for it.
 ## The screenshots
 
 - **Measurement screenshots** (used for !Calc, !Configure and PaletteUtil):
-  who took them, on what, and where they are now is **not established**. None
-  is in the repository. All 23 committed PNG files were looked at: 16 are
+  the project owner took them from the Internet. Which sites, and where the
+  images are now, is **not established**. None is in the repository. All 23 committed PNG files were looked at: 16 are
   ArcLibre captures, three are the ArcLibre icon, and the other four, since
   removed, are below.
 - **Four real 3.11 screens were in the repository** until 31 December 2026:
