@@ -52,7 +52,7 @@ StatusOff       DCB "Cache      Off",0
 StatusSyntax    DCB "Cache      On|Off",0
         ALIGN
 ErrorNotARM3    DCD &280
-        DCB "ARM3 not fitted",0
+        DCB "This computer has no ARM3 processor",0
         ALIGN
 ErrorSyntax     DCD &DC
         DCB "Syntax: *Cache [On|Off]",0

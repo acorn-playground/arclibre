@@ -1,16 +1,21 @@
-!Scrap
-======
+!Scrap - somewhere to put temporary files
 
-!Scrap is where applications keep a document while passing it to
-another application, and where some keep other temporary files.
-Let the Filer see it once after you switch on, by opening the
-directory that holds it.
+When you drag work straight from one program into another, it may
+be written to a file for a moment on the way. !Scrap provides the
+place for that file, and for other files that programs need only for
+a short time. It has no window of its own.
 
-If an application says it can't transfer a file and suggests setting
-Wimp$Scrap, open the directory holding !Scrap and try again.
+If a program says that Wimp$Scrap is not defined, or that it cannot
+find !Scrap:
 
-!Scrap must be somewhere applications can write: not on a
-write-protected floppy disc. If there is more than one !Scrap, the
-first one the Filer sees is used. Double-click a !Scrap to use that
-one instead.
+  1. Open the directory display that contains !Scrap. Seeing it is
+     normally enough for the computer to know where it is.
+  2. Try again.
 
+If the message is about a full or protected disc, the disc that
+holds !Scrap needs some free space and must allow writing. You can
+copy !Scrap to another disc and double-click on the copy to use it.
+
+Never keep your own work inside !Scrap, as programs may delete it.
+If files are left behind there, you can delete them once all your
+programs have been quit.

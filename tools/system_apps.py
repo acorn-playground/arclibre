@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 """!System and !Scrap, the two applications a RISC OS 3.1 hard disc needs.
 
-RISC OS 3.11 users got them on the Applications disc; neither is in the ROM,
-which sets none of their variables. ArcLibre's are new, set up as Acorn's
-were (their !System 0.56 and !Scrap 0.58, January 1992): the Filer runs each
-!Boot the first time it shows the directory holding it, and !Boot sets a
-variable only if it isn't set already, so the first one seen is used;
-double-clicking one (its !Run) makes it the one used.
+RISC OS 3.11 users got theirs on the Applications disc; neither is in the ROM,
+which sets none of their variables. ArcLibre's were rewritten from public
+documentation in December 2026 (docs/provenance/independent-components.md).
+The Filer runs each !Boot when it first shows the directory holding it, and
+!Boot sets a variable only if it isn't set already, so the first one seen is
+used; double-clicking one (its !Run) makes it the one used.
 
 - !System: System$Dir and System$Path, for modules applications share in
   System:Modules. Installers (Acorn C/C++'s, for example) add theirs to
@@ -14,36 +14,15 @@ double-clicking one (its !Run) makes it the one used.
 - !Scrap: Wimp$ScrapDir and Wimp$Scrap, where applications put a document
   while passing it to another, and other temporary files.
 
-The obey files and help are in src/ArcLibre/system; the icons are drawn here,
-34 by 34 square pixels in the Wimp's 16 colours, and written as sprite files:
-!Sprites (mode 12, every other row) and !Sprites22 (mode 20).
+The obey files and help are in src/ArcLibre/system. The icons are drawn by
+tools/system_icons.py, 34 by 34 square pixels in the Wimp's 16 colours, and
+written as sprite files: !Sprites (mode 12, every other row) and !Sprites22
+(mode 20).
 """
 import struct
 from paths import SRC
 from adfs_image import File
-
-def system_icon(x,y):
- """A chip: a black package with grey legs above and below, a notch at one corner and a white mark."""
- if 5<=x<=28 and 9<=y<=24:
-  if x in (5,28) or y in (9,24):return '6'
-  if x-5+y-9<4:return '4'
-  if 12<=y<=16 and 14<=x<=19:return '0' if y in (12,16) or x in (14,19) else '7'
-  return '7'
- if 7<=x<=26 and (x-7)%4<2 and (4<=y<=8 or 25<=y<=29):return '2'
- return '.'
-
-def scrap_icon(x,y):
- """A sheet of paper, its top right corner turned down, with lines of writing."""
- left,right,top,bottom,fold=6,27,2,31,8
- if not (left<=x<=right and top<=y<=bottom):return '.'
- cut=right-fold+(y-top)
- if y-top<fold and x>cut:return '.'
- if y-top<fold and x==cut:return '7'
- if y-top==fold and x>=right-fold:return '7'
- if y-top<fold and right-fold<x<cut:return '2'
- if x in (left,right) or y in (top,bottom) or (y-top<fold and x==right-fold):return '7'
- if top+fold+1<y<bottom-2 and (y-top)%3==0 and left+2<x<right-2-(5 if y%2==0 else 0):return '4'
- return '0'
+from system_icons import system_icon,scrap_icon
 
 def rows(icon):return [''.join(icon(x,y) for x in range(34)) for y in range(34)]
 

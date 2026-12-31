@@ -161,6 +161,11 @@ for directory in ['rom-4m-tests','extras-tests']:
 files+=[('evidence/rom-4m/rom-layout.json',REPO/'build/arclibre-4m/rom-layout.json'),('evidence/extras-disc/disc.json',REPO/'build/extras-disc/disc.json')]
 for directory in ['task-service-tests','task-service-app','menu-tests','menu-app','stream-tests','stream-app','ram-filing-tests','ram-app','utility-tests','utility-app','squash-tests','squash-app','basic-utility-tests','basic-utility-app','clock-tests','debugger-tests']:
  files.extend(('evidence/'+directory+'/'+str(p.relative_to(REPO/'build'/directory)),p) for p in (REPO/'build'/directory).rglob('*') if p.is_file())
+# Drlink's -aif test programs start with its GPL header, so they and the test
+# discs made from them stay out (docs/provenance/drlink-relocation.md). Their
+# sources, build scripts and hashes are published.
+AIF_TESTS=['task-service-app','stream-app','ram-app','utility-app','squash-app']
+files=[(n,p) for n,p in files if not any(n=='evidence/'+d+'/'+f for d in AIF_TESTS for f in ['client.aif','application.adf'])]
 for name in ['rom-layout.json','probe/failure.json','probe/failure-trace.log','probe/launch-events.json']:
  files.append(('evidence/menu-negative/'+name,REPO/'build/arclibre-bad-menu'/name))
 for name in ['result.json','headers.json','resources.json','workspace-contract.json']:

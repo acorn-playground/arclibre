@@ -72,6 +72,8 @@ arclibre-package:
 .PHONY: check check-full
 check:
 	$(PYTHON) tools/component_table.py
+	$(PYTHON) tests/test_dosfs_reloc.py
+	$(PYTHON) tests/test_system_apps.py
 	$(PYTHON) tests/run_checks.py check
 
 check-full:

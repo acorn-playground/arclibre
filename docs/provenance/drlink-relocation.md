@@ -6,7 +6,8 @@ any of that code is in a released ArcLibre ROM or disc image. **None is.** The
 evidence archive published with each release is different: it holds test
 programs with Drlink's program header. See "The evidence archive" below.
 
-Checked on 31 December 2026 against ArcLibre 0.10.0 and 0.9.1.
+Checked on 31 December 2026 against ArcLibre 0.10.0 and 0.9.1. Changes made
+since are under "Rewritten since 0.10.0".
 
 ## Drlink's licence
 
@@ -81,13 +82,15 @@ for any six distinctive consecutive words of the arrays in `stdcode.c`:
   `relocode` matched.
 
 `aifcode` is in the same GPL file, and no output exception was found, so the
-question of its terms does arise for those five test programs. Whether they
-should stay in published evidence archives is a decision for the maintainer.
+question of its terms does arise for those five test programs. The project owner
+decided on 31 December 2026 to leave them out of future evidence archives, with
+the test discs that hold them (`tools/package_arclibre.py`).
 The 0.9.1 archive was searched too, with the same result.
 
 ## The disc DOSFS
 
-This is the one module that has to relocate itself, and the one Drlink would
+In releases up to 0.10.0 (see below for the version since), this is how it was
+done. It is the one module that has to relocate itself, and the one Drlink would
 give its own routine. The build uses `drlink -rmf` only to cross-check the
 relocation table, then appends:
 
@@ -102,9 +105,36 @@ two; each word that differs must differ by exactly the base difference.
 Until December 2026 `LICENSING.md` said that Drlink's relocation sequence was
 in the module. That was wrong for 0.9.1 and 0.10.0.
 
-## Not established
+## Rewritten since 0.10.0
 
-**Whether `DOSFSReloc` was written without reference to Drlink's routine.**
+The replacement routine and its table format were rewritten on 31 December 2026,
+because nothing showed how the first version was written (next section).
+
+- **Who wrote it:** a new AI agent (Claude), working in an empty directory from
+  a written contract. The contract gave the entry conditions, the registers to
+  preserve and the need to run repeatedly and after a move. It did not describe
+  Drlink's routine or the earlier ArcLibre one, and the agent was told not to
+  look for either.
+- **What the agent reported:** it saw no existing relocation routine and looked
+  nothing up. It added that it cannot inspect its training data, and that coding
+  gaps as bytes is a common technique.
+- **What it was not:** the agent that wrote the contract and built the stub in
+  had read Drlink's routine. It did not change the stub's instructions.
+
+| Part | Bytes | Origin |
+|---|---:|---|
+| `src/ArcLibre/s/DOSFSReloc`: 19 instructions and three fields | 88 | the new agent |
+| Table: 181 addresses, coded as word gaps in bytes | 208 | `tools/dosfs_reloc_table.py`, the new agent |
+
+`tests/test_dosfs_reloc.py` runs the instructions in a small ARM2 interpreter,
+and the build requires the assembled stub to be those instructions. The build
+also stops if Drlink's routine is anywhere in the module. `tests/run_dosfs.py`
+loads, reinitialises, moves and kills the module on the emulated machine.
+
+## Not established for releases up to 0.10.0
+
+**Whether the first `DOSFSReloc` was written without reference to Drlink's
+routine.**
 
 - `tools/build_dosfs.py` quoted the first 15 instruction words of Drlink's
   routine and named its source file, so that the build could recognise and

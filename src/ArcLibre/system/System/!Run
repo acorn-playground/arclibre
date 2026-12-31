@@ -1,4 +1,6 @@
-| !System: use this one for System:Modules.
-IconSprites <Obey$Dir>.!Sprites
+| !System was double-clicked: use this copy from now on.
+| SPDX-License-Identifier: Apache-2.0
+|
 Set System$Dir <Obey$Dir>
 Set System$Path <System$Dir>.
+IconSprites <Obey$Dir>.!Sprites

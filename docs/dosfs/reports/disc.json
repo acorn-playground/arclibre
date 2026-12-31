@@ -1,6 +1,6 @@
 {
   "image": "build/dosfs/arclibre-dosfs.adf",
-  "sha256": "cc74f90dd44ded82377e2beb6223d21a0836bfaeb85a5fb0a3612db3c010dbeb",
+  "sha256": "d284ae58a234708dae022c80fd13ac3f763491cba590337790f13d8e1883d6c5",
   "bytes": 819200,
   "format": "ADFS D (old map) 800K",
   "disc_name": "DOSFS",
@@ -8,15 +8,15 @@
     {
       "name": "DOSFS",
       "filetype": "&FFA",
-      "bytes": 50992,
-      "sha256": "6dc485d83503d3bc26ebd0b2a1f1ff81c5e4700feb653d341e5a5c987406ecad",
+      "bytes": 50484,
+      "sha256": "a2e03025cfb04440f631b095e5fe23dc727798b79d0dd6d8cff1aa9bd44ebe50",
       "sector": 12
     },
     {
       "name": "ReadMe",
       "filetype": "&FFF",
-      "bytes": 2184,
-      "sha256": "372b0e94473c27d2d256d01462254457cad53228e1fe0e86846f4f279d73b028",
+      "bytes": 2046,
+      "sha256": "7aacb31d1498f31b59218b249a09953c622bcab158d22be4988bfa10d8f89d43",
       "sector": 212
     }
   ]

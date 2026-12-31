@@ -1,40 +1,62 @@
 ; SPDX-License-Identifier: Apache-2.0
-; ArcLibre: self-relocation code for the disc-loaded DOSFS module.
 ;
-; tools/build_dosfs.py links the module with drlink -rmf, which places the
-; symbol __RelocCode at the end of the image; the module's initialisation and
-; the RAM C library stubs both BL there. The build appends this code at that
-; address in place of drlink's own routine, followed by the relocation table:
-; the image offsets of every absolute address word, ending with -1 (derived
-; by linking at two bases and cross-checked; see the build tool).
+; DOSFSReloc: self-relocation stub for a RISC OS relocatable module.
 ;
-; Each listed word gets (load address - link address) added. The two words
-; below are listed too, so after one pass the difference is zero and later
-; calls return at once. Position independent; preserves r0-r12.
+; The module image is linked as if at a nominal base address. The build puts
+; this stub straight after the image, and the table straight after the stub.
+; Each call works out where the image is now, compares that with the base last
+; applied, and adds the difference to every word the table lists. If nothing
+; has moved it writes nothing, so it can be called as often as needed.
+;
+; Entry:  BL to the first word, SVC mode, 26-bit PC, r13 full descending stack
+;         (28 bytes used).
+; Exit:   r0-r13, flags, mode and interrupt state as the caller had them.
+;         lr is not changed.
+;
+; The build fills in the last three words of the stub:
+;   LastBase   the nominal link base. The stub updates it as it runs.
+;   ImageSize  length of the image in bytes (so also this stub's offset in it).
+;   SiteCount  number of words to adjust, at least 1.
+;
+; Table format: a string of bytes, starting straight after SiteCount.
+; A cursor starts one word before the image. For each byte:
+;   1 to 255   move the cursor on that many words, and adjust the word there
+;   0          move the cursor on 255 words, and adjust nothing
+; The table ends once SiteCount words have been adjusted. Zero bytes then pad
+; it to a whole number of words; the stub never reads them.
+;
+; ARM2 instructions only. No SWIs, no relocations, no imports or exports.
 
         AREA    |DOSFS$$Reloc|, CODE, READONLY
 
-reloc_entry
-        STMFD   sp!, {r0-r4, lr}
-        ADR     r0, reloc_entry                 ; where this code is
-        LDR     r1, reloc_self                  ; where it was linked
-        SUBS    r1, r0, r1
-        LDMEQFD sp!, {r0-r4, pc}                ; already in place
-        LDR     r0, reloc_image
-        ADD     r0, r0, r1                      ; the image base now
-        ADR     r2, reloc_table
-reloc_next
-        LDR     r3, [r2], #4
-        CMN     r3, #1
-        LDMEQFD sp!, {r0-r4, pc}                ; end of the table
-        LDR     r4, [r0, r3]
-        ADD     r4, r4, r1
-        STR     r4, [r0, r3]
-        B       reloc_next
-reloc_self
-        DCD     0       ; set by the build: link address of reloc_entry
-reloc_image
-        DCD     0       ; set by the build: link address of the image
-reloc_table             ; the table is appended here
+Start
+        STMFD   sp!, {r0-r5, lr}
+        ADR     r0, Start               ; no PSR bits: pc is the first operand
+        ADR     r1, LastBase
+        LDMIA   r1, {r2-r4}             ; last base, image size, site count
+        SUB     r0, r0, r3              ; r0 = where the image is now
+        SUBS    r2, r0, r2              ; r2 = distance moved since last time
+        LDMEQFD sp!, {r0-r5, pc}^       ; not moved: return, restoring flags
+        STR     r0, [r1], #12           ; record new base; r1 = first table byte
+        SUB     r0, r0, #4              ; cursor starts one word early
+NextByte
+        LDRB    r3, [r1], #1
+        CMP     r3, #0
+        ADDEQ   r0, r0, #1020           ; 0 means skip 255 words
+        BEQ     NextByte
+        LDR     r5, [r0, r3, LSL #2]!   ; step to the next site and load it
+        ADD     r5, r5, r2
+        STR     r5, [r0]
+        SUBS    r4, r4, #1
+        BNE     NextByte
+        LDMFD   sp!, {r0-r5, pc}^       ; return, restoring flags
+
+LastBase
+        DCD     0                       ; build: nominal link base
+ImageSize
+        DCD     0                       ; build: image length in bytes
+SiteCount
+        DCD     0                       ; build: number of sites
+                                        ; the table follows here
 
         END

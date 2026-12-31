@@ -15,8 +15,8 @@ stubs (RISC_OSLib clib/s/cl_stub_r).
 
 Relocation: the image is linked as a binary at &8000 and again at another
 base. The words that differ, each by exactly the base difference, are the
-absolute address words; their offsets, ending with -1, are appended to the
-image and applied by DOSFSHdr's own __RelocCode. The table is cross-checked
+absolute address words. tools/dosfs_reloc_table.py appends ArcLibre's stub
+(src/ArcLibre/s/DOSFSReloc) and a table of them to the image. The list is cross-checked
 against the word relocations in the object files and against the table
 drlink -rmf produces for the same objects (drlink's relocation code itself
 is not used). Applying the table in a simulation reproduces the other link.
@@ -25,7 +25,7 @@ import hashlib,json,os,pathlib,re,shutil,struct,subprocess,sys
 from paths import REPO,SRC,HOST
 from c_build_support import normalise
 from aof import read as read_aof
-import inspect_image
+import inspect_image,dosfs_reloc_table
 ROOT=REPO/'build/dosfs';ROOT.mkdir(parents=True,exist_ok=True);(ROOT/'verification.json').unlink(missing_ok=True)
 CC=REPO/'build/c-toolchain-release/install/bin/gcc';LD=CC.parent/'drlink'
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -140,27 +140,23 @@ for address,size,kind,area,path in re.findall(r'^([0-9a-f]+)\s+([0-9a-f]+)\s+(R/
 assert set(table)<=word_relocs,sorted(set(table)-word_relocs)[:8]
 # Cross-check 2: drlink's own table lists the same words.
 assert sorted(rmf_table[:-2])==table,'drlink -rmf table'
-# ArcLibre's relocation code at the image end, its two link-address words
-# filled in and listed, then the table.
+# ArcLibre's stub at the image end, its fields filled in, then the table.
 assert objects['DOSFSReloc']
 ra=[x for x in read_aof(objects['DOSFSReloc'])['areas'] if x['name']=='DOSFS$$Reloc'];assert len(ra)==1 and not ra[0]['relocations']
-code=bytearray(ra[0]['data']);assert len(code)==68 and code[60:68]==bytes(8)
-struct.pack_into('<II',code,60,LINKBASE+end,LINKBASE)
-full=sorted(table+[end+60,end+64])
-module=image+bytes(code)+struct.pack('<%dI'%(len(full)+1),*full,0xffffffff)
-# Apply the table as the code does: the image then equals the link at that
-# base (the BLs to the appended code are PC-relative and do not move), and a
-# second pass changes nothing.
-def relocate(m,base):
- m=bytearray(m);d=(base+end-word(m,end+60))&0xffffffff
- if d:
-  for o in full:struct.pack_into('<I',m,o,(word(m,o)+d)&0xffffffff)
- return bytes(m)
+stub=ra[0]['data'];STUB_CODE=dosfs_reloc_table.STUB_SIZE-dosfs_reloc_table.FIELDS_SIZE
+sys.path.insert(0,str(REPO/'tests'));import test_dosfs_reloc
+assert stub==test_dosfs_reloc.CODE,'tests/test_dosfs_reloc.py runs these instructions'
+module=dosfs_reloc_table.append(image,stub,LINKBASE,table)
+assert all(sha(module[o:o+60])!=RELOCCODE_SHA256 for o in range(0,len(module)-59,4)),"drlink's relocation code is in the module"
+# Apply the table as the stub does: the image then equals the link at that
+# base (the BLs to the stub are PC-relative and do not move), a second pass
+# changes nothing, and moving back gives the original module.
+relocate=lambda m,base:dosfs_reloc_table.run_model(m,end,base)
 once=relocate(module,B)
 assert all(once[o:o+4]==moved_link[o:o+4] for o in range(0,end,4) if o not in calls) and all(once[o:o+4]==image[o:o+4] for o in calls)
-assert relocate(once,B)==once and word(once,end+60)==B+end and word(once,end+64)==B
-reloc=end;table_image=full
-print('DOSFS linked:',len(module),'bytes,',len(full),'relocations',flush=True)
+assert relocate(once,B)==once and relocate(once,LINKBASE)==module
+reloc=end
+print('DOSFS linked:',len(module),'bytes,',len(table),'relocations',flush=True)
 
 # Module header: offsets inside the image, title/help strings, SWI chunk.
 h=struct.unpack_from('<12I',image,0)
@@ -194,7 +190,7 @@ for address,size,kind,area,path in re.findall(r'^([0-9a-f]+)\s+([0-9a-f]+)\s+(R/
    for x in range(start,end,4):codewords[off+x]=dict(object=str(pathlib.Path(path).relative_to(REPO)),area=area)
  areas.append(dict(offset=off,size=size,kind=kind,area=area,object=str(pathlib.Path(path).relative_to(REPO))))
 assert covered==set(range(len(image))),'unmapped linked bytes'
-for x in range(reloc,reloc+60,4):codewords[x]=dict(object='src/ArcLibre/s/DOSFSReloc (appended)',area='DOSFS$$Reloc')
+for x in range(reloc,reloc+STUB_CODE,4):codewords[x]=dict(object='src/ArcLibre/s/DOSFSReloc (appended)',area='DOSFS$$Reloc')
 settling={0xe1a00000};decoded=[];fpa=[]
 for off in sorted(codewords):
  w=word(module,off);pc=LINKBASE+off
@@ -208,7 +204,7 @@ assert not fpa,('floating-point or undecodable instructions',fpa[:4])
 rw=symbols['Image$$RW$$Limit']-symbols['Image$$RW$$Base']
 (ROOT/'DOSFS,ffa').write_bytes(module)
 verification=dict(status='STATIC_PASS',module_bytes=len(module),module_sha256=sha(module),image_bytes=len(image),relocation_code_offset=reloc,
- relocations=len(table_image),relocation_code='src/ArcLibre/s/DOSFSReloc',relocation_check='binary links at 0x8000 and 0x1238000: the differing words (each by the base difference) are the table; all are object word relocations; equal to drlink -rmf table; applying it reproduces the second link',
+ relocations=len(table),relocation_stub_bytes=len(stub),relocation_table_bytes=len(module)-end-len(stub),relocation_code='src/ArcLibre/s/DOSFSReloc',relocation_check='binary links at 0x8000 and 0x1238000: the differing words (each by the base difference) are the table; all are object word relocations; equal to drlink -rmf table; applying it reproduces the second link',
  rw_template_bytes=rw,rma_workspace_bytes=rw+12,  # + RISC_OSLib s/h_stubs fixedwssize (size and two relocation words)
  integer_arm2_instructions=len(decoded),fpa_instructions=0,branches_in_code=True,psr_settling_checked=True,
  all_bytes_mapped_to_object_areas=True,header=dict(init=h[1],final=h[2],service=h[3],swi_chunk=h[7],swi_handler=h[8],commands=commands,messages=cstr(h[11])),
@@ -222,7 +218,7 @@ verification['boot_sector']=check_dosfs_boot.check(sector,formats,formatinfo)
 verification['boot_sector'].update(offset=boot,sha256=sha(sector),source='src/ArcLibre/s/DOSFSBoot')
 verification['symbols']={n:symbols[n] for n in ['func_default_dbsector','func_DOS_formats','func_DOS_formatinfo','default_dbsector','DOS_formats','DOS_formatinfo']}
 save('verification.json',verification)
-print('DOSFS module verified:',len(module),'bytes,',len(decoded),'ARM2 instructions,',len(table_image),'relocations',flush=True)
+print('DOSFS module verified:',len(module),'bytes,',len(decoded),'ARM2 instructions,',len(table),'relocations',flush=True)
 
 # --- Distributable floppy: old-map ADFS D, files 1 KiB aligned -------------
 sys.path.insert(0,str(REPO/'tests'))

@@ -149,9 +149,9 @@ gives the evidence, and lists what the repository does not establish.
 | !Calc | RISC OS 3 User Guide (3.10) and the RISC OS 2 A3000 guide; screenshots of 3.11; an icon from the published Wimp sprites |
 | !Configure | RISC OS 3 User Guide (3.10); screenshots of 3.11; Acorn's published 3.60 Configure, for the CMOS encodings, the Net window's layout and nine icons; the owner's 3.11 ROM, run to check the Net window |
 | PaletteUtil | RISC OS 3 User Guide (3.10) and Programmer's Reference Manual; screenshots of 3.11; an icon from the published Wimp sprites |
-| ARM3Support | RISC OS 3 Programmer's Reference Manual; default values from the published 3.60 kernel; most wording from the published `HWSupport/ARM` module. The source of its "ARM3 not fitted" error is not established |
-| !System and !Scrap | Written to behave as Acorn's 1992 !System 0.56 and !Scrap 0.58 did. Acorn's own files, on its Level 4 File Server discs, were very probably read; no record confirms it |
-| Podule's 3.11 wording | Partly in Acorn's published Podule source. The source of the rest is not established; the `*Podules` listing was compared with the owner's 3.11 ROM |
+| ARM3Support | RISC OS 3 Programmer's Reference Manual; default values from the published 3.60 kernel; most wording from the published `HWSupport/ARM` module. Its "ARM3 not fitted" error, of unknown source, was replaced after 0.10.0 |
+| !System and !Scrap | The RISC OS 3 Programmer's Reference Manual. Up to 0.10.0 there was an earlier version, for which Acorn's own files were very probably read; no record confirms it |
+| Podule's wording | Acorn's published 3.60 text, with "podule" for "expansion card". Up to 0.10.0 three texts differed further, and their source is not established |
 | DOSFS boot sector | The sector layout in Acorn's published DOSFS source |
 
 **A real RISC OS 3.11 ROM was run for comparison.** The project owner's own ROM
@@ -169,17 +169,11 @@ The project owner confirmed these on 31 December 2026:
 - The screenshots used for !Calc, !Configure and PaletteUtil came from the
   Internet.
 - The boot code that DOSFSBoot replaces was not used in writing it.
+- The project knows of no code, templates, sprites or other resources copied
+  from a proprietary ROM into ArcLibre.
 
-The following are drafts. They are **not statements of fact until the project
-owner confirms them**:
-
-- **[JAMES TO CONFIRM]** No RISC OS 3.11 or other proprietary ROM was
-  disassembled, and no code, templates, sprites or other data were extracted
-  from one, in writing any component above. *The project owner believes this,
-  but the module sizes are unexplained: see the evidence in
-  [Independent components](docs/provenance/independent-components.md#a-risc-os-311-rom-was-run-and-observed).*
-- **[JAMES TO CONFIRM]** Only sizes, positions, colours and visible text were
-  taken from those screenshots.
+What was taken from the screenshots, beyond the measurements the reports
+describe, is not established.
 
 ## What the retained notices and assessments mean
 
@@ -648,7 +642,7 @@ Apache-2.0 LICENSE files and notices; ArcLibre's ARM2 changes are in
 Podule, SerialDeviceDriver, SerialDeviceSupport and ParallelDeviceDriver come
 from their cleaned-3.60 HWSupport repositories at the revisions in
 `manifests/hardware-inputs.json`. They keep their Apache-2.0 LICENSE files and
-notices; ArcLibre's ARM2/IOC changes, including Podule's RISC OS 3.11 wording,
+notices; ArcLibre's ARM2/IOC changes, including Podule's "podule" wording,
 are in `patches/hardware` and marked in each modified file.
 
 ## Printing
@@ -712,7 +706,7 @@ modification notice. Alarm is built into the 4 MB ROM. For the
 2 MB ROM, releases ship it with DOSFS and printing on one extras floppy
 (`tools/build_extras_disc.py`), whose ReadMe (`src/ArcLibre/extras/ReadMe`) is
 new ArcLibre text under Apache-2.0; the build also makes a floppy with Alarm
-alone (`tools/build_alarm_disc.py`). Also new and Apache-2.0 are the disc's !System and !Scrap (`src/ArcLibre/system`, with icons drawn by `tools/system_apps.py`), written to behave as Acorn's 1992 !System 0.56 and !Scrap 0.58 did. Tokenisation is Chars', Help's and Alarm's source representation;
+alone (`tools/build_alarm_disc.py`). Also new and Apache-2.0 are the disc's !System and !Scrap (`src/ArcLibre/system`, with icons drawn by `tools/system_icons.py`), rewritten after 0.10.0 from public documentation. Tokenisation is Chars', Help's and Alarm's source representation;
 these files are not prebuilt ARM modules. Their UK messages, help text and
 window templates are selected from the same revisions. No separate asset
 licence is present in those selected resources. The flat Help template is the

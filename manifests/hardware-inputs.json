@@ -25,7 +25,7 @@
     "revision": "b33cb3fa32376b243c94d3870b33697f30cd9a70",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Podule.git",
     "upstream_sha256": "c039e15f9b674055f49d74ef62baaeecd7010a619096f8cd9326cefcf31b4b0a",
-    "sha256": "b77fbdfb9d26300bb6e681aed6eb208320a32c0f97bc8e3601cda84c67102021",
+    "sha256": "e6cf11653325765350449ce1e81be412b80d901d38daac76aadae1750546712b",
     "bytes": 1274,
     "modified": true
   },
@@ -45,8 +45,8 @@
     "revision": "b33cb3fa32376b243c94d3870b33697f30cd9a70",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Podule.git",
     "upstream_sha256": "7cc17225b935349f32243644b0228acded34f99320b4cfd5223a636231047b60",
-    "sha256": "9047c553ec953517c6ec9abe7117cab63738365b731e9d4caaa387e6913fde37",
-    "bytes": 1488,
+    "sha256": "9b5b5951889e410cc18963bf8bda6d0e9b9bca54848bb33e1c584abd610dae2d",
+    "bytes": 1502,
     "modified": true
   },
   {

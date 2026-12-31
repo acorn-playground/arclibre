@@ -4,10 +4,11 @@ Acorn never published the source of some RISC OS 3.11 components. ArcLibre has
 new code in their place, and changes a few recovered components to behave as
 3.11 did. This records, for each one, what the repository says it was based on.
 
-Compiled on 31 December 2026 from the repository at ArcLibre 0.10.0. A source
+Compiled on 31 December 2026 from the repository at ArcLibre 0.10.0; what has
+been replaced since is marked. A source
 is listed only if a file here names it. **Not established** means the
-repository does not say. Nothing here says what was *not* consulted: that needs
-a statement from the author, and the drafts are in
+repository does not say. What was *not* consulted needs a
+statement from the project owner; those made are in
 [LICENSING.md](../../LICENSING.md#components-written-to-match-risc-os-311).
 
 ## A RISC OS 3.11 ROM was run and observed
@@ -35,10 +36,7 @@ Podule, SerialDeviceDriver, SerialDeviceSupport, ParallelDeviceDriver, IRQUtils
 and WindowUtils modules, and says the last two have a title, a help string and
 "no code". The project's private development repository has the same text from
 its first appearance, in commit `6430f4d` (28 October 2026), with no source.
-The same report compares ArcLibre with the owner's 3.11 ROM. Module sizes, and
-whether a module holds code, are not things a running desktop shows. **They
-suggest that something read module data from a 3.11 ROM**, but no record says
-what did, or how.
+**Not established:** how those sizes, and that statement, were obtained.
 
 The project owner's recollection, on 31 December 2026, is that the ROM was not
 used in development, that any comparison was run by a separate agent, and that
@@ -96,15 +94,31 @@ Both are Apache-2.0.
 | Message wording | The published `HWSupport/ARM` module's Messages, revision `9c748a12203c`: agrees for the help, syntax and status texts, apart from capitals (On/Off). **The error "ARM3 not fitted" is not in it**; that file's equivalent is "Processor not recognised" |
 | Dormant without an ARM3 | The `*ROMModules` screenshots |
 
-**Not established:** the source of "ARM3 not fitted". The histories of the 90
-mirrored RISC OS repositories don't contain it. It was in the module's first
-version (development commit `c3cb656`, 27 October 2026), which gives no source.
-The project owner does not know.
+Releases up to 0.10.0 have the error text "ARM3 not fitted", whose source is
+**not established**. On 31 December 2026 it was replaced with new wording, "This
+computer has no ARM3 processor".
 
 ## !System and !Scrap (`src/ArcLibre/system`)
 
+**Rewritten on 31 December 2026**, after 0.10.0, by a new AI agent (Claude)
+working in an empty directory:
+
+- **What it was given:** a written contract with the variables' names and
+  meanings, the two directory names, and the rule that the first copy seen wins
+  and a double-click selects a copy. The agent that wrote the contract had read
+  ArcLibre's earlier files, but not Acorn's.
+- **What it consulted:** the RISC OS 3 Programmer's Reference Manual at
+  riscos.com (Obey files, system variables, the Filer, the Wimp).
+- **What it reported:** it saw no existing !System or !Scrap file or icon. It
+  cannot inspect its training data.
+- **What is distinctive:** the help text, comments and icons are free choices.
+  The working lines of the Obey files are not: any version that sets these
+  variables correctly will have nearly the same ones.
+
+The rest of this section describes releases up to 0.10.0.
+
 New obey files and help, with icons drawn by `tools/system_apps.py`. That file
-says they are "set up as Acorn's were (their !System 0.56 and !Scrap 0.58,
+said they were "set up as Acorn's were (their !System 0.56 and !Scrap 0.58,
 January 1992)": the first one seen is used, and double-clicking one selects it.
 
 **Acorn's files were very probably read.** Researched on 31 December 2026; the
@@ -127,7 +141,18 @@ with Acorn's.
 The variable names (`System$Path`, `Wimp$Scrap`, `Wimp$ScrapDir`)
 also appear in the published Draw, Paint and !Printers sources.
 
-## Podule's 3.11 wording (`src/Podule`)
+## Podule's wording (`src/Podule`)
+
+**Replaced on 31 December 2026.** Every changed text is now Acorn's published
+3.60 text with "podule" in place of "expansion card", and nothing else changed.
+The rest of this section describes releases up to 0.10.0. The three texts that
+did more than that are now:
+
+| Tag | Up to 0.10.0 | Now |
+|---|---|---|
+| `PodStd` | Podule %1: %0 | Podule&nbsp;&nbsp;%1: %0 |
+| `BadPod` | Bad podule number | Bad podule identifier |
+| `NotAcrn` | Podule is not 'Acorn' | Podule is not Acorn conformant |
 
 Podule is recovered 3.60 source. ArcLibre changed 21 lines of its text, in
 `patches/hardware/0001-arm2-build.patch`, described as "RISC OS 3.11's podule

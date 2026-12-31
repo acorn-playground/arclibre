@@ -30,8 +30,8 @@ holds every change:
   - a settling `MOV r0,r0` after every PSR write. Two of these, in
     `Serial710`, switch between IRQ and SVC mode, where ARM2 needs one before
     the banked `lr` is used.
-- **Podule's messages and help** use 3.11's wording ("Podule 0: No installed
-  podule", "Bad podule number") instead of 3.60's "expansion card".
+- **Podule's messages and help** say "podule" where 3.60's say "expansion card".
+  Nothing else in them is changed. (Up to 0.10.0 three texts differed further.)
 
 | Module | 3.11 (reference) | ArcLibre |
 |---|---:|---:|
@@ -49,7 +49,7 @@ follow DeviceFS, as in 3.11.
 `tests/run_hardware.py` (HardwareProbe) boots the delivered ROM three times
 each on an emulated A440/1 and A3000 and types at the F12 command line:
 
-- `*Podules` lists four empty slots in 3.11's wording, and `*Help Podules` matches.
+- `*Podules` lists four empty slots, and `*Help Podules` matches.
 - `Podule_ReadID` and `Podule_ReadHeader` return the real &502 "No installed
   podule" error, as 3.11 does for every slot number.
 - `devices:$` holds `Parallel` (write) and `Serial` (read/write).
@@ -80,7 +80,7 @@ emulated A3000 and A440/1. The comparison isn't automated: 3.11 takes data
 aborts while it boots, which the probe treats as faults. The checks:
 
 - `Podule_ReadID`: &502 for slots 0–8.
-- `*Podules`: the same text.
+- `*Podules`: the same text (up to 0.10.0; there is now one more space).
 - `OS_SerialOp` 0 (flags): &200C0000.
 - `OS_SerialOp` 1 reads &3F whatever was written.
 

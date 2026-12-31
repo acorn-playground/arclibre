@@ -78,6 +78,13 @@ COMMANDS=['*RMLoad ADFS::0.$.DOSFS','*Help DOSFS','*Help DOSMap','*Cat ADFS::1.$
  '*Format 1 DOS/M','KEYS:Y','WAIT:240','*Copy ADFS::0.$.ReadMe ADFS::1.$.FMT/TXT ~C~V','*Cat ADFS::1.$','DUMP:formatted',
  # *CopyBoot from the laid-out disc in drive 1 to a second host-made PC disc.
  'INSERT0:{dir}/second.hfe','*CopyBoot 1 0','*Cat ADFS::0.$','DUMP0:copyboot']
+# Reinitialise in place, then start a copy of the running (already relocated)
+# module at another RMA address after killing the first, and reinitialise that.
+WHERE='SYS "OS_Module",18,"DOSFS" TO ,,,B%:PRINT "BASE ";~B%'
+COPY='SYS "OS_Module",6,,,{0} TO ,,N%:FOR I%=0 TO {0}-4 STEP 4:N%!I%=B%!I%:NEXT:PRINT "COPIED ";~N%'.format((len(module)+3)&~3)
+MOVE='SYS "OS_Module",10,N%:PRINT "MOVED"'
+RELOCATE=['*RMLoad ADFS::0.$.DOSFS','*RMReInit DOSFS','*Help DOSMap','*Cat ADFS::1.$','BASIC',WHERE,COPY,'*RMKill DOSFS',MOVE,WHERE,'QUIT',
+ '*Cat ADFS::1.$','*RMReInit DOSFS','*Help DOSMap','*Cat ADFS::1.$','*Copy ADFS::1.$.DATA/BIN ADFS::0.$.DataCopy ~C~V','*RMKill DOSFS','*Cat ADFS::1.$']
 NEGATIVE=['*Help DOSMap','*Cat ADFS::1.$','BASIC',LAYOUT,'QUIT','DUMP:untouched']
 def trial(n,commands=COMMANDS,name=None):
  p=out/(name or f'cold-{n}');shutil.rmtree(p,ignore_errors=True);p.mkdir()
@@ -189,6 +196,15 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:results=[check
 same(results)
 (out/'observations.json').write_text(json.dumps(results[0],indent=2)+'\n')
 probe_exit(out,root/'arclibre.rom',results[0],'DOSFS')
+p,r=trial(0,RELOCATE,'relocate');c=r['commands'];every=lambda x:[i for i,y in enumerate(c) if y==x]
+bases=[re.search(r'^BASE ([0-9A-F]+)$',text_after(r,i),re.M)[1] for i in every(WHERE)]
+copied=re.search(r'^COPIED ([0-9A-F]+)$',text_after(r,c.index(COPY)),re.M)[1]
+assert bases[0]!=bases[1]==copied and re.search(r'^MOVED$',text_after(r,c.index(MOVE)),re.M),(bases,copied)
+assert all('*DOSMap specifies' in text_after(r,i) for i in every('*Help DOSMap'))
+cats=[text_after(r,i) for i in every('*Cat ADFS::1.$')]
+assert all('Dir. ADFS::HOSTDISC.$' in x and 'DATA/BIN' in x for x in cats[:3]) and 'HOSTDISC' not in cats[3],cats
+assert adfs_files((p/'disc0.adf').read_bytes())['DataCopy']==DATA
+relocated=dict(bases=bases,reinitialised_at_each=True,killed=True)
 # Negative control: the same disc and commands without loading DOSFS.
 p,r=trial(0,NEGATIVE,'negative-no-dosfs');t=lambda c:text_after(r,index(r,c))
 assert 'No help found.' in t('*Help DOSMap') and '*DOSMap specifies' not in t('*Help DOSMap'),t('*Help DOSMap')
@@ -200,6 +216,6 @@ assert 'Disc not understood - has it been formatted?' in cat
 negative=dict(help='No help found.',cat='Disc not understood - has it been formatted?',layout='SWI name not known',pc_disc_unchanged=True,layout_file_empty=True)
 finish(out,dict(status='PASS',rom_sha256=sha((root/'arclibre.rom').read_bytes()),module_sha256=verification['module_sha256'],module_disc_sha256=sha(module_disc),
  pc_disc_sha256=sha(pc_image),identical_repetitions=True,guest_code_injection=False,emulator_unchanged=True,independent_fat_parser='tests/fat12_fixture.py',
- observations=results[0],negative_control=negative,
+ observations=results[0],relocation=relocated,negative_control=negative,
  limits=['*Format DOS/M writes all 160 tracks of an HFE image under MacArch; real drive timing and other DOS formats are not exercised.']))
 print('DOSFS PASS',flush=True)

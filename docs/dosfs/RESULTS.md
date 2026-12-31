@@ -67,13 +67,17 @@ words that differ (each by the base difference) are the absolute address
 words: 181, all of them word relocations in their object files and identical
 to the table `drlink -rmf` computes for the same objects. The build appends
 ArcLibre's `src/ArcLibre/s/DOSFSReloc` at the image end (where `-rmf` puts
-`__RelocCode`, so the header's and the stubs' calls reach it) followed by the
-table (183 entries with its own two address words) and -1; drlink's own
-relocation code is not shipped. Applying the table in a host simulation
-reproduces the second link exactly, and a second pass is a no-op.
+`__RelocCode`, so the header's and the stubs' calls reach it) followed by a
+byte-coded table (`tools/dosfs_reloc_table.py`). Drlink's own relocation code is
+not shipped, and the build stops if it finds it in the module. Applying the
+table in a host simulation reproduces the second link exactly, a second pass is
+a no-op, and moving back restores the original.
 
-**Static result** (`reports/module.json`): 50,992 bytes
-(`6dc485d8…`, image 50,188 + 68 bytes of relocation code + table), 10,086
+The stub and table were rewritten on 31 December 2026, after 0.10.0: see
+[Drlink relocation code](../provenance/drlink-relocation.md#rewritten-since-0100).
+
+**Static result** (`reports/module.json`): 50,484 bytes
+(image 50,188 + 88 bytes of relocation code + 208 of table), 10,090
 independently decoded ARM2 integer instructions, no FPA instructions, every
 byte mapped to an object area with only relocated bytes differing, branches
 inside code, PSR-changing returns followed by ARM2 settling no-ops, and two
@@ -93,7 +97,7 @@ sizes against chain lengths, `.`/`..`), and recorded as MFM tracks by
 `tests/hfe_fixture.py`. **PASS on three identical cold boots plus the
 negative control:**
 
-- `*RMLoad ADFS::0.$.DOSFS` loads it at &1821494 in the RMA (relocated);
+- `*RMLoad ADFS::0.$.DOSFS` loads it in the RMA, away from its &8000 link address;
   `*Help DOSFS` and `*Help DOSMap`/`CopyBoot` show the international help
   from the registered Messages.
 - Reading: `*Cat`/`*Ex` list the host disc (`HOSTDISC`, names as `HELLO/TXT`,
@@ -120,6 +124,10 @@ negative control:**
 - `*CopyBoot 1 0` onto a second host disc copies the jump, OEM name and the
   480-byte code area (the destination then prints the ArcLibre message in the
   x86 model) and keeps its BPB, FATs and files.
+- Relocation, in one further boot: `*RMReInit` in place; then a copy of the
+  running, already relocated module is started at another RMA address after the
+  first is killed (&18218C4 to &1830A14), reads the PC disc, survives
+  `*RMReInit` there and is killed.
 - `*RMKill DOSFS` makes the disc "Disc not understood"; `*Run` of the module
   file (the run type a Filer double-click uses) loads it again and it works.
 - Negative control (same discs, DOSFS not loaded): "No help found.", "Disc

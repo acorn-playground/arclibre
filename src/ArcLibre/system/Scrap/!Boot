@@ -1,5 +1,7 @@
-| !Scrap: where applications put files they pass to each other.
-| The first !Scrap the Filer sees is used; double-click another to use it.
-IconSprites <Obey$Dir>.!Sprites
+| !Scrap has come into view: offer this copy if there is no other yet.
+| SPDX-License-Identifier: Apache-2.0
+|
+| Variables come first, so that a problem with the icons cannot stop them.
 If "<Wimp$ScrapDir>" = "" Then Set Wimp$ScrapDir <Obey$Dir>.ScrapDir
 If "<Wimp$Scrap>" = "" Then Set Wimp$Scrap <Wimp$ScrapDir>.ScrapFile
+IconSprites <Obey$Dir>.!Sprites

@@ -1,4 +1,6 @@
-| !Scrap: use this one for files passed between applications.
-IconSprites <Obey$Dir>.!Sprites
+| !Scrap was double-clicked: use this copy from now on.
+| SPDX-License-Identifier: Apache-2.0
+|
 Set Wimp$ScrapDir <Obey$Dir>.ScrapDir
 Set Wimp$Scrap <Wimp$ScrapDir>.ScrapFile
+IconSprites <Obey$Dir>.!Sprites

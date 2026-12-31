@@ -1,5 +1,7 @@
-| !System: modules shared by applications, in System:Modules.
-| The first !System the Filer sees is used; double-click another to use it.
-IconSprites <Obey$Dir>.!Sprites
+| !System has come into view: offer this copy if there is no other yet.
+| SPDX-License-Identifier: Apache-2.0
+|
+| Variables come first, so that a problem with the icons cannot stop them.
 If "<System$Dir>" = "" Then Set System$Dir <Obey$Dir>
 If "<System$Path>" = "" Then Set System$Path <System$Dir>.
+IconSprites <Obey$Dir>.!Sprites

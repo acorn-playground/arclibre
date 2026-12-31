@@ -1,5 +1,5 @@
  SUBT => &.Arthur.Podule.HelpTexts
-; Modified 2026 by ArcLibre: RISC OS 3.11's podule wording (see patches/hardware).
+; Modified 2026 by ArcLibre: "podule" for "expansion card" (see patches/hardware).
 
   [ International_Help <> 0
 

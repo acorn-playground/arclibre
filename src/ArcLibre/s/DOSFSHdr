@@ -18,8 +18,8 @@
 ;
 ; * The module relocates itself. It is linked with drlink -rmf, which puts
 ;   __RelocCode at the end of the image; tools/build_dosfs.py appends
-;   ArcLibre's s/DOSFSReloc there and a table of the image offsets of every
-;   absolute address word (derived by linking at two bases and cross-checked
+;   ArcLibre's s/DOSFSReloc there and a table of every absolute address
+;   word (derived by linking at two bases and cross-checked
 ;   against the object relocations and drlink's own table). Initialisation
 ;   calls it first; the RAM stubs call it again, a no-op. The original s/init guard
 ;   that refuses RAM loading is not linked (that guard exists because the

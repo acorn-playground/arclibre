@@ -49,7 +49,7 @@ def acia(r,i):return [x['access'].split('IOC write bank 3 addr ')[1] for x in r[
 def positive(job):
  model,n=job;r=trial(root,model,COMMANDS,f'{model.lower()}-{n}');c=r['commands'];at=c.index;st=r['states']
  assert not r['errors'],r['errors']
- assert after(r,at('*Podules'))=='\n'.join(f'Podule {i}: No installed podule' for i in range(4)),after(r,0)
+ assert after(r,at('*Podules'))=='\n'.join(f'Podule  {i}: No installed podule' for i in range(4)),after(r,0)
  assert after(r,at('*Help Podules')).startswith('==> Help on keyword Podules\n*Podules gives information about podules installed in the computer')
  cat=after(r,at('*Cat devices:$'));assert re.search(r'^Parallel\s+W/\s+Serial\s+WR/$',cat,re.M),cat
  # Podule 0's ID byte reads as absent; slot 3 is the last IOC slot.
