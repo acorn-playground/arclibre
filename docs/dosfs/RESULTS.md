@@ -1,7 +1,7 @@
 # DOSFS 0.62 as a disc-loaded module
 
 The original cleaned-3.60 DOSFS 0.62
-([FileSys/ImageFS/DOSFS](https://gitlab.4corn.co.uk/RiscOS/Sources/FileSys/ImageFS/DOSFS)
+([FileSys/ImageFS/DOSFS](https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ImageFS/DOSFS)
 @ `ec870faf21127aba600c58b3571115ac164e40f3`) now builds as a self-relocating
 module loaded from floppy, `*RMLoad` or a Filer double-click. **It is not in
 the ROM**; the ROM and `tools/build_arclibre_rom.py` are unchanged. The

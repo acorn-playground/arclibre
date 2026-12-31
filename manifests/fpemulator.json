@@ -1,6 +1,6 @@
 {
   "component": "FPEmulator",
-  "repository": "https://gitlab.4corn.co.uk/RiscOS/Sources/HWSupport/FPASC.git",
+  "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/FPASC.git",
   "revision": "827b16098de462b3dadc6caadf62d30ed664c926",
   "core": "ARM 1.13 BSD-3-Clause vendor import",
   "module_version": "4.28",

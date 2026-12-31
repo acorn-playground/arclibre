@@ -4,9 +4,9 @@ The restored RISC OS kernel and most guest modules in this project come from **p
 
 ## Which original RISC OS source we use
 
-The implementation baseline is the public **cleaned RISC OS 3.60 source import** preserved in the component Git repositories under [RiscOS/Sources on the 4corn GitLab mirror](https://gitlab.4corn.co.uk/RiscOS/Sources). The historical kernel/cohort commits are described upstream as “Import from cleaned 360 CD”. We exported selected revisions from those repositories and restored their original-machine paths for ARM2/MEMC1 hardware.
+The implementation baseline is the public **cleaned RISC OS 3.60 source import** preserved in the component Git repositories under [RiscOS/Sources on RISC OS Open's GitLab](https://gitlab.riscosopen.org/RiscOS/Sources). The historical kernel/cohort commits are described upstream as “Import from cleaned 360 CD”. We exported selected revisions from those repositories and restored their original-machine paths for ARM2/MEMC1 hardware.
 
-> **A note on the 4corn mirror.** Every RISC OS source repository cited in this document and in `manifests/` is on the 4corn mirror of RISC OS Open's GitLab, because the canonical RISC OS Open GitLab is currently offline. When it is back online we will rebase the provenance on it: each pinned revision is a Git commit hash, which is the same in the mirror and the original, so the move changes the repository addresses and re-verifies every pinned file against them, not the sources.
+> **Canonical source.** The repositories are cited at RISC OS Open's own GitLab. It was offline when the sources were imported, so they were imported from 4corn's mirror of it. On 31 December 2026 every pinned revision was fetched from RISC OS Open's GitLab, and every pinned file was checked against the hash recorded at import: all matched. The result is in the [upstream archive index](manifests/upstream-archive.json); `tools/archive_upstreams.py` repeats the check. `docs/history` keeps the mirror's addresses, as those documents were written.
 
 "Recovered" means recovered from those public version-control histories. It does **not** mean disassembled from a ROM or copied from a commercial ROM image. The maintained `src/` tree contains our patched copies. How they were restored is recorded in [docs/history](docs/history/README.md); the original snapshots and full restoration evidence are kept in the project's development archive, not in this repository.
 
@@ -14,11 +14,11 @@ The core source references are:
 
 | Component | Original repository and pinned revision | Licence evidence retained here |
 |---|---|---|
-| Kernel | [Kernel, `3da129d209b2c78d19f6c28d9a8f15cd6f1c3bfc`](https://gitlab.4corn.co.uk/RiscOS/Sources/Kernel/-/tree/3da129d209b2c78d19f6c28d9a8f15cd6f1c3bfc) | [Upstream LICENSE](src/Kernel/LICENSE) and Acorn copyright/Apache notices in files such as [s/GetAll](src/Kernel/s/GetAll) |
-| Matching machine, CPU and shared headers | [HdrSrc, `c9113ab79d9ca2ccc49a9b7518911132ca9ffa1b`](https://gitlab.4corn.co.uk/RiscOS/Sources/Programmer/HdrSrc/-/tree/c9113ab79d9ca2ccc49a9b7518911132ca9ffa1b) | [Original snapshot licence](src/HdrSrc/LICENSE) and retained header notices |
-| Missing public allocation/interface definitions | [HdrSrc, `403c6dd8bce92d0629634cbf57f68f43b2f30d38`](https://gitlab.4corn.co.uk/RiscOS/Sources/Programmer/HdrSrc/-/tree/403c6dd8bce92d0629634cbf57f68f43b2f30d38) | [PublicInterfaces/LICENSE](src/PublicInterfaces/LICENSE), [per-file provenance](manifests/public-interface-files.json) and the [interface assessment](licenses/restored-interfaces.md) |
-| FileCore | [FileCore, `708e0ddb5a077e68690a1719038368860081e785`](https://gitlab.4corn.co.uk/RiscOS/Sources/FileSys/FileCore/-/tree/708e0ddb5a077e68690a1719038368860081e785) | [FileCore/LICENSE](src/FileCore/LICENSE) and per-file notices |
-| ADFS | [ADFS, `b32ebc4dd79436ecb942c773759583cd7365b178`](https://gitlab.4corn.co.uk/RiscOS/Sources/FileSys/ADFS/ADFS/-/tree/b32ebc4dd79436ecb942c773759583cd7365b178) | [ADFS/LICENSE](src/ADFS/LICENSE) and per-file notices |
+| Kernel | [Kernel, `3da129d209b2c78d19f6c28d9a8f15cd6f1c3bfc`](https://gitlab.riscosopen.org/RiscOS/Sources/Kernel/-/tree/3da129d209b2c78d19f6c28d9a8f15cd6f1c3bfc) | [Upstream LICENSE](src/Kernel/LICENSE) and Acorn copyright/Apache notices in files such as [s/GetAll](src/Kernel/s/GetAll) |
+| Matching machine, CPU and shared headers | [HdrSrc, `c9113ab79d9ca2ccc49a9b7518911132ca9ffa1b`](https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/HdrSrc/-/tree/c9113ab79d9ca2ccc49a9b7518911132ca9ffa1b) | [Original snapshot licence](src/HdrSrc/LICENSE) and retained header notices |
+| Missing public allocation/interface definitions | [HdrSrc, `403c6dd8bce92d0629634cbf57f68f43b2f30d38`](https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/HdrSrc/-/tree/403c6dd8bce92d0629634cbf57f68f43b2f30d38) | [PublicInterfaces/LICENSE](src/PublicInterfaces/LICENSE), [per-file provenance](manifests/public-interface-files.json) and the [interface assessment](licenses/restored-interfaces.md) |
+| FileCore | [FileCore, `708e0ddb5a077e68690a1719038368860081e785`](https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/FileCore/-/tree/708e0ddb5a077e68690a1719038368860081e785) | [FileCore/LICENSE](src/FileCore/LICENSE) and per-file notices |
+| ADFS | [ADFS, `b32ebc4dd79436ecb942c773759583cd7365b178`](https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ADFS/ADFS/-/tree/b32ebc4dd79436ecb942c773759583cd7365b178) | [ADFS/LICENSE](src/ADFS/LICENSE) and per-file notices |
 
 The [component inventory](manifests/components.json) gives the full repository URL, revision, role, licence explanation and restoration patches for **every maintained component**, including FileSwitch, ResourceFS, MessageTrans, Messages, TerritoryManager, UK, International and IntKey. The [kernel cohort](manifests/kernel-cohort.json) also records the matching component headers; their presence does not mean those components are included as runtime modules. The maintained Wimp, FontManager and ROMFonts are runtime implementations in the experimental desktop, identified separately from components that still supply only headers. See the [desktop source report](docs/desktop-source/RESULTS.md) and [tested desktop scope](docs/desktop-startup/RESULTS.md).
 
@@ -42,8 +42,8 @@ Apache-2.0 permits modification and distribution of covered source and object co
 - **Fonts, help, messages and sprite data:** the current ROM builds these from identified public source inputs. The kernel bitmap font is `src/Kernel/s/vdu/vdufontl1`; International supplies its public alphabet tables. TerritoryManager's SystemDisc sprite comes from its pinned public source asset and is recompressed with the public Squash algorithms. None is extracted from a ROM image. This does not establish visual or behavioural identity with 3.11.
 - **Selected desktop resources:** the [asset manifest](manifests/desktop-assets.json) records 39 exact public Wimp/FontManager/ROMFonts inputs (592,677 bytes), selected using the original UK build recipes. Component Apache-2.0 licences are retained; these native resources do not have separate file-level licence notices. The [desktop assessment](licenses/desktop/ASSESSMENT.md) records that distinction, format/provenance checks and excluded assets. They are not ROM extracts or a claim of RISC OS 3.11 visual identity.
 - **Rendering-provider messages:** ColourTrans and DrawMod use two additional original UK message files from the pinned cohort. The [resource record](docs/renderers/reports/resources.json) gives exact hashes and names; their component Apache-2.0 licences apply, with no separate message-file notice. SuperSampler tables are generated from the preserved Acorn Apache-2.0 BASIC algorithms, not from ROM data.
-- **Software FPEmulator:** the complete [ARM vendor snapshot](https://gitlab.4corn.co.uk/RiscOS/Sources/HWSupport/FPASC/-/tree/827b16098de462b3dadc6caadf62d30ed664c926) supplies ARM core 1.13 and its coherent RISC OS wrapper. This is a later component exception because the 3.60 snapshot lacks the core. ARM files carry BSD three-clause terms; the aggregate [upstream licence](src/FPEmulator/LICENSE) also supplies Apache-2.0 terms for the remaining distribution. The [assessment](licenses/FPEmulator-assessment.md) identifies the exact coverage and notices. Binary distributions must include the ARM copyright, conditions and disclaimer; do not describe this component as Apache-only.
-- **UK territory:** the pinned [UK source, `55aa82c8862f02d9db5bb4b2a9350dc8baf97192`](https://gitlab.4corn.co.uk/RiscOS/Sources/Internat/Territory/UK/-/tree/55aa82c8862f02d9db5bb4b2a9350dc8baf97192) has explicit Acorn Apache-2.0 notices in its source and Makefile, but no standalone `LICENSE` at that revision. Its plain message resource has no separate file-level notice. We preserve that distinction. The [UK assessment](licenses/UK-assessment.md) and [resource comparison](licenses/uk-resource-provenance/provenance.json) record corroboration from a later Apache-licensed public TerritoryModule snapshot. That comparison supports provenance; it does not itself grant a new licence to the old resource, and no later runtime bytes were substituted.
+- **Software FPEmulator:** the complete [ARM vendor snapshot](https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/FPASC/-/tree/827b16098de462b3dadc6caadf62d30ed664c926) supplies ARM core 1.13 and its coherent RISC OS wrapper. This is a later component exception because the 3.60 snapshot lacks the core. ARM files carry BSD three-clause terms; the aggregate [upstream licence](src/FPEmulator/LICENSE) also supplies Apache-2.0 terms for the remaining distribution. The [assessment](licenses/FPEmulator-assessment.md) identifies the exact coverage and notices. Binary distributions must include the ARM copyright, conditions and disclaimer; do not describe this component as Apache-only.
+- **UK territory:** the pinned [UK source, `55aa82c8862f02d9db5bb4b2a9350dc8baf97192`](https://gitlab.riscosopen.org/RiscOS/Sources/Internat/Territory/UK/-/tree/55aa82c8862f02d9db5bb4b2a9350dc8baf97192) has explicit Acorn Apache-2.0 notices in its source and Makefile, but no standalone `LICENSE` at that revision. Its plain message resource has no separate file-level notice. We preserve that distinction. The [UK assessment](licenses/UK-assessment.md) and [resource comparison](licenses/uk-resource-provenance/provenance.json) record corroboration from a later Apache-licensed public TerritoryModule snapshot. That comparison supports provenance; it does not itself grant a new licence to the old resource, and no later runtime bytes were substituted.
 - **Squash:** Jon Thackray's portable compressor/decompressor and associated definitions carry the [BSD three-clause notice](licenses/Squash-BSD3). Other wrappers retain their own notices. These algorithms prepare the sprite on the build host and now also form the restored guest Squash SWIs. The original Apache-licensed module wrapper is built from its pinned source; see the utility section below.
 
 These facts support the project's recorded licensing position for its identified current inputs. They are not blanket clearance for future desktop assets, additional modules, trademarks, games or other third-party payloads. Each addition needs its own source and licence record.
@@ -68,14 +68,14 @@ Do not add proprietary ROM images, resources extracted from them, or commercial 
 ## ArcLibre desktop startup sources and assets
 
 The Desktop, Filer and Switcher (TaskManager) implementations are recovered from
-Acorn's publicly released source history mirrored by 4corn, using the cleaned
+Acorn's publicly released source history on RISC OS Open's GitLab, using the cleaned
 RISC OS 3.60 cohort:
 
 | Component | Original source repository | Pinned revision |
 | --- | --- | --- |
-| Desktop | https://gitlab.4corn.co.uk/RiscOS/Sources/Desktop/Desktop | `4a444dda0d87eec121c2d2969cdaf1c842bc0e3e` |
-| Filer | https://gitlab.4corn.co.uk/RiscOS/Sources/Desktop/Filer | `d2d9cf8ae3226a33e05b4be2f4e7dbb7a95ee10d` |
-| Switcher | https://gitlab.4corn.co.uk/RiscOS/Sources/Desktop/Switcher | `36c0337f13d2446cc16f5d876f2944053f1eee91` |
+| Desktop | https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Desktop | `4a444dda0d87eec121c2d2969cdaf1c842bc0e3e` |
+| Filer | https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Filer | `d2d9cf8ae3226a33e05b4be2f4e7dbb7a95ee10d` |
+| Switcher | https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Switcher | `36c0337f13d2446cc16f5d876f2944053f1eee91` |
 
 Each component retains its original Apache-2.0 LICENSE and source notices.
 `manifests/desktop-startup-inputs.json` records repository, revision, original
@@ -102,7 +102,7 @@ host testing dependency and is not linked into the guest ROM.
 
 Pinboard is additionally pinned to cleaned-3.60 revision
 `128b61d89cdaea881fc8e44a482cc00a180ecc9b` from
-https://gitlab.4corn.co.uk/RiscOS/Sources/Desktop/Pinboard. Its original Apache-2.0
+https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Pinboard. Its original Apache-2.0
 LICENSE and notices are retained. Its UK Messages and Templates are included in
 the experimental ROM under the same component-release basis as the startup
 assets above. Template2D is retained as a source input but is not joined into the
@@ -110,7 +110,7 @@ ROM. No default backdrop bitmap or external wallpaper is included.
 
 
 The pointer correction adds SpriteExtend 0.99 from
-https://gitlab.4corn.co.uk/RiscOS/Sources/Video/Render/SprExtend at cleaned-3.60
+https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/SprExtend at cleaned-3.60
 revision `0ca1c4b36a786fced03e53e63f1524cba73ed834`. Its original Apache-2.0 licence, notices, UK Messages
 and C sprite-area validator are retained. The ARM2 profile uses the retained
 assembly sprite renderer; it does not include the JPEG decoder or C-generated
@@ -132,8 +132,8 @@ ArcLibre changes are recorded in the patch series. See Apache-2.0 sections 4
 https://www.apache.org/licenses/LICENSE-2.0 .
 
 ADFSFiler 0.83 and ShellCLI 0.28 are selected from the cleaned-360-CD commits in
-https://gitlab.4corn.co.uk/RiscOS/Sources/FileSys/ADFS/ADFSFiler and
-https://gitlab.4corn.co.uk/RiscOS/Sources/Desktop/ShellCLI . Their exact revisions
+https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ADFS/ADFSFiler and
+https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/ShellCLI . Their exact revisions
 and original/current file hashes are recorded in `desktop-startup-inputs.json`.
 Their Apache-2.0 licences and source notices are retained, including the selected
 UK Messages and ADFSFiler Templates resources. No icons are extracted from ROM:
@@ -146,7 +146,7 @@ excluded from Git and release packages; only deliberately selected inputs under
 Obey 0.33 and BufferManager are now runtime components, selected from
 `Programmer/Obey` revision `9fd2629acfcd9125960b704c42f1b259a45840ac`
 and `HWSupport/Buffers` revision `be2e051d01382492b65a1685d1f33e8ef4935444`
-on the same 4corn mirror. Their Apache-2.0 licences, source notices and original
+on the same GitLab. Their Apache-2.0 licences, source notices and original
 UK Messages are retained. The startup manifest records each original and
 maintained hash; patches 0009–0010 contain all source adaptations. BufferManager
 was previously present only as a public interface header. Its real vector and
@@ -159,7 +159,7 @@ included in the source or ROM packages.
 
 The five sound runtimes are selected from the same cleaned-3.60 cohort:
 
-| Component | 4corn repository under `RiscOS/Sources` | Exact revision |
+| Component | Repository under `RiscOS/Sources` | Exact revision |
 | --- | --- | --- |
 | Sound0 (SoundDMA) | HWSupport/Sound/Sound0 | `9bd59f38c9b7caff055eff8ff308cce832e52b47` |
 | Sound1 (SoundChannels) | HWSupport/Sound/Sound1 | `8b1dec5daa1229b3da2440b7e1fa686f5163c1bc` |
@@ -180,12 +180,12 @@ redistribution permission for the game.
 
 ### DragASprite runtime
 
-The desktop includes DragASprite 0.11 from [the public DragASprit repository](https://gitlab.4corn.co.uk/RiscOS/Sources/Desktop/DragASprit), revision `31057aec4e4f93497ac66d5f8c83ede58d08322e`. `manifests/desktop-action-inputs.json` identifies each original file and maintained derivative. Its Apache-2.0 licence and Acorn notices remain in `src/DragASprit`; the build adaptations are recorded in `patches/desktop-actions`. The module uses the existing reviewed sprite resources and introduces no extracted ROM assets.
+The desktop includes DragASprite 0.11 from [the public DragASprit repository](https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/DragASprit), revision `31057aec4e4f93497ac66d5f8c83ede58d08322e`. `manifests/desktop-action-inputs.json` identifies each original file and maintained derivative. Its Apache-2.0 licence and Acorn notices remain in `src/DragASprit`; the build adaptations are recorded in `patches/desktop-actions`. The module uses the existing reviewed sprite resources and introduces no extracted ROM assets.
 
 ## Original system sprite commands
 
 The desktop also includes **SpriteUtils 1.10**, from the public
-[SpriteUtil repository](https://gitlab.4corn.co.uk/RiscOS/Sources/Video/Render/SpriteUtil),
+[SpriteUtil repository](https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/SpriteUtil),
 cleaned-3.60 revision `b74d38f3b2b69d1b6cda5377c4b102de1f5be10f`.
 `src/SpriteUtil/LICENSE` and the original Acorn notices accompany its sources.
 Its original UK Messages, HelpSrc, Help and Syntax files are retained; the
@@ -202,9 +202,9 @@ of the game's implementation or assets into ArcLibre.
 ## TaskWindow and FilterManager
 
 Task-service sources are also retained from the public cleaned-3.60 cohort:
-**TaskWindow 0.53** from [Desktop/TaskWindow](https://gitlab.4corn.co.uk/RiscOS/Sources/Desktop/TaskWindow),
+**TaskWindow 0.53** from [Desktop/TaskWindow](https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/TaskWindow),
 revision `9d0a32bfcc51b43840d28ef8a23713061834b6f2`, and **FilterManager 0.11**
-from [Desktop/Filter](https://gitlab.4corn.co.uk/RiscOS/Sources/Desktop/Filter),
+from [Desktop/Filter](https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Filter),
 revision `0728a78f554bdc46cac5043ba8a21941e6da3775`.
 Their Apache-2.0 LICENSE files and Acorn source notices remain under
 `src/TaskWindow` and `src/Filter`. The only newly selected runtime resources are
@@ -221,9 +221,9 @@ The C desktop restoration uses the matching public cleaned-3.60 cohort:
 
 | Component | Original repository and exact revision |
 | --- | --- |
-| SharedCLibrary / RISC_OSLib | [Lib/RISC_OSLib](https://gitlab.4corn.co.uk/RiscOS/Sources/Lib/RISC_OSLib), `5e08cc7c4aae4163c8c964e5c19ac033f7d5fb85` |
-| FilerAct | [Desktop/FilerAct](https://gitlab.4corn.co.uk/RiscOS/Sources/Desktop/FilerAct), `e2c9bb13ec47443521e1e13fef55abbfc213239d` |
-| FilerSWIs | [Desktop/FilerSWIs](https://gitlab.4corn.co.uk/RiscOS/Sources/Desktop/FilerSWIs), `e76e9cdf66526a6f1a822b65bb8dd0ee1ac7003f` |
+| SharedCLibrary / RISC_OSLib | [Lib/RISC_OSLib](https://gitlab.riscosopen.org/RiscOS/Sources/Lib/RISC_OSLib), `5e08cc7c4aae4163c8c964e5c19ac033f7d5fb85` |
+| FilerAct | [Desktop/FilerAct](https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/FilerAct), `e2c9bb13ec47443521e1e13fef55abbfc213239d` |
+| FilerSWIs | [Desktop/FilerSWIs](https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/FilerSWIs), `e76e9cdf66526a6f1a822b65bb8dd0ee1ac7003f` |
 
 Their Apache-2.0 LICENSE files and per-file notices, including the retained
 Acorn and Codemist attributions in the C library, accompany the maintained
@@ -268,9 +268,9 @@ The desktop application cohort remains the public cleaned RISC OS 3.60 import:
 
 | Component | Original repository | Pinned revision |
 | --- | --- | --- |
-| EditApp | [EditApp](https://gitlab.4corn.co.uk/RiscOS/Sources/Apps/EditApp) | `32d4c01ad1ecb99973cdb2b66af0238d8bff843b` |
-| ResFiler | [ResFiler](https://gitlab.4corn.co.uk/RiscOS/Sources/FileSys/ResourceFS/ResFiler) | `7bc149fa33f4a22e1e8383c4fb6041541e0b8773` |
-| BASIC | [BASIC](https://gitlab.4corn.co.uk/RiscOS/Sources/Programmer/BASIC) | `9a232a360592d98d0333f223c3c5bd9b0f6e562a` |
+| EditApp | [EditApp](https://gitlab.riscosopen.org/RiscOS/Sources/Apps/EditApp) | `32d4c01ad1ecb99973cdb2b66af0238d8bff843b` |
+| ResFiler | [ResFiler](https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ResourceFS/ResFiler) | `7bc149fa33f4a22e1e8383c4fb6041541e0b8773` |
+| BASIC | [BASIC](https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/BASIC) | `9a232a360592d98d0333f223c3c5bd9b0f6e562a` |
 
 Each imported component retains its Apache-2.0 LICENSE. The per-file original
 and maintained hashes are in `manifests/desktop-app-inputs.json`; the changes
@@ -295,8 +295,8 @@ The ST506 test disk and document text are project-authored disposable fixtures.
 
 ## Original Draw and Paint applications
 
-- Draw: [Draw public source repository](https://gitlab.4corn.co.uk/RiscOS/Sources/Apps/Draw), cleaned-3.60 revision `4a47260942c2263aad63fd26cebcbe332f386490`.
-- Paint: [Paint public source repository](https://gitlab.4corn.co.uk/RiscOS/Sources/Apps/Paint), cleaned-3.60 revision `54e9d858ed04502897185b6396f063232a2f83b5`.
+- Draw: [Draw public source repository](https://gitlab.riscosopen.org/RiscOS/Sources/Apps/Draw), cleaned-3.60 revision `4a47260942c2263aad63fd26cebcbe332f386490`.
+- Paint: [Paint public source repository](https://gitlab.riscosopen.org/RiscOS/Sources/Apps/Paint), cleaned-3.60 revision `54e9d858ed04502897185b6396f063232a2f83b5`.
 
 Both component Apache-2.0 LICENSE files and existing source notices remain in
 `src/Draw` and `src/Paint`. `manifests/graphics-app-inputs.json` records exact
@@ -362,9 +362,9 @@ packages. Public regression tests use a new Apache-2.0 menu client.
 
 The stream components are selected from the same public cleaned-3.60 cohort:
 
-- [DeviceFS](https://gitlab.4corn.co.uk/RiscOS/Sources/HWSupport/DeviceFS), revision `1d464cee133c220ff66d2f136284f633fe3f3086`.
-- [SystemDevs](https://gitlab.4corn.co.uk/RiscOS/Sources/HWSupport/SystemDevs), revision `32481c2bf1a836d989e5f3686653666c387c0d6e`.
-- [PipeFS](https://gitlab.4corn.co.uk/RiscOS/Sources/FileSys/PipeFS), revision `614e2725452d242c4f3d3c747d8790d74d7d5797`.
+- [DeviceFS](https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/DeviceFS), revision `1d464cee133c220ff66d2f136284f633fe3f3086`.
+- [SystemDevs](https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/SystemDevs), revision `32481c2bf1a836d989e5f3686653666c387c0d6e`.
+- [PipeFS](https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/PipeFS), revision `614e2725452d242c4f3d3c747d8790d74d7d5797`.
 
 Their original Apache-2.0 LICENSE files and Acorn source notices are retained.
 `manifests/stream-inputs.json` records the exact selected source, interface,
@@ -380,9 +380,9 @@ a substitute for that validation.
 The everyday filing modules retain their original Apache-2.0 LICENSE
 files and source notices from the public cleaned-3.60 release:
 
-- [RAMFS](https://gitlab.4corn.co.uk/RiscOS/Sources/FileSys/RAMFS/RAMFS), revision `ef43a7ada8c3681c33031c9ab4d4761dabf3d13d` (maintained directory `RamFS`).
-- [RAMFSFiler](https://gitlab.4corn.co.uk/RiscOS/Sources/FileSys/RAMFS/RAMFSFiler), revision `be30ead145d8f7c289f629cf540cb4d18c7cb47b`.
-- [Free](https://gitlab.4corn.co.uk/RiscOS/Sources/Desktop/Free), revision `ad049d9991c69640cf46586e82a5ddb0669e0df0`.
+- [RAMFS](https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/RAMFS/RAMFS), revision `ef43a7ada8c3681c33031c9ab4d4761dabf3d13d` (maintained directory `RamFS`).
+- [RAMFSFiler](https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/RAMFS/RAMFSFiler), revision `be30ead145d8f7c289f629cf540cb4d18c7cb47b`.
+- [Free](https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Free), revision `ad049d9991c69640cf46586e82a5ddb0669e0df0`.
 
 `manifests/ram-filing-inputs.json` identifies each selected file and its hash.
 The runtime assets are the components' UK messages and Free's released window
@@ -395,7 +395,7 @@ establish runtime compatibility.
 
 ## DOSFS and host-tool exclusions
 
-[DOSFS](https://gitlab.4corn.co.uk/RiscOS/Sources/FileSys/ImageFS/DOSFS) 0.62 at
+[DOSFS](https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ImageFS/DOSFS) 0.62 at
 `ec870faf21127aba600c58b3571115ac164e40f3` is imported as a disc-loaded module,
 not as part of the ROM. Its Apache-2.0 LICENSE and the Acorn notices remain on
 all 34 selected files (the in-file credits to J G Smith and S M Cormie are
@@ -438,9 +438,9 @@ GPL or unrestricted. This change does not change or relicense the ROM.
 ## ScreenBlanker and string-voice runtime sources
 
 The selected public cleaned-3.60 sources are
-[ScrBlank](https://gitlab.4corn.co.uk/RiscOS/Sources/Video/Render/ScrBlank) at
+[ScrBlank](https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/ScrBlank) at
 `9d17f822bccc749fa9d345301eb95573fb90c444` and
-[StringLib](https://gitlab.4corn.co.uk/RiscOS/Sources/HWSupport/Sound/Voices/StringLib)
+[StringLib](https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Sound/Voices/StringLib)
 at `38468e6b620847a1eebe7f16a5648d51a0702200`. Their original Apache-2.0
 LICENSE files and notices remain; `manifests/standard-utility-inputs.json` records
 all 13 selected inputs and original/maintained hashes. Their UK message files
@@ -452,9 +452,9 @@ release evidence is tied separately to the exact ROM hash.
 ## Original IIC and RTCAdjust
 
 The selected public cleaned-3.60 sources are
-[IIC](https://gitlab.4corn.co.uk/RiscOS/Sources/HWSupport/IIC) at
+[IIC](https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/IIC) at
 `3a9726dcc5cf61a5722dbcec9bc52f2468e9e57a` and
-[RTCAdjust](https://gitlab.4corn.co.uk/RiscOS/Sources/HWSupport/RTCAdjust) at
+[RTCAdjust](https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/RTCAdjust) at
 `a0f37cd91cdd45e99d1643c77512a76b0f875d0e`. Their Apache-2.0 LICENSE files and
 source notices remain; `manifests/clock-inputs.json` records all nine selected
 inputs with original and maintained hashes. Their UK message files carry no
@@ -466,7 +466,7 @@ media and the emulated PCF8583.
 `src/ArcCalc`, `src/ArcConfigure` (BASIC programs and ROM wrappers) and
 `src/ArcPalette` are new Apache-2.0 ArcLibre code. `!Configure`'s nine section
 icons are the unmodified Apache-2.0 `Resources/Sprites,ff9` of
-[SystemRes/Configure](https://gitlab.4corn.co.uk/RiscOS/Sources/SystemRes/Configure)
+[SystemRes/Configure](https://gitlab.riscosopen.org/RiscOS/Sources/SystemRes/Configure)
 at `2fb77e8dc4c0ebac6c32d62614168afb8dcff714` (its LICENSE is kept beside it;
 `manifests/configure-inputs.json`). Acorn's 3.11 `!Calc`, `!Configure` and PaletteUtil were never
 published; these reproduce their documented appearance and behaviour (RISC OS
@@ -514,7 +514,7 @@ module's Messages (both Apache-2.0).
 
 ## Original Debugger
 
-[Debugger](https://gitlab.4corn.co.uk/RiscOS/Sources/Programmer/Debugger) at
+[Debugger](https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/Debugger) at
 `973b1967d8ff1c48dcd138d1d27f1721217228b8` keeps its Apache-2.0 LICENSE and
 notices; `manifests/debugger-inputs.json` records ten selected inputs. Its UK
 messages and tokenised help carry no separate notice.
@@ -523,10 +523,10 @@ messages and tokenised help carry no separate notice.
 
 These restored runtime components extend the same public cleaned-3.60 cohort:
 
-- [Squash](https://gitlab.4corn.co.uk/RiscOS/Sources/Programmer/Squash), revision `a21ce91e3d0a1a8c04f3e0dd72683a6d7fa2ab76`.
-- [Chars](https://gitlab.4corn.co.uk/RiscOS/Sources/Apps/Chars), revision `6360d0336eff8cfd3a4857b0500c13f7c9d32e77`.
-- [Help](https://gitlab.4corn.co.uk/RiscOS/Sources/Apps/Help), revision `01f0e2d2ee060eff698cc50d4c2a0731a8bf3d07`.
-- [Alarm](https://gitlab.4corn.co.uk/RiscOS/Sources/Apps/Alarm), revision `ea4dc989e3121d63682cd6f8fce639667c501c7a`.
+- [Squash](https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/Squash), revision `a21ce91e3d0a1a8c04f3e0dd72683a6d7fa2ab76`.
+- [Chars](https://gitlab.riscosopen.org/RiscOS/Sources/Apps/Chars), revision `6360d0336eff8cfd3a4857b0500c13f7c9d32e77`.
+- [Help](https://gitlab.riscosopen.org/RiscOS/Sources/Apps/Help), revision `01f0e2d2ee060eff698cc50d4c2a0731a8bf3d07`.
+- [Alarm](https://gitlab.riscosopen.org/RiscOS/Sources/Apps/Alarm), revision `ea4dc989e3121d63682cd6f8fce639667c501c7a`.
 
 `manifests/desktop-utility-inputs.json` records 60 selected files. Squash retains
 its combined licence: Jon Thackray's compression sources use the BSD three-clause

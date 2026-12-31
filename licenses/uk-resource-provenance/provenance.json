@@ -1,5 +1,5 @@
 {
-  "repository": "https://gitlab.4corn.co.uk/RiscOS/Sources/Internat/Territory/TerritoryModule.git",
+  "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Internat/Territory/TerritoryModule.git",
   "revision": "24e19b0ecea527441e5c72a8c945e6a1c6be99d9",
   "purpose": "License/provenance corroboration only; no runtime source or resource bytes taken from this later cohort.",
   "files": [

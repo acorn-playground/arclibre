@@ -13,7 +13,7 @@ The builder is `tools/build_desktop_actions.py`; the gate writes `build/desktop-
 
 ## Source and changes
 
-Original repository: https://gitlab.4corn.co.uk/RiscOS/Sources/Desktop/DragASprit.git, revision `31057aec4e4f93497ac66d5f8c83ede58d08322e`. File hashes are in `manifests/desktop-action-inputs.json`. The Apache-2.0 licence and per-file notices are retained. No proprietary ROM resources are used.
+Original repository: https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/DragASprit.git, revision `31057aec4e4f93497ac66d5f8c83ede58d08322e`. File hashes are in `manifests/desktop-action-inputs.json`. The Apache-2.0 licence and per-file notices are retained. No proprietary ROM resources are used.
 
 `patches/desktop-actions/0001-drag-arm2.patch` adds the explicit code area required by AsAsm, disambiguates the shared KernelEntry macro, retains the ARM2 processor-mode settling instruction, and uses the canonical DragASprite SWI base `&42400` instead of adding the user-SWI bit twice. Reverse/forward patch verification recovers the exact original/maintained file hashes without fuzz.
 

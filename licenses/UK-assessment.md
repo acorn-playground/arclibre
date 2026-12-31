@@ -1,6 +1,6 @@
 # UK territory source and resource assessment
 
-The maintained UK component comes from `https://gitlab.4corn.co.uk/RiscOS/Sources/Internat/Territory/UK.git` at `55aa82c8862f02d9db5bb4b2a9350dc8baf97192`.
+The maintained UK component comes from `https://gitlab.riscosopen.org/RiscOS/Sources/Internat/Territory/UK.git` at `55aa82c8862f02d9db5bb4b2a9350dc8baf97192`.
 
 The original source files and Makefile explicitly carry Acorn copyright and Apache-2.0 notices. That revision has no standalone LICENSE file, and `Resources/UK/Messages` has no individual file-level notice. The maintained copy preserves those facts; it does not invent an upstream licence file.
 

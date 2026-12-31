@@ -22,7 +22,7 @@ c/BOOTblock (another copy, unused by the build) is not imported at all.
 import hashlib,json,pathlib,subprocess,sys
 from paths import REPO
 REV='ec870faf21127aba600c58b3571115ac164e40f3'
-URL='https://gitlab.4corn.co.uk/RiscOS/Sources/FileSys/ImageFS/DOSFS.git'
+URL='https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ImageFS/DOSFS.git'
 REF=REPO/'references/RiscOS/Sources/FileSys/ImageFS/DOSFS'
 if not REF.exists():REF=REPO.parents[2]/'references/RiscOS/Sources/FileSys/ImageFS/DOSFS' if REPO.parent.name=='worktrees' else REF
 SELECTED=['LICENSE','Makefile','Doc/!ReadMe','cmhg/DOSFShdr','hdr/DOSFS','Resources/UK/Messages',

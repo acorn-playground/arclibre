@@ -83,7 +83,7 @@ for any six distinctive consecutive words of the arrays in `stdcode.c`:
 `aifcode` is in the same GPL file, and no output exception was found, so the
 question of its terms does arise for those five test programs. Whether they
 should stay in published evidence archives is a decision for the maintainer.
-The 0.9.1 archive is built the same way.
+The 0.9.1 archive was searched too, with the same result.
 
 ## The disc DOSFS
 

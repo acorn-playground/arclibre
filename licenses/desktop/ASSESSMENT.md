@@ -4,7 +4,7 @@ This assessment covers the exact files in `manifests/desktop-inputs.json` and `m
 
 ## Source and permission
 
-The selected sources come from public component Git histories on the [4corn RISC OS mirror](https://gitlab.4corn.co.uk/RiscOS/Sources), at the cleaned RISC OS 3.60 import revisions in [desktop-cohort.json](../../manifests/desktop-cohort.json). Every selected component's upstream LICENSE is retained under `src/<component>/LICENSE`. These are Apache License 2.0 texts; individual Acorn attribution and licence notices remain in the sources. Modified files are identified and the transformation is preserved in `patches/desktop-source/`.
+The selected sources come from public component Git histories on [RISC OS Open's GitLab](https://gitlab.riscosopen.org/RiscOS/Sources), at the cleaned RISC OS 3.60 import revisions in [desktop-cohort.json](../../manifests/desktop-cohort.json). Every selected component's upstream LICENSE is retained under `src/<component>/LICENSE`. These are Apache License 2.0 texts; individual Acorn attribution and licence notices remain in the sources. Modified files are identified and the transformation is preserved in `patches/desktop-source/`.
 
 The scope includes Wimp, FontManager, ROMFonts, Colours, DrawMod, Super, Hourglass and the four missing interface components HostFS, PDriver, Switcher and FPASC. Presence of source is distinguished from whether a runtime is built, tested or included in a ROM.
 

@@ -15,7 +15,7 @@ reference worktree. Normal builds use src/, the manifest and patches/network.
 import hashlib,json,subprocess,sys
 from paths import REPO
 REFS=REPO/'references/RiscOS/Sources'
-GITLAB='https://gitlab.4corn.co.uk/RiscOS/Sources/'
+GITLAB='https://gitlab.riscosopen.org/RiscOS/Sources/'
 COMPONENTS={
  'Econet':('Networking/Econet','413ae41f105d8fa01f72ccb6c425cdc1ed0c4e0b',
   ['LICENSE','Makefile','NewOS','Time+Date','hdr/Econet','Resources/UK/Messages','s/Background','s/Commands','s/Interface','s/Macros','s/Memory','s/Module','s/Receive','s/Transmit']),

@@ -86,7 +86,7 @@ SWIs are declared in `src/ArcLibre/hdr/ShareD`, using the existing public
 operation offsets (0 and 1). Those offsets are independently recorded in
 OSLib's ShareFS header at `3eeb69d103defa42dc77999d9fcecb4af89d05d6`,
 `Dist/OSLib/Computer/oslib/Hdr/ShareFS`, in
-https://gitlab.4corn.co.uk/RiscOS/Sources/Lib/OSLib . These are authored interface
+https://gitlab.riscosopen.org/RiscOS/Sources/Lib/OSLib . These are authored interface
 aliases, not imported OSLib code or an implementation of sharing. ADFSFiler keeps
 its original ShareFS module-presence check and menu disabling.
 
