@@ -418,10 +418,12 @@ The module header and C veneers `src/ArcLibre/s/DOSFSHdr` (with
 `src/ArcLibre/h/DOSFShdr`) are ArcLibre code implementing the contract
 described by the original `cmhg/DOSFShdr`; no CMHG or CMunge output is used.
 The module links the original RISC_OSLib RAM stubs (`clib/s/cl_stub_r`,
-Apache-2.0, already in the source cohort) and ArcLibre's `s/GCCDiv`. Drlink
-(GPL host tool) adds its standard self-relocation sequence and table to the
-image, as any linker adds its documented output format; the GCCSDK compiler
-and Drlink are not linked into the module otherwise. The distributable floppy
+Apache-2.0, already in the source cohort) and ArcLibre's `s/GCCDiv`. The
+module relocates itself with ArcLibre's own code, `src/ArcLibre/s/DOSFSReloc`,
+and a table the build derives by linking it at two addresses. The linker,
+Drlink, is a GPL host tool that can add its own relocation code; the build
+does not ship that code, and none was found in any released image
+([Drlink relocation code](docs/provenance/drlink-relocation.md)). The distributable floppy
 holds only this module and an ArcLibre ReadMe. Test PC discs are generated on
 the host from project-authored data.
 

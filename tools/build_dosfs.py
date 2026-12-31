@@ -111,10 +111,10 @@ assert symbols['Image$$RO$$Base']==0 and symbols['Image$$ZI$$Base']==symbols['Im
 image=rmf[:end]
 # drlink -rmf links at &8000 and puts __RelocCode (its gcc/riscos-aof/drlink
 # stdcode.c modcode, 17 words) at the image end, then its table. Only the
-# table is used, as a cross-check; the code is replaced below.
-MODCODE=[0xE1A00000,0xE59F1030,0xE24FB010,0xE05B1001,0x01A0F00E,0xE59FB024,0xE08BB001,0xE28F2020,
- 0xE4920004,0xE3700001,0xD1A0F00E,0xE79B3000,0xE0833001,0xE78B3000,0xEAFFFFF8]
-assert list(struct.unpack_from('<15I',rmf,end))==MODCODE and word(rmf,end+60)==LINKBASE+end and word(rmf,end+64)==LINKBASE
+# table is used, as a cross-check; the code is replaced below. It is GPL code, so
+# it is recognised by its hash, not quoted (docs/provenance/drlink-relocation.md).
+RELOCCODE_SHA256='1f66eae84e469a5c1f1eb6ecfefe85700f5021645e2c9354c6e4ee306c35e4a8'
+assert sha(rmf[end:end+60])==RELOCCODE_SHA256 and word(rmf,end+60)==LINKBASE+end and word(rmf,end+64)==LINKBASE
 rmf_table=[];p=end+68
 while word(rmf,p)!=0xffffffff:rmf_table.append(word(rmf,p));p+=4
 assert p+4==len(rmf) and rmf_table[-2:]==[end+60,end+64]
