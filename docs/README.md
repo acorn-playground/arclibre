@@ -14,6 +14,13 @@ which sources, how it was tested, and its limits.
 - [The 4 MB ROM](rom-4m/RESULTS.md)
 - [ROM size](archimedes-desktop/SIZE.md)
 
+## Provenance
+
+- [Licensing and source provenance](../LICENSING.md), with the list of what
+  the current release ships
+- [Components written to match RISC OS 3.11](provenance/independent-components.md)
+- [Drlink relocation code](provenance/drlink-relocation.md)
+
 ## Components
 
 | Area | Results |

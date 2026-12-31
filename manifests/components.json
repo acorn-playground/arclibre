@@ -16,7 +16,7 @@
   },
   {
     "component": "Buffers",
-    "role": "runtime buffer provider in experimental desktop ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Buffers.git",
     "revision": "be2e051d01382492b65a1685d1f33e8ef4935444",
     "license": "Apache-2.0; retain per-file notices",
@@ -28,7 +28,7 @@
   },
   {
     "component": "Colours",
-    "role": "runtime-tested rendering provider; not joined into baseline ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/Colours.git",
     "revision": "873e823dc654dcd2deb964c69651e43db6221c77",
     "license": "Apache-2.0; retain per-file notices",
@@ -44,7 +44,7 @@
     "revision": "733b687f97b89f37806086e1e4df358c7cf6a0a9",
     "license": "Apache-2.0; retain file-level notices",
     "restoration_patches": [],
-    "role": "runtime-tested rendering provider; not joined into baseline ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "desktop_source_manifest": "desktop-inputs.json",
     "desktop_source_patches": [
       "desktop-source/0002-renderer-contracts.patch"
@@ -64,7 +64,7 @@
   },
   {
     "component": "FPEmulator",
-    "role": "isolated software FPA runtime; not joined into baseline ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/FPASC.git",
     "revision": "827b16098de462b3dadc6caadf62d30ed664c926",
     "license": "ARM core BSD-3-Clause; RISC OS veneer under upstream aggregate Apache-2.0 terms; retain all notices",
@@ -102,7 +102,7 @@
   },
   {
     "component": "FontManager",
-    "role": "runtime-tested font provider; not joined into baseline ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/Fonts/FontManager.git",
     "revision": "f883f98662b95d16a03129835883f79a935910fd",
     "license": "Apache-2.0; retain per-file notices",
@@ -142,7 +142,7 @@
     "revision": "05fb084b53d85b555a0a87d9c61ec04079e90bf3",
     "license": "Apache-2.0; retain file-level notices",
     "restoration_patches": [],
-    "role": "runtime-tested rendering provider; not joined into baseline ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "desktop_source_manifest": "desktop-inputs.json",
     "desktop_source_patches": [
       "desktop-source/0002-renderer-contracts.patch"
@@ -233,13 +233,13 @@
     "revision": "de4185f8a1dcdb7ce57ef9e6a7fbad8a4c8a2d71",
     "license": "Apache-2.0; retain file-level notices",
     "restoration_patches": [],
-    "role": "matching public headers; runtime not joined",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "desktop_source_manifest": "desktop-inputs.json",
     "desktop_source_patches": []
   },
   {
     "component": "Podule",
-    "role": "public build headers (component not joined into ROM)",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Podule.git",
     "revision": "b33cb3fa32376b243c94d3870b33697f30cd9a70",
     "license": "Apache-2.0; retain per-file notices",
@@ -271,7 +271,7 @@
     "revision": "2aa781763cc8ee15b140f88b9e1ccc3e00b082b5",
     "license": "Apache-2.0; retain file-level notices",
     "restoration_patches": [],
-    "role": "runtime-tested font provider; not joined into baseline ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "desktop_source_manifest": "desktop-inputs.json",
     "desktop_source_patches": [
       "desktop-source/0001-assembly-contracts.patch"
@@ -293,7 +293,7 @@
   },
   {
     "component": "Serial",
-    "role": "public build headers (component not joined into ROM)",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Serial.git",
     "revision": "4d0e504f000ea706a6d07c69e35d82380b02c797",
     "license": "Apache-2.0; retain per-file notices",
@@ -312,7 +312,7 @@
   },
   {
     "component": "Sound0",
-    "role": "runtime original-machine sound module in experimental ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Sound/Sound0.git",
     "revision": "9bd59f38c9b7caff055eff8ff308cce832e52b47",
     "license": "Apache-2.0; retain source and component notices",
@@ -324,7 +324,7 @@
   },
   {
     "component": "Squash",
-    "role": "host asset codec and public header",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/Squash.git",
     "revision": "a21ce91e3d0a1a8c04f3e0dd72683a6d7fa2ab76",
     "license": "BSD-3-Clause for host codec; retain per-file notices",
@@ -338,7 +338,7 @@
     "revision": "a929788bc868b1f0e4451b1a23fa7bdcf5f5234b",
     "license": "Apache-2.0; retain file-level notices",
     "restoration_patches": [],
-    "role": "runtime-tested rendering provider; not joined into baseline ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "desktop_source_manifest": "desktop-inputs.json",
     "desktop_source_patches": [
       "desktop-source/0002-renderer-contracts.patch"
@@ -350,7 +350,7 @@
     "revision": "36c0337f13d2446cc16f5d876f2944053f1eee91",
     "license": "Apache-2.0; retain file-level notices",
     "restoration_patches": [],
-    "role": "matching public headers; runtime not joined",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "desktop_source_manifest": "desktop-inputs.json",
     "desktop_source_patches": []
   },
@@ -380,7 +380,7 @@
   },
   {
     "component": "Wimp",
-    "role": "runtime-tested isolated window-manager task; not joined into baseline ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Wimp.git",
     "revision": "530acd4a18ffa97ce7a6b5b20fdef0a4db3ef647",
     "license": "Apache-2.0; retain per-file notices",
@@ -393,7 +393,7 @@
   },
   {
     "component": "Obey",
-    "role": "runtime command-file interpreter in experimental desktop ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/Obey.git",
     "revision": "9fd2629acfcd9125960b704c42f1b259a45840ac",
     "license": "Apache-2.0; retain per-file notices",
@@ -406,7 +406,7 @@
   {
     "component": "Sound1",
     "restoration_patches": [],
-    "role": "runtime original-machine sound module in experimental ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Sound/Sound1.git",
     "revision": "8b1dec5daa1229b3da2440b7e1fa686f5163c1bc",
     "license": "Apache-2.0; retain source and component notices",
@@ -418,7 +418,7 @@
   {
     "component": "Sound2",
     "restoration_patches": [],
-    "role": "runtime original-machine sound module in experimental ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Sound/Sound2.git",
     "revision": "92732881e2d81578cbdf837064a8e8d23f331279",
     "license": "Apache-2.0; retain source and component notices",
@@ -430,7 +430,7 @@
   {
     "component": "WaveSynth",
     "restoration_patches": [],
-    "role": "runtime original-machine sound module in experimental ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Sound/Voices/WaveSynth.git",
     "revision": "143b33d865036d6f9bc27136697a0b4252b1495c",
     "license": "Apache-2.0; retain source and component notices",
@@ -442,7 +442,7 @@
   {
     "component": "Percussion",
     "restoration_patches": [],
-    "role": "runtime original-machine sound module in experimental ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Sound/Voices/Percussion.git",
     "revision": "4df094f1ea6c1ab6d347bc587796b7f8a647f326",
     "license": "Apache-2.0; retain source and component notices",
@@ -453,7 +453,7 @@
   },
   {
     "component": "DragASprit",
-    "role": "runtime drag-sprite provider in experimental desktop ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/DragASprit.git",
     "revision": "31057aec4e4f93497ac66d5f8c83ede58d08322e",
     "license": "Apache-2.0; retain per-file notices",
@@ -465,7 +465,7 @@
   },
   {
     "component": "FilerSWIs",
-    "role": "runtime FilerAction message interface in experimental desktop ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/FilerSWIs.git",
     "revision": "e76e9cdf66526a6f1a822b65bb8dd0ee1ac7003f",
     "license": "Apache-2.0; retain all original per-file and component notices",
@@ -477,7 +477,7 @@
   },
   {
     "component": "FilerAct",
-    "role": "runtime desktop file operations in experimental desktop ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/FilerAct.git",
     "revision": "e2c9bb13ec47443521e1e13fef55abbfc213239d",
     "license": "Apache-2.0; retain all original per-file and component notices",
@@ -489,7 +489,7 @@
   },
   {
     "component": "RISC_OSLib",
-    "role": "SharedCLibrary and RISC_OSLib runtime in experimental desktop ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Lib/RISC_OSLib.git",
     "revision": "5e08cc7c4aae4163c8c964e5c19ac033f7d5fb85",
     "license": "Apache-2.0; retain all original per-file and component notices",
@@ -501,7 +501,7 @@
   },
   {
     "component": "EditApp",
-    "role": "Original Edit runtime application in the experimental desktop ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Apps/EditApp.git",
     "revision": "32d4c01ad1ecb99973cdb2b66af0238d8bff843b",
     "license": "Apache-2.0; retain all original per-file and component notices",
@@ -513,7 +513,7 @@
   },
   {
     "component": "ResFiler",
-    "role": "Original Apps icon and viewer launcher in the experimental desktop ROM",
+    "role": "runtime component of the current release; see manifests/shipped-components.json",
     "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ResourceFS/ResFiler.git",
     "revision": "7bc149fa33f4a22e1e8383c4fb6041541e0b8773",
     "license": "Apache-2.0; retain all original per-file and component notices",

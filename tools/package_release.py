@@ -26,7 +26,8 @@ release=read(REPO/'manifests/release.json');version=release['version'];stem=f'ar
 recorded=read(REPO/'manifests/arclibre-desktop-release.json')
 assert recorded.get('version')==version,'record the release first (tools/record_desktop_release.py)'
 assert not subprocess.run(['git','status','--porcelain','--untracked-files=no'],cwd=REPO,capture_output=True,text=True,check=True).stdout,'commit the recorded release first'
-for tool in ['tools/package_arclibre.py','tools/package_rom_4m.py','tests/check_release_archives.py']:subprocess.run([sys.executable,REPO/tool],check=True)
+# The provenance table must describe what is being packaged.
+for tool in ['tools/component_table.py','tools/package_arclibre.py','tools/package_rom_4m.py','tests/check_release_archives.py']:subprocess.run([sys.executable,REPO/tool],check=True)
 dist=REPO/'dist';out=dist/stem;machines=out/'machines'
 assert sha(dist/'arclibre.rom')==recorded['rom_sha256'] and sha(dist/'arclibre-4m.rom')==recorded['rom_4m_sha256']
 extras=REPO/'build/extras-disc/arclibre-extras.adf';assert sha(extras)==recorded['extras_disc_sha256']

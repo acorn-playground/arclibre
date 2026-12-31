@@ -44,6 +44,9 @@ archives they refer to are in the project's development archive, not here;
 the restored sources themselves are in `src/`, with every change in
 `patches/`.
 
-They cite the 4corn mirror of RISC OS Open's GitLab, which was offline at the
+[provenance-wording.md](provenance-wording.md) keeps passages of `LICENSING.md`
+that later releases made out of date.
+
+The write-ups cite the 4corn mirror of RISC OS Open's GitLab, which was offline at the
 time. The commit hashes are the same there: replace `gitlab.4corn.co.uk` with
 `gitlab.riscosopen.org` in an address to reach the original.

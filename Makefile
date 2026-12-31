@@ -5,7 +5,8 @@ PYTHON ?= python3
 # disc and the 4 MB ROM, named with manifests/release.json's version.
 #
 #   make release-test   build both ROMs and the disc and run every gate on them
-#   (record the release with tools/record_desktop_release.py and commit)
+#   (record the release with tools/record_desktop_release.py, then
+#   tools/component_table.py record, and commit)
 #   make release        package dist/arclibre-VERSION/
 # ---------------------------------------------------------------------------
 .PHONY: all release-test release arclibre-test-parallel arclibre-test arclibre-package
@@ -70,6 +71,7 @@ arclibre-package:
 # ---------------------------------------------------------------------------
 .PHONY: check check-full
 check:
+	$(PYTHON) tools/component_table.py
 	$(PYTHON) tests/run_checks.py check
 
 check-full:

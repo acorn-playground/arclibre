@@ -10,7 +10,120 @@ The implementation baseline is the public **cleaned RISC OS 3.60 source import**
 
 "Recovered" means recovered from those public version-control histories. It does **not** mean disassembled from a ROM or copied from a commercial ROM image. The maintained `src/` tree contains our patched copies. How they were restored is recorded in [docs/history](docs/history/README.md); the original snapshots and full restoration evidence are kept in the project's development archive, not in this repository.
 
-The core source references are:
+## What is in the current release
+
+Every module and application in the ROMs, the extras floppy and the
+demonstration hard discs, read from the images themselves. The table is made by
+`tools/component_table.py`, whose check fails if it is out of date, if anything
+shipped has no provenance record, or if a link here is broken. The inventory
+with sizes and hashes is
+[shipped-components.json](manifests/shipped-components.json).
+
+"Recovered Acorn source" is modified to run on ARM2 machines; the manifest in
+the last column gives each file's upstream revision and hash. The same licence
+applies wherever a component is shipped.
+
+<!-- component table: tools/component_table.py -->
+
+ArcLibre 0.10.0. Components in each image: 2 MB ROM 74, 4 MB ROM 82, Extras floppy 13, Edit demo hard disc 2, Draw demo hard disc 2, Paint demo hard disc 2.
+
+| Component | Version | Shipped in | Origin | Licence | Evidence |
+|---|---|---|---|---|---|
+| Kernel | 3.60 source; reports 3.11 (7 Dec 2026) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
+| ADFS | 3.13 (24 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
+| ADFSFiler | 0.83 (09 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-startup-inputs](manifests/desktop-startup-inputs.json) |
+| !Alarm (application files) | 2.70 (13-Feb-95) | Extras floppy | Recovered Acorn source | Apache-2.0 | [desktop-utility-inputs](manifests/desktop-utility-inputs.json) |
+| !Alarm | 2.70 (13 Feb 1995) | 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-utility-inputs](manifests/desktop-utility-inputs.json) |
+| ARM3Support | 1.00 (27 Oct 2026) | 2 MB ROM, 4 MB ROM | New ArcLibre code | Apache-2.0 | [arm3-inputs](manifests/arm3-inputs.json), [independent-components](docs/provenance/independent-components.md) |
+| BASIC | 1.14 (17 Nov 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-app-inputs](manifests/desktop-app-inputs.json) |
+| BASICTrans | 2.00 (13 May 1993) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-app-inputs](manifests/desktop-app-inputs.json) |
+| BBCEconet | 0.16 (28 Jun 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [network-inputs](manifests/network-inputs.json) |
+| BufferManager | 0.24 (31 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-startup-inputs](manifests/desktop-startup-inputs.json) |
+| !Calc | 1.00 (ArcLibre, 27 Oct 2026) | 2 MB ROM, 4 MB ROM | New ArcLibre code | Apache-2.0 | [calc-inputs](manifests/calc-inputs.json), [independent-components](docs/provenance/independent-components.md) |
+| !Chars | 1.18 (15 Sep 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-utility-inputs](manifests/desktop-utility-inputs.json) |
+| ColourTrans | 1.64 (10 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-inputs](manifests/desktop-inputs.json), [desktop-cohort](manifests/desktop-cohort.json), [assessment](licenses/desktop/ASSESSMENT.md) |
+| !Configure | 1.00 (ArcLibre, 27 Oct 2026) | 2 MB ROM, 4 MB ROM | New ArcLibre code; nine icons are recovered Acorn artwork | Apache-2.0 | [configure-inputs](manifests/configure-inputs.json), [independent-components](docs/provenance/independent-components.md) |
+| Debugger | 1.45 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [debugger-inputs](manifests/debugger-inputs.json) |
+| Demonstration documents | – | Edit demo hard disc, Draw demo hard disc, Paint demo hard disc | New ArcLibre text or test documents | Apache-2.0 | [contents](manifests/shipped-components.json) |
+| Desktop | 2.50 (07 Feb 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-startup-inputs](manifests/desktop-startup-inputs.json) |
+| DeviceFS | 0.30 (31 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [stream-inputs](manifests/stream-inputs.json) |
+| Disc ReadMe | – | Extras floppy, Edit demo hard disc, Draw demo hard disc, Paint demo hard disc | New ArcLibre text or test documents | Apache-2.0 | [contents](manifests/shipped-components.json) |
+| DOSFS | 0.62 (27 Oct 2026) | Extras floppy | Recovered Acorn source; module header, boot sector and relocation code are new ArcLibre code | Apache-2.0 | [dosfs-inputs](manifests/dosfs-inputs.json), [independent-components](docs/provenance/independent-components.md), [drlink-relocation](docs/provenance/drlink-relocation.md) |
+| DOSFS | 0.62 (28 Oct 2026) | 4 MB ROM | Recovered Acorn source; module header, boot sector and relocation code are new ArcLibre code | Apache-2.0 | [dosfs-inputs](manifests/dosfs-inputs.json), [independent-components](docs/provenance/independent-components.md), [drlink-relocation](docs/provenance/drlink-relocation.md) |
+| DragASprite | 0.11 (26 Sep 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-action-inputs](manifests/desktop-action-inputs.json) |
+| !Draw | 1.09 (07 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [graphics-app-inputs](manifests/graphics-app-inputs.json) |
+| Draw | 1.09 (15 Nov 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-inputs](manifests/desktop-inputs.json), [desktop-cohort](manifests/desktop-cohort.json), [assessment](licenses/desktop/ASSESSMENT.md) |
+| Econet | 5.70 (27 Jul 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [network-inputs](manifests/network-inputs.json) |
+| !Edit | 1.54 (23 Feb 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-app-inputs](manifests/desktop-app-inputs.json) |
+| FileCore | 2.91 (31 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
+| Filer | 1.85 (15 Dec 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-startup-inputs](manifests/desktop-startup-inputs.json) |
+| Filer_Action | 0.39 (31 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-c-inputs](manifests/desktop-c-inputs.json) |
+| FilerSWIs | 0.03 (04 Mar 1992) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-action-inputs](manifests/desktop-action-inputs.json) |
+| FileSwitch | 2.27 (06 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
+| FilterManager | 0.11 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [task-services-inputs](manifests/task-services-inputs.json) |
+| FontManager | 3.33 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-inputs](manifests/desktop-inputs.json), [desktop-cohort](manifests/desktop-cohort.json), [assessment](licenses/desktop/ASSESSMENT.md) |
+| FPEmulator | 4.28 (04 Dec 2009) | 2 MB ROM, 4 MB ROM | Other third-party source: ARM's emulator core, with its RISC OS wrapper | BSD-3-Clause and Apache-2.0 | [fpemulator](manifests/fpemulator.json), [FPEmulator-assessment](licenses/FPEmulator-assessment.md) |
+| Free | 0.30 (26 Jan 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [ram-filing-inputs](manifests/ram-filing-inputs.json) |
+| !Help | 2.28 (18 Jan 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-utility-inputs](manifests/desktop-utility-inputs.json) |
+| Hourglass | 2.11 (28 Jun 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-inputs](manifests/desktop-inputs.json), [desktop-cohort](manifests/desktop-cohort.json), [assessment](licenses/desktop/ASSESSMENT.md) |
+| IIC | 0.14 (26 Sep 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [clock-inputs](manifests/clock-inputs.json) |
+| International | 1.26 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
+| InternationalKeyboard | 0.36 (27 Jun 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
+| Messages | 0.79 (01 Feb 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
+| MessageTrans | 0.31 (11 Jan 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
+| NetFiler | 0.74 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [network-inputs](manifests/network-inputs.json) |
+| NetFS | 5.90 (07 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [network-inputs](manifests/network-inputs.json) |
+| NetPrint | 5.53 (20 Feb 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [network-inputs](manifests/network-inputs.json) |
+| NetStatus | 2.06 (01 May 1991) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [network-inputs](manifests/network-inputs.json) |
+| Obey | 0.33 (17 Nov 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-startup-inputs](manifests/desktop-startup-inputs.json) |
+| !Paint | 1.94 (17 Feb 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [graphics-app-inputs](manifests/graphics-app-inputs.json) |
+| PaletteUtil | 0.10 (ArcLibre, 27 Oct 2026) | 2 MB ROM, 4 MB ROM | New ArcLibre code | Apache-2.0 | [components](manifests/components.json), [independent-components](docs/provenance/independent-components.md) |
+| ParallelDeviceDriver | 0.43 (13 Aug 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [hardware-inputs](manifests/hardware-inputs.json) |
+| PDriver | 3.25 (20 Feb 1995) | 4 MB ROM, Extras floppy | Recovered Acorn source | Apache-2.0 | [printing-inputs](manifests/printing-inputs.json) |
+| PDriverDP | 4.35 (13 Apr 1995) | 4 MB ROM, Extras floppy | Recovered Acorn source | Apache-2.0 | [printing-inputs](manifests/printing-inputs.json) |
+| PDriverPS | 4.35 (13 Apr 1995) | 4 MB ROM, Extras floppy | Recovered Acorn source | Apache-2.0 | [printing-inputs](manifests/printing-inputs.json) |
+| PDumperDM | 1.14 (02 Mar 1995) | 4 MB ROM, Extras floppy | Recovered Acorn source | Apache-2.0 | [printing-inputs](manifests/printing-inputs.json) |
+| PDumperLJ | 1.14 (02 Mar 1995) | 4 MB ROM, Extras floppy | Recovered Acorn source | Apache-2.0 | [printing-inputs](manifests/printing-inputs.json) |
+| PDumperSupport | 1.18 (02 Mar 1995) | 4 MB ROM, Extras floppy | Recovered Acorn source | Apache-2.0 | [printing-inputs](manifests/printing-inputs.json) |
+| Percussion | 1.10 (23 Mar 1992) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [sound-inputs](manifests/sound-inputs.json) |
+| Pinboard | 0.66 (09 Jan 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-startup-inputs](manifests/desktop-startup-inputs.json) |
+| PipeFS | 0.15 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [stream-inputs](manifests/stream-inputs.json) |
+| Podule | 1.41 (30 Jan 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [hardware-inputs](manifests/hardware-inputs.json), [independent-components](docs/provenance/independent-components.md) |
+| Printer definitions | – | Extras floppy | Recovered Acorn source | Apache-2.0 | [printing-inputs](manifests/printing-inputs.json) |
+| !Printers | 1.46 (29-Mar-95) | Extras floppy | Recovered Acorn source | Apache-2.0 | [printing-inputs](manifests/printing-inputs.json) |
+| RamFS | 2.11 (28 Oct 1992) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [ram-filing-inputs](manifests/ram-filing-inputs.json) |
+| RAMFSFiler | 0.32 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [ram-filing-inputs](manifests/ram-filing-inputs.json) |
+| ResourceFiler | 0.14 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-app-inputs](manifests/desktop-app-inputs.json) |
+| ResourceFS | 0.15 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
+| ROMFonts | 0.16 (11 Feb 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-inputs](manifests/desktop-inputs.json), [desktop-cohort](manifests/desktop-cohort.json), [assessment](licenses/desktop/ASSESSMENT.md) |
+| RTCAdjust | 0.04 (21 May 1993) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [clock-inputs](manifests/clock-inputs.json) |
+| !Scrap | – | Extras floppy | New ArcLibre code | Apache-2.0 | [independent-components](docs/provenance/independent-components.md) |
+| ScreenBlanker | 2.17 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [standard-utility-inputs](manifests/standard-utility-inputs.json) |
+| SerialDeviceDriver | 0.34 (31 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [hardware-inputs](manifests/hardware-inputs.json) |
+| SerialDeviceSupport | 0.21 (17 Feb 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [hardware-inputs](manifests/hardware-inputs.json) |
+| SharedCLibrary | 4.79 (01 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-c-inputs](manifests/desktop-c-inputs.json) |
+| ShellCLI | 0.28 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-startup-inputs](manifests/desktop-startup-inputs.json) |
+| SoundChannels | 1.29 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [sound-inputs](manifests/sound-inputs.json) |
+| SoundDMA | 1.48 (03 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [sound-inputs](manifests/sound-inputs.json) |
+| SoundScheduler | 1.19 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [sound-inputs](manifests/sound-inputs.json) |
+| SpriteExtend | 0.99 (29 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0, with other notices in its LICENSE | [desktop-startup-inputs](manifests/desktop-startup-inputs.json), [licence](src/SprExtend/LICENSE) |
+| SpriteUtils | 1.10 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-action-inputs](manifests/desktop-action-inputs.json) |
+| Squash | 0.24 (31 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source and Jon Thackray's codec | BSD-3-Clause and Apache-2.0 | [desktop-utility-inputs](manifests/desktop-utility-inputs.json) |
+| StringLib | 1.11 (23 Mar 1992) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [standard-utility-inputs](manifests/standard-utility-inputs.json) |
+| SuperSample | 0.09 (13 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-inputs](manifests/desktop-inputs.json), [desktop-cohort](manifests/desktop-cohort.json), [assessment](licenses/desktop/ASSESSMENT.md) |
+| !System | – | Extras floppy | New ArcLibre code | Apache-2.0 | [independent-components](docs/provenance/independent-components.md) |
+| SystemDevices | 1.25 (02 Sep 1991) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [stream-inputs](manifests/stream-inputs.json) |
+| TaskManager | 0.95 (07 Feb 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-startup-inputs](manifests/desktop-startup-inputs.json) |
+| TaskWindow | 0.53 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [task-services-inputs](manifests/task-services-inputs.json) |
+| TerritoryManager | 0.23 (15 Feb 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
+| UK | 0.22 (31 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 (file notices; no LICENSE file) | [restoration-inputs](manifests/restoration-inputs.json), [UK-assessment](licenses/UK-assessment.md) |
+| WaveSynth | 1.13 (20 Mar 1992) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [sound-inputs](manifests/sound-inputs.json) |
+| WindowManager | 3.66 (06 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-inputs](manifests/desktop-inputs.json), [desktop-cohort](manifests/desktop-cohort.json), [assessment](licenses/desktop/ASSESSMENT.md) |
+
+<!-- end of component table -->
+
+## The core source references
+
 
 | Component | Original repository and pinned revision | Licence evidence retained here |
 |---|---|---|
@@ -20,7 +133,7 @@ The core source references are:
 | FileCore | [FileCore, `708e0ddb5a077e68690a1719038368860081e785`](https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/FileCore/-/tree/708e0ddb5a077e68690a1719038368860081e785) | [FileCore/LICENSE](src/FileCore/LICENSE) and per-file notices |
 | ADFS | [ADFS, `b32ebc4dd79436ecb942c773759583cd7365b178`](https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ADFS/ADFS/-/tree/b32ebc4dd79436ecb942c773759583cd7365b178) | [ADFS/LICENSE](src/ADFS/LICENSE) and per-file notices |
 
-The [component inventory](manifests/components.json) gives the full repository URL, revision, role, licence explanation and restoration patches for **every maintained component**, including FileSwitch, ResourceFS, MessageTrans, Messages, TerritoryManager, UK, International and IntKey. The [kernel cohort](manifests/kernel-cohort.json) also records the matching component headers; their presence does not mean those components are included as runtime modules. The maintained Wimp, FontManager and ROMFonts are runtime implementations in the experimental desktop, identified separately from components that still supply only headers. See the [desktop source report](docs/desktop-source/RESULTS.md) and [tested desktop scope](docs/desktop-startup/RESULTS.md).
+The manifest linked from each row of the [release table](#what-is-in-the-current-release) gives the repository, revision and hashes of a recovered component's files. The [component inventory](manifests/components.json) adds the restoration patches for the components it lists: the restored kernel cohort and the earlier desktop work, not every component. The [kernel cohort](manifests/kernel-cohort.json) records the matching component headers; a header there does not mean that its component ships. FPASC, HostFS, Portable and MakePSFont are used for their headers only.
 
 The separate public-interface pin supplies missing definitions; it is not a replacement kernel or a later machine workspace. The project is not based on RO26. **RISC OS 3.11 remains our compatibility target**, but we are not claiming to have obtained or relicensed a complete 3.11 ROM distribution.
 
@@ -118,9 +231,9 @@ RISC OS 3.60 cohort:
 
 Each component retains its original Apache-2.0 LICENSE and source notices.
 `manifests/desktop-startup-inputs.json` records repository, revision, original
-hash and maintained hash for every imported file, including the matching
-Econet, FilerAct and DragASprit public interface headers. Those headers do not
-imply inclusion of working runtime modules.
+hash and maintained hash for every imported file, including the
+Econet, FilerAct and DragASprit public interface headers. Those three modules
+also ship, from the same revisions; their own sections are below.
 
 The selected native assets are Desktop's UK Messages, Filer's UK Messages and
 Templates, and Switcher's UK Messages and Templates. They come directly from
@@ -143,15 +256,17 @@ Pinboard is additionally pinned to cleaned-3.60 revision
 `128b61d89cdaea881fc8e44a482cc00a180ecc9b` from
 https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Pinboard. Its original Apache-2.0
 LICENSE and notices are retained. Its UK Messages and Templates are included in
-the experimental ROM under the same component-release basis as the startup
+both ROMs under the same component-release basis as the startup
 assets above. Template2D is retained as a source input but is not joined into the
 ROM. No default backdrop bitmap or external wallpaper is included.
 
 
-The pointer correction adds SpriteExtend 0.99 from
+SpriteExtend 0.99 is from
 https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/SprExtend at cleaned-3.60
-revision `0ca1c4b36a786fced03e53e63f1524cba73ed834`. Its original Apache-2.0 licence, notices, UK Messages
-and C sprite-area validator are retained. The ARM2 profile uses the retained
+revision `0ca1c4b36a786fced03e53e63f1524cba73ed834`. Its original licence, notices, UK Messages
+and C sprite-area validator are retained. The source files used carry Apache-2.0
+notices; the component's LICENSE also has Independent JPEG Group and BSD terms,
+for files that ArcLibre does not import. The ARM2 profile uses the retained
 assembly sprite renderer; it does not include the JPEG decoder or C-generated
 plotting engine. The C validator is translated to ARM2 with the same licence
 and an explicit modification notice, and tested against its original C source.
@@ -177,19 +292,20 @@ and original/current file hashes are recorded in `desktop-startup-inputs.json`.
 Their Apache-2.0 licences and source notices are retained, including the selected
 UK Messages and ADFSFiler Templates resources. No icons are extracted from ROM:
 the existing reviewed Wimp sprite pool supplies the drive artwork. The authored
-ShareD interface aliases express published SWI numbers; no OSLib implementation
-or network sharing module is included. The local `references/` collection is
+ShareD interface aliases express published SWI numbers; no OSLib code is
+included, and neither is ShareFS, the peer-to-peer sharing module those SWIs
+belong to. The Econet and NetFS modules do ship, and are described under
+[Original networking modules](#original-networking-modules). The local `references/` collection is
 excluded from Git and release packages; only deliberately selected inputs under
 `src/` enter the build.
 
-Obey 0.33 and BufferManager are now runtime components, selected from
+Obey 0.33 and BufferManager are selected from
 `Programmer/Obey` revision `9fd2629acfcd9125960b704c42f1b259a45840ac`
 and `HWSupport/Buffers` revision `be2e051d01382492b65a1685d1f33e8ef4935444`
 on the same GitLab. Their Apache-2.0 licences, source notices and original
 UK Messages are retained. The startup manifest records each original and
-maintained hash; patches 0009–0010 contain all source adaptations. BufferManager
-was previously present only as a public interface header. Its real vector and
-buffer implementation now queues the kernel's mouse input. The application
+maintained hash; patches 0009–0010 contain all source adaptations. BufferManager's
+vector and buffer implementation queues the kernel's mouse input. The application
 floppy generated by `tests/build_desktop_app.py` is original Apache-2.0 test code.
 User-supplied commercial games are private compatibility fixtures and are never
 included in the source or ROM packages.
@@ -357,8 +473,8 @@ original SharedCLibrary startup and services.
 
 ## ArcLibre original-machine appearance and Palette
 
-The bitmap-font/flat-background profile changes the restored kernel's desktop
-CMOS defaults only when explicitly built with `ArcLibreDesktopDefaults`.
+The released ROMs use a bitmap-font, flat-background profile: the kernel's
+`ArcLibreDesktopDefaults` option, which changes its desktop CMOS defaults.
 Restoration patch 0031 retains the original flag-absent bytes. The final desktop
 resource selector removes four unused Wimp tile sprites, including one 16bpp
 VIDC20 tile; it preserves all retained records byte for byte and keeps the
@@ -434,8 +550,9 @@ establish runtime compatibility.
 ## DOSFS and host-tool exclusions
 
 [DOSFS](https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ImageFS/DOSFS) 0.62 at
-`ec870faf21127aba600c58b3571115ac164e40f3` is imported as a disc-loaded module,
-not as part of the ROM. Its Apache-2.0 LICENSE and the Acorn notices remain on
+`ec870faf21127aba600c58b3571115ac164e40f3` ships in two forms built
+from the same source: a ROM module in the 4 MB ROM, and a disc-loaded module on
+the 2 MB ROM's extras floppy. Its Apache-2.0 LICENSE and the Acorn notices remain on
 all 34 selected files (the in-file credits to J G Smith and S M Cormie are
 internal Acorn authorship notes under the same 1996 Acorn notice);
 `manifests/dosfs-inputs.json` records the upstream and maintained hashes and
@@ -457,12 +574,13 @@ The module header and C veneers `src/ArcLibre/s/DOSFSHdr` (with
 described by the original `cmhg/DOSFShdr`; no CMHG or CMunge output is used.
 The module links the original RISC_OSLib RAM stubs (`clib/s/cl_stub_r`,
 Apache-2.0, already in the source cohort) and ArcLibre's `s/GCCDiv`. The
-module relocates itself with ArcLibre's own code, `src/ArcLibre/s/DOSFSReloc`,
+disc form relocates itself with ArcLibre's own code, `src/ArcLibre/s/DOSFSReloc`,
 and a table the build derives by linking it at two addresses. The linker,
 Drlink, is a GPL host tool that can add its own relocation code; the build
 does not ship that code, and none was found in any released image
-([Drlink relocation code](docs/provenance/drlink-relocation.md)). The distributable floppy
-holds only this module and an ArcLibre ReadMe. Test PC discs are generated on
+([Drlink relocation code](docs/provenance/drlink-relocation.md)). The separate DOSFS floppy
+that the build makes holds only this module and an ArcLibre ReadMe; releases
+ship the module on the extras floppy. Test PC discs are generated on
 the host from project-authored data.
 
 The historical GCCSDK archive contained CMunge 0.76 under its own restrictive
@@ -528,7 +646,10 @@ from their cleaned-3.60 HWSupport repositories at the revisions in
 notices; ArcLibre's ARM2/IOC changes, including Podule's RISC OS 3.11 wording,
 are in `patches/hardware` and marked in each modified file.
 
-## Printing disc
+## Printing
+
+In the 4 MB ROM these are the six printing modules; !Printers and the printer
+definitions are on the extras floppy, with their own copies of the modules.
 
 !Printers (PrinterManager, with its dot-matrix, LaserJet and PostScript
 classes, PostScript prologues and encodings), PDriver, PDriverDP and PDriverPS
@@ -557,9 +678,10 @@ HWSupport/ARM module's Messages (both Apache-2.0).
 notices; `manifests/debugger-inputs.json` records ten selected inputs. Its UK
 messages and tokenised help carry no separate notice.
 
-## Original Squash, Chars and Help
+## Original Squash, Chars, Help and Alarm
 
-These restored runtime components extend the same public cleaned-3.60 cohort:
+These are from the same public cleaned-3.60 cohort. Squash, Chars and Help are in
+both ROMs; Alarm is in the 4 MB ROM and on the extras floppy:
 
 - [Squash](https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/Squash), revision `a21ce91e3d0a1a8c04f3e0dd72683a6d7fa2ab76`.
 - [Chars](https://gitlab.riscosopen.org/RiscOS/Sources/Apps/Chars), revision `6360d0336eff8cfd3a4857b0500c13f7c9d32e77`.
@@ -569,9 +691,8 @@ These restored runtime components extend the same public cleaned-3.60 cohort:
 `manifests/desktop-utility-inputs.json` records 60 selected files. Squash retains
 its combined licence: Jon Thackray's compression sources use the BSD three-clause
 terms, while the Acorn module/interface code uses Apache-2.0. Both notices and
-the binary-redistribution attribution requirement are retained. Its C codecs
-were already present for host asset generation; this imports the matching SWI
-and assembler implementations, not a different codec cohort. The original
+the binary-redistribution attribution requirement are retained. The build host
+uses the same C codecs to prepare assets. The original
 module wrapper avoids any dependency on CMunge.
 
 Chars, Help and Alarm retain their original Apache notices, including the
@@ -582,15 +703,13 @@ tool. It removes non-licence REMs and spaces, shortens names and joins lines;
 the licence lines are kept byte for byte. Alarm's `Code` is produced by running
 its original `AlarmSrc` in the ROM's own BASIC (`tools/generate_alarm_code.py`);
 the generated bytes are build output, not committed. Alarm's wrapper carries a
-modification notice. Alarm is distributed on its own floppy
-(`arclibre-alarm.adf`, `tools/build_alarm_disc.py`) rather than in the ROM; the
-disc's ReadMe (`src/ArcLibre/alarm/ReadMe`) is new ArcLibre text under
-Apache-2.0. Releases ship it, with DOSFS and printing, on the 2 MB ROM's one
-extras floppy (`tools/build_extras_disc.py`), whose ReadMe
-(`src/ArcLibre/extras/ReadMe`) is also new ArcLibre text under Apache-2.0. So are the disc's !System and !Scrap (`src/ArcLibre/system`, with icons drawn by `tools/system_apps.py`), written to behave as Acorn's 1992 !System 0.56 and !Scrap 0.58 did. Tokenisation is Chars', Help's and Alarm's source representation;
+modification notice. Alarm is built into the 4 MB ROM. For the
+2 MB ROM, releases ship it with DOSFS and printing on one extras floppy
+(`tools/build_extras_disc.py`), whose ReadMe (`src/ArcLibre/extras/ReadMe`) is
+new ArcLibre text under Apache-2.0; the build also makes a floppy with Alarm
+alone (`tools/build_alarm_disc.py`). Also new and Apache-2.0 are the disc's !System and !Scrap (`src/ArcLibre/system`, with icons drawn by `tools/system_apps.py`), written to behave as Acorn's 1992 !System 0.56 and !Scrap 0.58 did. Tokenisation is Chars', Help's and Alarm's source representation;
 these files are not prebuilt ARM modules. Their UK messages, help text and
 window templates are selected from the same revisions. No separate asset
 licence is present in those selected resources. The flat Help template is the
 original `Templat2d`; no proprietary ROM assets, fonts, icons or executable
-applications are extracted. Candidate source import and assembly alone do not
-establish runtime compatibility or change the installed release.
+applications are extracted.

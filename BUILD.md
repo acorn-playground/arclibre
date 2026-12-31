@@ -75,6 +75,8 @@ MacArch machine files (`machines/`), a README.txt and `SHA256SUMS`.
 ARCLIBRE_INSTALL_ROM=0 make release-test
 # 2. Record it: the summary and release record, with every report's hash.
 python3 tools/record_desktop_release.py --milestone 'What changed' --date YYYY-MM-DD
+#    and list what it ships, with the table in LICENSING.md.
+python3 tools/component_table.py record
 # 3. Commit (packaging compares the archives with HEAD), then:
 make release
 ```

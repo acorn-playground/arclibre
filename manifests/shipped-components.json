@@ -1,0 +1,1467 @@
+{
+ "note": "Generated from the release images by tools/component_table.py.",
+ "version": "0.10.0",
+ "images": [
+  {
+   "name": "2 MB ROM",
+   "sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+   "bytes": 2097152,
+   "components": [
+    {
+     "title": "Kernel",
+     "source": "Kernel",
+     "version": "3.11 (7 Dec 2026)",
+     "kind": "module",
+     "bytes": 145132,
+     "sha256": "ed5c09ce72b4c8b1d5959f620ac0809609578981b2a2f9fec9c172a618da7d21"
+    },
+    {
+     "title": "FileSwitch",
+     "source": "FileSwitch",
+     "version": "2.27 (06 Mar 1995)",
+     "kind": "module",
+     "bytes": 48832,
+     "sha256": "6bc54f7d09a58070544ba936ee2bbdddd2655654a0990f56795d9ead0be5440e"
+    },
+    {
+     "title": "ResourceFS",
+     "source": "ResourceFS",
+     "version": "0.15 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 3144,
+     "sha256": "1bb85e896b2c8c3c7726ea2dda0e5a29eb0535d8344a147acb28ac0819ee6247"
+    },
+    {
+     "title": "MessageTrans",
+     "source": "MsgTrans",
+     "version": "0.31 (11 Jan 1995)",
+     "kind": "module",
+     "bytes": 3592,
+     "sha256": "6c1ea7e28ac1c3505d8e3569b54322470137dd5ba2161ddef490d98fce0065e9"
+    },
+    {
+     "title": "Messages",
+     "source": "Messages",
+     "version": "0.79 (01 Feb 1995)",
+     "kind": "module",
+     "bytes": 403700,
+     "sha256": "d482b59944989bafaf4d5009413b52fa91f74f6f563aff4dde9e48af30834511"
+    },
+    {
+     "title": "TerritoryManager",
+     "source": "TerritoryManager",
+     "version": "0.23 (15 Feb 1995)",
+     "kind": "module",
+     "bytes": 6572,
+     "sha256": "80957c1bb7c64bd4a558b161f2379982d76e3abc9767a6f54229f55a7d7febb5"
+    },
+    {
+     "title": "UK",
+     "source": "UK",
+     "version": "0.22 (31 Oct 1994)",
+     "kind": "module",
+     "bytes": 6464,
+     "sha256": "23e7f55d1d8166f15bba89ca24b002572056e5abcf26e922ec11c9aa888ebcbe"
+    },
+    {
+     "title": "International",
+     "source": "Inter",
+     "version": "1.26 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 13096,
+     "sha256": "0d413abbb58e1bbca1072c917feac92bdfcb0f35da6060a0d692ec79c95700d4"
+    },
+    {
+     "title": "InternationalKeyboard",
+     "source": "IntKey",
+     "version": "0.36 (27 Jun 1994)",
+     "kind": "module",
+     "bytes": 3948,
+     "sha256": "3733aa9d0052a9da9467befe46cf8780a0eea4e39d2768ec3936993110f28b8e"
+    },
+    {
+     "title": "Desktop",
+     "source": "Desktop",
+     "version": "2.50 (07 Feb 1995)",
+     "kind": "module",
+     "bytes": 3424,
+     "sha256": "faf6b5b750e25bdb1134470686ec1a7bf5f46aae73bae8ca0ae58def8fc04d2b"
+    },
+    {
+     "title": "Podule",
+     "source": "Podule",
+     "version": "1.41 (30 Jan 1995)",
+     "kind": "module",
+     "bytes": 5816,
+     "sha256": "d55d92fe197ed638e3564df7084248e8e8b2b11fce23d3b493cc174b30c3a856"
+    },
+    {
+     "title": "FileCore",
+     "source": "FileCore",
+     "version": "2.91 (31 Mar 1995)",
+     "kind": "module",
+     "bytes": 67812,
+     "sha256": "ed1b0475a0627b9afefb08ba6f98e160a319334ee72c0d6252219d1c5f9b55ba"
+    },
+    {
+     "title": "ADFS",
+     "source": "ADFS",
+     "version": "3.13 (24 Mar 1995)",
+     "kind": "module",
+     "bytes": 34592,
+     "sha256": "d39cfe9ef69cd9f3609d7260819a13105175f7a555f28b224578aebd538b64f6"
+    },
+    {
+     "title": "FPEmulator",
+     "source": "FPEmulator",
+     "version": "4.28 (04 Dec 2009)",
+     "kind": "module",
+     "bytes": 26700,
+     "sha256": "be6a5904849685002e9e862fe859cdf5369eaf55d0b9590546b949d5ff1cb665"
+    },
+    {
+     "title": "ColourTrans",
+     "source": "Colours",
+     "version": "1.64 (10 Mar 1995)",
+     "kind": "module",
+     "bytes": 16376,
+     "sha256": "52296a453b64f326e88ff13bcd7ba2588adc768befd0d56f2d4920883337b51b"
+    },
+    {
+     "title": "Draw",
+     "source": "DrawMod",
+     "version": "1.09 (15 Nov 1994)",
+     "kind": "module",
+     "bytes": 10104,
+     "sha256": "ecc01224286a82aec6093257f3fe2ed7bc2161a6fe4e9bdb19a68204376bc139"
+    },
+    {
+     "title": "SuperSample",
+     "source": "Super",
+     "version": "0.09 (13 Oct 1994)",
+     "kind": "module",
+     "bytes": 2320,
+     "sha256": "bebfbebfc17810fe639f1c2ace12a74b257664ff6d86a389e701fab5ce5c1981"
+    },
+    {
+     "title": "Hourglass",
+     "source": "Hourglass",
+     "version": "2.11 (28 Jun 1994)",
+     "kind": "module",
+     "bytes": 2148,
+     "sha256": "7fac03c7c82bfd5afc7a38d48a660afefb7453af51ed8a6928a52bfe9462b49a"
+    },
+    {
+     "title": "FontManager",
+     "source": "FontManager",
+     "version": "3.33 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 60084,
+     "sha256": "e69268f15b0f8e8d27448ba1064a3fb773e4fd692d23364cf28900cf3d23b163"
+    },
+    {
+     "title": "ROMFonts",
+     "source": "ROMFonts",
+     "version": "0.16 (11 Feb 1994)",
+     "kind": "module",
+     "bytes": 250000,
+     "sha256": "909493b93e4b4250feeb352d049298d5d09371cbbd5d40ab5b9ddf00ad464fd6"
+    },
+    {
+     "title": "SpriteExtend",
+     "source": "SprExtend",
+     "version": "0.99 (29 Mar 1995)",
+     "kind": "module",
+     "bytes": 20348,
+     "sha256": "ee7d6eae1094204a5b5ff7471e273cc22704f4bdc7bf37b36b338ac77f5ee067"
+    },
+    {
+     "title": "WindowManager",
+     "source": "Wimp",
+     "version": "3.66 (06 Mar 1995)",
+     "kind": "module",
+     "bytes": 81548,
+     "sha256": "63ad5548e1beda590ef52760c417d7c4396aa0323c04ae6427a140f1fe6a5942"
+    },
+    {
+     "title": "TaskManager",
+     "source": "Switcher",
+     "version": "0.95 (07 Feb 1995)",
+     "kind": "module",
+     "bytes": 13840,
+     "sha256": "8a7dfcc613ae03fcec2eeaffe8c95be4f84d7ea989f0965826e7d9aa9225c1a5"
+    },
+    {
+     "title": "Filer",
+     "source": "Filer",
+     "version": "1.85 (15 Dec 1994)",
+     "kind": "module",
+     "bytes": 29648,
+     "sha256": "cba920dee0dcb56ed5efac9b392a525e8e4f293d758ff28e5f38bbd062d80f1f"
+    },
+    {
+     "title": "Pinboard",
+     "source": "Pinboard",
+     "version": "0.66 (09 Jan 1995)",
+     "kind": "module",
+     "bytes": 17620,
+     "sha256": "f6acbdd0029e817f6b914a2819e461708c6f6a4a2aabf1160590d2e25b36850d"
+    },
+    {
+     "title": "ADFSFiler",
+     "source": "ADFSFiler",
+     "version": "0.83 (09 Mar 1995)",
+     "kind": "module",
+     "bytes": 16884,
+     "sha256": "b261454fcb7bea1c9f9d32298f324230f08e96d738127e8218a81e4afcd77c82"
+    },
+    {
+     "title": "ShellCLI",
+     "source": "ShellCLI",
+     "version": "0.28 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 1412,
+     "sha256": "a54bdc4d7bcf6ef6f95cf718877b074df6bedd13414dd1a0ff4c54f60d1f27de"
+    },
+    {
+     "title": "Obey",
+     "source": "Obey",
+     "version": "0.33 (17 Nov 1994)",
+     "kind": "module",
+     "bytes": 2216,
+     "sha256": "dc5558cbc95513f92e54634038de14f2914b039dbef7ba0739b6d8201b60c66d"
+    },
+    {
+     "title": "BufferManager",
+     "source": "Buffers",
+     "version": "0.24 (31 Oct 1994)",
+     "kind": "module",
+     "bytes": 4292,
+     "sha256": "87fa92a9a23e95c8cfecdf2dde905efba90d9cb6b30fb1d78651846c3b8f3f1c"
+    },
+    {
+     "title": "!Chars",
+     "source": "Chars",
+     "version": "1.18 (15 Sep 1994)",
+     "kind": "module",
+     "bytes": 5232,
+     "sha256": "fa46fc09993573f1744c8f4a129e70e9b8673392b4b5c2ca4059ac39295a0dcf"
+    },
+    {
+     "title": "!Help",
+     "source": "Help",
+     "version": "2.28 (18 Jan 1995)",
+     "kind": "module",
+     "bytes": 9016,
+     "sha256": "387db92df89a341a92f1f0870cf9d6e037e9070e73be2710532d2b43a0811134"
+    },
+    {
+     "title": "!Calc",
+     "source": "ArcCalc",
+     "version": "1.00 (ArcLibre, 27 Oct 2026)",
+     "kind": "module",
+     "bytes": 4952,
+     "sha256": "2a0a18be1987e299a770627a0a07715da858f740fa265bbb5915d498a98c55cd"
+    },
+    {
+     "title": "!Configure",
+     "source": "ArcConfigure",
+     "version": "1.00 (ArcLibre, 27 Oct 2026)",
+     "kind": "module",
+     "bytes": 24932,
+     "sha256": "8c77fc9d8e5ae5cfe4e51ac870576eb49c9f4fc853b8a09d9fec98862704982d"
+    },
+    {
+     "title": "SoundDMA",
+     "source": "Sound0",
+     "version": "1.48 (03 Mar 1995)",
+     "kind": "module",
+     "bytes": 3604,
+     "sha256": "7e0c2ccb08dca0de3e16aab4e1d6ed89f6bfd2938c4f77bd2a9c88fb6e205be9"
+    },
+    {
+     "title": "SoundChannels",
+     "source": "Sound1",
+     "version": "1.29 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 5180,
+     "sha256": "0dd69acd17c5919721fa3adbdad9d912d548fb7afe0dea46e4e0fc4a1f673402"
+    },
+    {
+     "title": "SoundScheduler",
+     "source": "Sound2",
+     "version": "1.19 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 2064,
+     "sha256": "e28eaebfaf6e08a4e8693424427858315c2ead9c474d1fedf792af2d8d5e68e6"
+    },
+    {
+     "title": "WaveSynth",
+     "source": "WaveSynth",
+     "version": "1.13 (20 Mar 1992)",
+     "kind": "module",
+     "bytes": 2712,
+     "sha256": "7b615d798ad9d74ee4b2fe655098ac3451a8385db84f1ab4a355171438f6da55"
+    },
+    {
+     "title": "Percussion",
+     "source": "Percussion",
+     "version": "1.10 (23 Mar 1992)",
+     "kind": "module",
+     "bytes": 2932,
+     "sha256": "39c2385bf917938d0b58888a0316745b88c9448f885c5cfb6d0a4bc9d047ab77"
+    },
+    {
+     "title": "DragASprite",
+     "source": "DragASprit",
+     "version": "0.11 (26 Sep 1994)",
+     "kind": "module",
+     "bytes": 4352,
+     "sha256": "bfe083b13a4725a981f00daf0f738df0e10f4293db3b8a7bbd933ac1a4110c71"
+    },
+    {
+     "title": "SpriteUtils",
+     "source": "SpriteUtil",
+     "version": "1.10 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 1508,
+     "sha256": "fdcf91cbff2a36e10d0913dd685b5e7d461e14fb7be37b207780c4c23a931f78"
+    },
+    {
+     "title": "FilerSWIs",
+     "source": "FilerSWIs",
+     "version": "0.03 (04 Mar 1992)",
+     "kind": "module",
+     "bytes": 748,
+     "sha256": "dfeca7e2b7f4dc4de5902fd8381345b5088d4bff81ba76d9ca3d7d132c079aec"
+    },
+    {
+     "title": "BASIC",
+     "source": "BASIC",
+     "version": "1.14 (17 Nov 1994)",
+     "kind": "module",
+     "bytes": 52604,
+     "sha256": "07070557add4a4c86b94f6c1c205942f6c69eee36be00cf24854207c2ebfd96a"
+    },
+    {
+     "title": "BASICTrans",
+     "source": "BASIC",
+     "version": "2.00 (13 May 1993)",
+     "kind": "module",
+     "bytes": 3404,
+     "sha256": "3b2469f761e0b723b458fdfc29f8d4e3da26e129455043b96107a7c8db2f90bb"
+    },
+    {
+     "title": "ResourceFiler",
+     "source": "ResFiler",
+     "version": "0.14 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 1852,
+     "sha256": "fc5d193c153ec849f9e0626d8f90f2a2d36c5ce352f9bbb77b6d4c70b27d9c1e"
+    },
+    {
+     "title": "PaletteUtil",
+     "source": "ArcPalette",
+     "version": "0.10 (ArcLibre, 27 Oct 2026)",
+     "kind": "module",
+     "bytes": 4916,
+     "sha256": "77a242362e79391f41fd8690ec195f92b6951500994f4fcbe411fc3f86307b1b"
+    },
+    {
+     "title": "FilterManager",
+     "source": "Filter",
+     "version": "0.11 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 2224,
+     "sha256": "a7cd802f7662006d7b631a778076336303585a91f259a9dc447144e1f3cc7650"
+    },
+    {
+     "title": "TaskWindow",
+     "source": "TaskWindow",
+     "version": "0.53 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 9580,
+     "sha256": "e0b4fb1e99453fcb3a717df29551f3d4aaa694218f999b392cde6d578ff189db"
+    },
+    {
+     "title": "DeviceFS",
+     "source": "DeviceFS",
+     "version": "0.30 (31 Oct 1994)",
+     "kind": "module",
+     "bytes": 8016,
+     "sha256": "0391f15430baecb491cdba0b4f61dfef4e2c3ed2697ac8589a80c076d6ca667f"
+    },
+    {
+     "title": "SystemDevices",
+     "source": "SystemDevs",
+     "version": "1.25 (02 Sep 1991)",
+     "kind": "module",
+     "bytes": 3424,
+     "sha256": "f3846226d388b7ff28c53b085c03626411f60d6e8df6a19875961141ebf97951"
+    },
+    {
+     "title": "PipeFS",
+     "source": "PipeFS",
+     "version": "0.15 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 4352,
+     "sha256": "b68d0f0c679d0510168d8ec2395d6555115fb786450a387ee5956eed94f1652a"
+    },
+    {
+     "title": "ParallelDeviceDriver",
+     "source": "Parallel",
+     "version": "0.43 (13 Aug 1994)",
+     "kind": "module",
+     "bytes": 4240,
+     "sha256": "05178f025381937c1e34b2aeb47f4f7321a1f3b93b02643e5e373b79c9594c8e"
+    },
+    {
+     "title": "SerialDeviceDriver",
+     "source": "Serial",
+     "version": "0.34 (31 Oct 1994)",
+     "kind": "module",
+     "bytes": 6280,
+     "sha256": "e7f70973181ca9d387652a9a9d017b6679a277600eca7400c865f98a0c62ee7d"
+    },
+    {
+     "title": "SerialDeviceSupport",
+     "source": "SerialSpt",
+     "version": "0.21 (17 Feb 1995)",
+     "kind": "module",
+     "bytes": 1700,
+     "sha256": "b0779660572de5394d0b05dcbed3762f3423492a2391d61c44bbcf83a2804a02"
+    },
+    {
+     "title": "RamFS",
+     "source": "RamFS",
+     "version": "2.11 (28 Oct 1992)",
+     "kind": "module",
+     "bytes": 1684,
+     "sha256": "65d60ad308db135033aff8a77c765eb9ce2c04ab4c4aee581bf0b0496486769a"
+    },
+    {
+     "title": "RAMFSFiler",
+     "source": "RAMFSFiler",
+     "version": "0.32 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 2432,
+     "sha256": "b362cf1173cdbbef0fda0ac9fd7a0f43dcdb8f44109b2a18551327760dd85187"
+    },
+    {
+     "title": "Free",
+     "source": "Free",
+     "version": "0.30 (26 Jan 1995)",
+     "kind": "module",
+     "bytes": 5108,
+     "sha256": "2374963af7ae2ac8c57c6aaf082210fe4a6be35fdadcf42ec523d607704f7074"
+    },
+    {
+     "title": "ScreenBlanker",
+     "source": "ScrBlank",
+     "version": "2.17 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 2016,
+     "sha256": "fc207757258d3334dd7433abdc6ec34f81ac77ea49809a293c7ffebbb124182c"
+    },
+    {
+     "title": "StringLib",
+     "source": "StringLib",
+     "version": "1.11 (23 Mar 1992)",
+     "kind": "module",
+     "bytes": 2692,
+     "sha256": "c45252e2191c28b24eaf80f9efbcbd4fcda38524128cf89ecce7a2b7ecf3ed83"
+    },
+    {
+     "title": "IIC",
+     "source": "IIC",
+     "version": "0.14 (26 Sep 1994)",
+     "kind": "module",
+     "bytes": 1096,
+     "sha256": "ca2ebdd0d030aa2037eea9a178f9471755ac805b38b5bdbb92cb6d2cf1538d81"
+    },
+    {
+     "title": "RTCAdjust",
+     "source": "RTCAdjust",
+     "version": "0.04 (21 May 1993)",
+     "kind": "module",
+     "bytes": 1836,
+     "sha256": "3dea6b3efb199f36abb7a2f34710ecc90f0016a1703e8a382ea449a3909e76b2"
+    },
+    {
+     "title": "Debugger",
+     "source": "Debugger",
+     "version": "1.45 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 8852,
+     "sha256": "450612ad437c5b7558bf6f0393f7c2185ebf61ec9b234f07e8bb4455b90273cb"
+    },
+    {
+     "title": "Econet",
+     "source": "Econet",
+     "version": "5.70 (27 Jul 1994)",
+     "kind": "module",
+     "bytes": 12880,
+     "sha256": "77563c1ed257e7dc3092c89daf3fa1cc03d9e1637498f3e0b5d616fb1950a4e6"
+    },
+    {
+     "title": "BBCEconet",
+     "source": "BBCEconet",
+     "version": "0.16 (28 Jun 1994)",
+     "kind": "module",
+     "bytes": 2172,
+     "sha256": "63e63c02c1fd7532ce1cccec1118acc90088e39686203c0e5d271488e451f759"
+    },
+    {
+     "title": "NetFS",
+     "source": "NetFS",
+     "version": "5.90 (07 Mar 1995)",
+     "kind": "module",
+     "bytes": 24820,
+     "sha256": "c3ed1cfb2c793586fa38a0f504d1bac7908fb5d38c6ba1324258281cad8179b9"
+    },
+    {
+     "title": "NetFiler",
+     "source": "NetFiler",
+     "version": "0.74 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 8308,
+     "sha256": "8fc915e9adc274933c2acc79cc6d3e2fb38fec17a5e3126643e1c1073e4e216c"
+    },
+    {
+     "title": "NetPrint",
+     "source": "NetPrint",
+     "version": "5.53 (20 Feb 1995)",
+     "kind": "module",
+     "bytes": 8144,
+     "sha256": "7bbfd68212e005ac812c28b62c9ac983c7957d9d0c2857090f98542f185f25ea"
+    },
+    {
+     "title": "NetStatus",
+     "source": "NetStatus",
+     "version": "2.06 (01 May 1991)",
+     "kind": "module",
+     "bytes": 800,
+     "sha256": "33b66a44f2f6c96025528331b8f0ed60b658bd2ea893d3fc792a9ad6210a79cd"
+    },
+    {
+     "title": "ARM3Support",
+     "source": "ARM3Support",
+     "version": "1.00 (27 Oct 2026)",
+     "kind": "module",
+     "bytes": 1156,
+     "sha256": "c56befa133643e5f8534057569c68a60fdef59980be385a8a3c9844b9a27cbbc"
+    },
+    {
+     "title": "SharedCLibrary",
+     "source": "RISC_OSLib",
+     "version": "4.79 (01 Mar 1995)",
+     "kind": "module",
+     "bytes": 185056,
+     "sha256": "b30a8ee8b46808873e6f0805b479408f142709b20f172b0b349c9ab62427dac5"
+    },
+    {
+     "title": "Filer_Action",
+     "source": "FilerAct",
+     "version": "0.39 (31 Oct 1994)",
+     "kind": "module",
+     "bytes": 32256,
+     "sha256": "0487d132f1e9fb907a11a4532b0be15babe55e1f160fe797433caa5d0440e7bb"
+    },
+    {
+     "title": "!Edit",
+     "source": "EditApp",
+     "version": "1.54 (23 Feb 1995)",
+     "kind": "module",
+     "bytes": 17588,
+     "sha256": "d45d4bb59360fd6c8ec5e2265cb4f0536b3746ef4089aec57c17ceedc0717ed8"
+    },
+    {
+     "title": "!Draw",
+     "source": "Draw",
+     "version": "1.09 (07 Mar 1995)",
+     "kind": "module",
+     "bytes": 180576,
+     "sha256": "e3472f4c93e1f028881bcb71529c89e00b3381047691a42e5d94439f0b012d2d"
+    },
+    {
+     "title": "!Paint",
+     "source": "Paint",
+     "version": "1.94 (17 Feb 1995)",
+     "kind": "module",
+     "bytes": 98456,
+     "sha256": "92b4a467c7f068946e828b104e5b6b3962273c91d8879a0a469eee31860f89f2"
+    },
+    {
+     "title": "Squash",
+     "source": "Squash",
+     "version": "0.24 (31 Oct 1994)",
+     "kind": "module",
+     "bytes": 7204,
+     "sha256": "f92d4cc34de96f0cec2bee896dbe4467b5d67c5315ecd0a9d847c1759a91fe22"
+    }
+   ]
+  },
+  {
+   "name": "4 MB ROM",
+   "sha256": "c359020f9218f4955935e3a2c3572e7aea1085e78dbb0c1b0c812f7d1caa7b2a",
+   "bytes": 4194304,
+   "components": [
+    {
+     "title": "Kernel",
+     "source": "Kernel",
+     "version": "3.11 (7 Dec 2026)",
+     "kind": "module",
+     "bytes": 145132,
+     "sha256": "ed5c09ce72b4c8b1d5959f620ac0809609578981b2a2f9fec9c172a618da7d21"
+    },
+    {
+     "title": "FileSwitch",
+     "source": "FileSwitch",
+     "version": "2.27 (06 Mar 1995)",
+     "kind": "module",
+     "bytes": 48832,
+     "sha256": "6bc54f7d09a58070544ba936ee2bbdddd2655654a0990f56795d9ead0be5440e"
+    },
+    {
+     "title": "ResourceFS",
+     "source": "ResourceFS",
+     "version": "0.15 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 3144,
+     "sha256": "1bb85e896b2c8c3c7726ea2dda0e5a29eb0535d8344a147acb28ac0819ee6247"
+    },
+    {
+     "title": "MessageTrans",
+     "source": "MsgTrans",
+     "version": "0.31 (11 Jan 1995)",
+     "kind": "module",
+     "bytes": 3592,
+     "sha256": "6c1ea7e28ac1c3505d8e3569b54322470137dd5ba2161ddef490d98fce0065e9"
+    },
+    {
+     "title": "Messages",
+     "source": "Messages",
+     "version": "0.79 (01 Feb 1995)",
+     "kind": "module",
+     "bytes": 850080,
+     "sha256": "d829fc13902d8024e90bd2e40af0f89a8c4700f0d9a8ce0a5e54bcdeb9d67275"
+    },
+    {
+     "title": "TerritoryManager",
+     "source": "TerritoryManager",
+     "version": "0.23 (15 Feb 1995)",
+     "kind": "module",
+     "bytes": 6572,
+     "sha256": "80957c1bb7c64bd4a558b161f2379982d76e3abc9767a6f54229f55a7d7febb5"
+    },
+    {
+     "title": "UK",
+     "source": "UK",
+     "version": "0.22 (31 Oct 1994)",
+     "kind": "module",
+     "bytes": 6464,
+     "sha256": "23e7f55d1d8166f15bba89ca24b002572056e5abcf26e922ec11c9aa888ebcbe"
+    },
+    {
+     "title": "International",
+     "source": "Inter",
+     "version": "1.26 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 13096,
+     "sha256": "0d413abbb58e1bbca1072c917feac92bdfcb0f35da6060a0d692ec79c95700d4"
+    },
+    {
+     "title": "InternationalKeyboard",
+     "source": "IntKey",
+     "version": "0.36 (27 Jun 1994)",
+     "kind": "module",
+     "bytes": 3948,
+     "sha256": "3733aa9d0052a9da9467befe46cf8780a0eea4e39d2768ec3936993110f28b8e"
+    },
+    {
+     "title": "Desktop",
+     "source": "Desktop",
+     "version": "2.50 (07 Feb 1995)",
+     "kind": "module",
+     "bytes": 3424,
+     "sha256": "faf6b5b750e25bdb1134470686ec1a7bf5f46aae73bae8ca0ae58def8fc04d2b"
+    },
+    {
+     "title": "Podule",
+     "source": "Podule",
+     "version": "1.41 (30 Jan 1995)",
+     "kind": "module",
+     "bytes": 5816,
+     "sha256": "d55d92fe197ed638e3564df7084248e8e8b2b11fce23d3b493cc174b30c3a856"
+    },
+    {
+     "title": "FileCore",
+     "source": "FileCore",
+     "version": "2.91 (31 Mar 1995)",
+     "kind": "module",
+     "bytes": 67812,
+     "sha256": "ed1b0475a0627b9afefb08ba6f98e160a319334ee72c0d6252219d1c5f9b55ba"
+    },
+    {
+     "title": "ADFS",
+     "source": "ADFS",
+     "version": "3.13 (24 Mar 1995)",
+     "kind": "module",
+     "bytes": 34592,
+     "sha256": "d39cfe9ef69cd9f3609d7260819a13105175f7a555f28b224578aebd538b64f6"
+    },
+    {
+     "title": "FPEmulator",
+     "source": "FPEmulator",
+     "version": "4.28 (04 Dec 2009)",
+     "kind": "module",
+     "bytes": 26700,
+     "sha256": "be6a5904849685002e9e862fe859cdf5369eaf55d0b9590546b949d5ff1cb665"
+    },
+    {
+     "title": "ColourTrans",
+     "source": "Colours",
+     "version": "1.64 (10 Mar 1995)",
+     "kind": "module",
+     "bytes": 16376,
+     "sha256": "52296a453b64f326e88ff13bcd7ba2588adc768befd0d56f2d4920883337b51b"
+    },
+    {
+     "title": "Draw",
+     "source": "DrawMod",
+     "version": "1.09 (15 Nov 1994)",
+     "kind": "module",
+     "bytes": 10104,
+     "sha256": "ecc01224286a82aec6093257f3fe2ed7bc2161a6fe4e9bdb19a68204376bc139"
+    },
+    {
+     "title": "SuperSample",
+     "source": "Super",
+     "version": "0.09 (13 Oct 1994)",
+     "kind": "module",
+     "bytes": 2320,
+     "sha256": "bebfbebfc17810fe639f1c2ace12a74b257664ff6d86a389e701fab5ce5c1981"
+    },
+    {
+     "title": "Hourglass",
+     "source": "Hourglass",
+     "version": "2.11 (28 Jun 1994)",
+     "kind": "module",
+     "bytes": 2148,
+     "sha256": "7fac03c7c82bfd5afc7a38d48a660afefb7453af51ed8a6928a52bfe9462b49a"
+    },
+    {
+     "title": "FontManager",
+     "source": "FontManager",
+     "version": "3.33 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 60084,
+     "sha256": "e69268f15b0f8e8d27448ba1064a3fb773e4fd692d23364cf28900cf3d23b163"
+    },
+    {
+     "title": "ROMFonts",
+     "source": "ROMFonts",
+     "version": "0.16 (11 Feb 1994)",
+     "kind": "module",
+     "bytes": 250000,
+     "sha256": "909493b93e4b4250feeb352d049298d5d09371cbbd5d40ab5b9ddf00ad464fd6"
+    },
+    {
+     "title": "SpriteExtend",
+     "source": "SprExtend",
+     "version": "0.99 (29 Mar 1995)",
+     "kind": "module",
+     "bytes": 20348,
+     "sha256": "ee7d6eae1094204a5b5ff7471e273cc22704f4bdc7bf37b36b338ac77f5ee067"
+    },
+    {
+     "title": "WindowManager",
+     "source": "Wimp",
+     "version": "3.66 (06 Mar 1995)",
+     "kind": "module",
+     "bytes": 81548,
+     "sha256": "63ad5548e1beda590ef52760c417d7c4396aa0323c04ae6427a140f1fe6a5942"
+    },
+    {
+     "title": "TaskManager",
+     "source": "Switcher",
+     "version": "0.95 (07 Feb 1995)",
+     "kind": "module",
+     "bytes": 13840,
+     "sha256": "8a7dfcc613ae03fcec2eeaffe8c95be4f84d7ea989f0965826e7d9aa9225c1a5"
+    },
+    {
+     "title": "Filer",
+     "source": "Filer",
+     "version": "1.85 (15 Dec 1994)",
+     "kind": "module",
+     "bytes": 29648,
+     "sha256": "cba920dee0dcb56ed5efac9b392a525e8e4f293d758ff28e5f38bbd062d80f1f"
+    },
+    {
+     "title": "Pinboard",
+     "source": "Pinboard",
+     "version": "0.66 (09 Jan 1995)",
+     "kind": "module",
+     "bytes": 17620,
+     "sha256": "f6acbdd0029e817f6b914a2819e461708c6f6a4a2aabf1160590d2e25b36850d"
+    },
+    {
+     "title": "ADFSFiler",
+     "source": "ADFSFiler",
+     "version": "0.83 (09 Mar 1995)",
+     "kind": "module",
+     "bytes": 16884,
+     "sha256": "b261454fcb7bea1c9f9d32298f324230f08e96d738127e8218a81e4afcd77c82"
+    },
+    {
+     "title": "ShellCLI",
+     "source": "ShellCLI",
+     "version": "0.28 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 1412,
+     "sha256": "a54bdc4d7bcf6ef6f95cf718877b074df6bedd13414dd1a0ff4c54f60d1f27de"
+    },
+    {
+     "title": "Obey",
+     "source": "Obey",
+     "version": "0.33 (17 Nov 1994)",
+     "kind": "module",
+     "bytes": 2216,
+     "sha256": "dc5558cbc95513f92e54634038de14f2914b039dbef7ba0739b6d8201b60c66d"
+    },
+    {
+     "title": "BufferManager",
+     "source": "Buffers",
+     "version": "0.24 (31 Oct 1994)",
+     "kind": "module",
+     "bytes": 4292,
+     "sha256": "87fa92a9a23e95c8cfecdf2dde905efba90d9cb6b30fb1d78651846c3b8f3f1c"
+    },
+    {
+     "title": "!Chars",
+     "source": "Chars",
+     "version": "1.18 (15 Sep 1994)",
+     "kind": "module",
+     "bytes": 5232,
+     "sha256": "fa46fc09993573f1744c8f4a129e70e9b8673392b4b5c2ca4059ac39295a0dcf"
+    },
+    {
+     "title": "!Help",
+     "source": "Help",
+     "version": "2.28 (18 Jan 1995)",
+     "kind": "module",
+     "bytes": 9016,
+     "sha256": "387db92df89a341a92f1f0870cf9d6e037e9070e73be2710532d2b43a0811134"
+    },
+    {
+     "title": "!Alarm",
+     "source": "Alarm",
+     "version": "2.70 (13 Feb 1995)",
+     "kind": "module",
+     "bytes": 63156,
+     "sha256": "19dd3021fc78b031153f352f6bbd3242405de02d384436923641b7a29f8518c9"
+    },
+    {
+     "title": "!Calc",
+     "source": "ArcCalc",
+     "version": "1.00 (ArcLibre, 27 Oct 2026)",
+     "kind": "module",
+     "bytes": 4952,
+     "sha256": "2a0a18be1987e299a770627a0a07715da858f740fa265bbb5915d498a98c55cd"
+    },
+    {
+     "title": "!Configure",
+     "source": "ArcConfigure",
+     "version": "1.00 (ArcLibre, 27 Oct 2026)",
+     "kind": "module",
+     "bytes": 24932,
+     "sha256": "8c77fc9d8e5ae5cfe4e51ac870576eb49c9f4fc853b8a09d9fec98862704982d"
+    },
+    {
+     "title": "SoundDMA",
+     "source": "Sound0",
+     "version": "1.48 (03 Mar 1995)",
+     "kind": "module",
+     "bytes": 3604,
+     "sha256": "7e0c2ccb08dca0de3e16aab4e1d6ed89f6bfd2938c4f77bd2a9c88fb6e205be9"
+    },
+    {
+     "title": "SoundChannels",
+     "source": "Sound1",
+     "version": "1.29 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 5180,
+     "sha256": "0dd69acd17c5919721fa3adbdad9d912d548fb7afe0dea46e4e0fc4a1f673402"
+    },
+    {
+     "title": "SoundScheduler",
+     "source": "Sound2",
+     "version": "1.19 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 2064,
+     "sha256": "e28eaebfaf6e08a4e8693424427858315c2ead9c474d1fedf792af2d8d5e68e6"
+    },
+    {
+     "title": "WaveSynth",
+     "source": "WaveSynth",
+     "version": "1.13 (20 Mar 1992)",
+     "kind": "module",
+     "bytes": 2712,
+     "sha256": "7b615d798ad9d74ee4b2fe655098ac3451a8385db84f1ab4a355171438f6da55"
+    },
+    {
+     "title": "Percussion",
+     "source": "Percussion",
+     "version": "1.10 (23 Mar 1992)",
+     "kind": "module",
+     "bytes": 2932,
+     "sha256": "39c2385bf917938d0b58888a0316745b88c9448f885c5cfb6d0a4bc9d047ab77"
+    },
+    {
+     "title": "DragASprite",
+     "source": "DragASprit",
+     "version": "0.11 (26 Sep 1994)",
+     "kind": "module",
+     "bytes": 4352,
+     "sha256": "bfe083b13a4725a981f00daf0f738df0e10f4293db3b8a7bbd933ac1a4110c71"
+    },
+    {
+     "title": "SpriteUtils",
+     "source": "SpriteUtil",
+     "version": "1.10 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 1508,
+     "sha256": "fdcf91cbff2a36e10d0913dd685b5e7d461e14fb7be37b207780c4c23a931f78"
+    },
+    {
+     "title": "FilerSWIs",
+     "source": "FilerSWIs",
+     "version": "0.03 (04 Mar 1992)",
+     "kind": "module",
+     "bytes": 748,
+     "sha256": "dfeca7e2b7f4dc4de5902fd8381345b5088d4bff81ba76d9ca3d7d132c079aec"
+    },
+    {
+     "title": "BASIC",
+     "source": "BASIC",
+     "version": "1.14 (17 Nov 1994)",
+     "kind": "module",
+     "bytes": 52604,
+     "sha256": "07070557add4a4c86b94f6c1c205942f6c69eee36be00cf24854207c2ebfd96a"
+    },
+    {
+     "title": "BASICTrans",
+     "source": "BASIC",
+     "version": "2.00 (13 May 1993)",
+     "kind": "module",
+     "bytes": 3404,
+     "sha256": "3b2469f761e0b723b458fdfc29f8d4e3da26e129455043b96107a7c8db2f90bb"
+    },
+    {
+     "title": "ResourceFiler",
+     "source": "ResFiler",
+     "version": "0.14 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 1852,
+     "sha256": "fc5d193c153ec849f9e0626d8f90f2a2d36c5ce352f9bbb77b6d4c70b27d9c1e"
+    },
+    {
+     "title": "PaletteUtil",
+     "source": "ArcPalette",
+     "version": "0.10 (ArcLibre, 27 Oct 2026)",
+     "kind": "module",
+     "bytes": 4916,
+     "sha256": "77a242362e79391f41fd8690ec195f92b6951500994f4fcbe411fc3f86307b1b"
+    },
+    {
+     "title": "FilterManager",
+     "source": "Filter",
+     "version": "0.11 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 2224,
+     "sha256": "a7cd802f7662006d7b631a778076336303585a91f259a9dc447144e1f3cc7650"
+    },
+    {
+     "title": "TaskWindow",
+     "source": "TaskWindow",
+     "version": "0.53 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 9580,
+     "sha256": "e0b4fb1e99453fcb3a717df29551f3d4aaa694218f999b392cde6d578ff189db"
+    },
+    {
+     "title": "DeviceFS",
+     "source": "DeviceFS",
+     "version": "0.30 (31 Oct 1994)",
+     "kind": "module",
+     "bytes": 8016,
+     "sha256": "0391f15430baecb491cdba0b4f61dfef4e2c3ed2697ac8589a80c076d6ca667f"
+    },
+    {
+     "title": "SystemDevices",
+     "source": "SystemDevs",
+     "version": "1.25 (02 Sep 1991)",
+     "kind": "module",
+     "bytes": 3424,
+     "sha256": "f3846226d388b7ff28c53b085c03626411f60d6e8df6a19875961141ebf97951"
+    },
+    {
+     "title": "PipeFS",
+     "source": "PipeFS",
+     "version": "0.15 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 4352,
+     "sha256": "b68d0f0c679d0510168d8ec2395d6555115fb786450a387ee5956eed94f1652a"
+    },
+    {
+     "title": "ParallelDeviceDriver",
+     "source": "Parallel",
+     "version": "0.43 (13 Aug 1994)",
+     "kind": "module",
+     "bytes": 4240,
+     "sha256": "05178f025381937c1e34b2aeb47f4f7321a1f3b93b02643e5e373b79c9594c8e"
+    },
+    {
+     "title": "SerialDeviceDriver",
+     "source": "Serial",
+     "version": "0.34 (31 Oct 1994)",
+     "kind": "module",
+     "bytes": 6280,
+     "sha256": "e7f70973181ca9d387652a9a9d017b6679a277600eca7400c865f98a0c62ee7d"
+    },
+    {
+     "title": "SerialDeviceSupport",
+     "source": "SerialSpt",
+     "version": "0.21 (17 Feb 1995)",
+     "kind": "module",
+     "bytes": 1700,
+     "sha256": "b0779660572de5394d0b05dcbed3762f3423492a2391d61c44bbcf83a2804a02"
+    },
+    {
+     "title": "RamFS",
+     "source": "RamFS",
+     "version": "2.11 (28 Oct 1992)",
+     "kind": "module",
+     "bytes": 1684,
+     "sha256": "65d60ad308db135033aff8a77c765eb9ce2c04ab4c4aee581bf0b0496486769a"
+    },
+    {
+     "title": "RAMFSFiler",
+     "source": "RAMFSFiler",
+     "version": "0.32 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 2432,
+     "sha256": "b362cf1173cdbbef0fda0ac9fd7a0f43dcdb8f44109b2a18551327760dd85187"
+    },
+    {
+     "title": "Free",
+     "source": "Free",
+     "version": "0.30 (26 Jan 1995)",
+     "kind": "module",
+     "bytes": 5108,
+     "sha256": "2374963af7ae2ac8c57c6aaf082210fe4a6be35fdadcf42ec523d607704f7074"
+    },
+    {
+     "title": "ScreenBlanker",
+     "source": "ScrBlank",
+     "version": "2.17 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 2016,
+     "sha256": "fc207757258d3334dd7433abdc6ec34f81ac77ea49809a293c7ffebbb124182c"
+    },
+    {
+     "title": "StringLib",
+     "source": "StringLib",
+     "version": "1.11 (23 Mar 1992)",
+     "kind": "module",
+     "bytes": 2692,
+     "sha256": "c45252e2191c28b24eaf80f9efbcbd4fcda38524128cf89ecce7a2b7ecf3ed83"
+    },
+    {
+     "title": "IIC",
+     "source": "IIC",
+     "version": "0.14 (26 Sep 1994)",
+     "kind": "module",
+     "bytes": 1096,
+     "sha256": "ca2ebdd0d030aa2037eea9a178f9471755ac805b38b5bdbb92cb6d2cf1538d81"
+    },
+    {
+     "title": "RTCAdjust",
+     "source": "RTCAdjust",
+     "version": "0.04 (21 May 1993)",
+     "kind": "module",
+     "bytes": 1836,
+     "sha256": "3dea6b3efb199f36abb7a2f34710ecc90f0016a1703e8a382ea449a3909e76b2"
+    },
+    {
+     "title": "Debugger",
+     "source": "Debugger",
+     "version": "1.45 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 8852,
+     "sha256": "450612ad437c5b7558bf6f0393f7c2185ebf61ec9b234f07e8bb4455b90273cb"
+    },
+    {
+     "title": "Econet",
+     "source": "Econet",
+     "version": "5.70 (27 Jul 1994)",
+     "kind": "module",
+     "bytes": 12880,
+     "sha256": "77563c1ed257e7dc3092c89daf3fa1cc03d9e1637498f3e0b5d616fb1950a4e6"
+    },
+    {
+     "title": "BBCEconet",
+     "source": "BBCEconet",
+     "version": "0.16 (28 Jun 1994)",
+     "kind": "module",
+     "bytes": 2172,
+     "sha256": "63e63c02c1fd7532ce1cccec1118acc90088e39686203c0e5d271488e451f759"
+    },
+    {
+     "title": "NetFS",
+     "source": "NetFS",
+     "version": "5.90 (07 Mar 1995)",
+     "kind": "module",
+     "bytes": 24820,
+     "sha256": "c3ed1cfb2c793586fa38a0f504d1bac7908fb5d38c6ba1324258281cad8179b9"
+    },
+    {
+     "title": "NetFiler",
+     "source": "NetFiler",
+     "version": "0.74 (28 Oct 1994)",
+     "kind": "module",
+     "bytes": 8308,
+     "sha256": "8fc915e9adc274933c2acc79cc6d3e2fb38fec17a5e3126643e1c1073e4e216c"
+    },
+    {
+     "title": "NetPrint",
+     "source": "NetPrint",
+     "version": "5.53 (20 Feb 1995)",
+     "kind": "module",
+     "bytes": 8144,
+     "sha256": "7bbfd68212e005ac812c28b62c9ac983c7957d9d0c2857090f98542f185f25ea"
+    },
+    {
+     "title": "NetStatus",
+     "source": "NetStatus",
+     "version": "2.06 (01 May 1991)",
+     "kind": "module",
+     "bytes": 800,
+     "sha256": "33b66a44f2f6c96025528331b8f0ed60b658bd2ea893d3fc792a9ad6210a79cd"
+    },
+    {
+     "title": "PDriver",
+     "source": "PDriver",
+     "version": "3.25 (20 Feb 1995)",
+     "kind": "module",
+     "bytes": 4796,
+     "sha256": "96907c021b840b9f51cf117a4c2e963de6975d3354fc806c0adc5d4b65021873"
+    },
+    {
+     "title": "PDriverDP",
+     "source": "PDModules",
+     "version": "4.35 (13 Apr 1995)",
+     "kind": "module",
+     "bytes": 29180,
+     "sha256": "29575a3cff63667fd1dd1499436587d489010df89a37044bacbdd82e4afbf9f5"
+    },
+    {
+     "title": "PDumperSupport",
+     "source": "PDumperSpt",
+     "version": "1.18 (02 Mar 1995)",
+     "kind": "module",
+     "bytes": 7168,
+     "sha256": "b6d53ae362fd7324b23c3d2adedefe3b27132a83856c57678c1e02101ac49f09"
+    },
+    {
+     "title": "PDumperDM",
+     "source": "PDumpers",
+     "version": "1.14 (02 Mar 1995)",
+     "kind": "module",
+     "bytes": 5076,
+     "sha256": "59f0a0ca76efb042515b4b82dad564e52fd3a4f20969bd2ad718ac2adf3e6731"
+    },
+    {
+     "title": "PDriverPS",
+     "source": "PDModules",
+     "version": "4.35 (13 Apr 1995)",
+     "kind": "module",
+     "bytes": 31932,
+     "sha256": "3f7d399686b5d5c14e64243a070866e212071ab1829c49832bd6d42932f428b7"
+    },
+    {
+     "title": "PDumperLJ",
+     "source": "PDumpers",
+     "version": "1.14 (02 Mar 1995)",
+     "kind": "module",
+     "bytes": 5196,
+     "sha256": "123c323feb54b8866eb4f6a783295c1f2fe47320bc0b00536b09dbc68e4a3a22"
+    },
+    {
+     "title": "ARM3Support",
+     "source": "ARM3Support",
+     "version": "1.00 (27 Oct 2026)",
+     "kind": "module",
+     "bytes": 1156,
+     "sha256": "c56befa133643e5f8534057569c68a60fdef59980be385a8a3c9844b9a27cbbc"
+    },
+    {
+     "title": "SharedCLibrary",
+     "source": "RISC_OSLib",
+     "version": "4.79 (01 Mar 1995)",
+     "kind": "module",
+     "bytes": 185056,
+     "sha256": "ffcaae07333a37fda5e7f542346127f9c67a775038e9d489d67cdf535ccc597c"
+    },
+    {
+     "title": "Filer_Action",
+     "source": "FilerAct",
+     "version": "0.39 (31 Oct 1994)",
+     "kind": "module",
+     "bytes": 32256,
+     "sha256": "f6c6e486e542eb3e2a87a75dc86ff0be28583cd2fdc1964d639fd29f7efd5026"
+    },
+    {
+     "title": "!Edit",
+     "source": "EditApp",
+     "version": "1.54 (23 Feb 1995)",
+     "kind": "module",
+     "bytes": 17588,
+     "sha256": "653fc3c60b5ec9c140ed1180c8be14a8ae66b217c30496410e04df1b4d093006"
+    },
+    {
+     "title": "!Draw",
+     "source": "Draw",
+     "version": "1.09 (07 Mar 1995)",
+     "kind": "module",
+     "bytes": 180576,
+     "sha256": "2516a4b1049705c10a7a7b437b02905efdf46689bdb578a4171cdf1d8c72f483"
+    },
+    {
+     "title": "!Paint",
+     "source": "Paint",
+     "version": "1.94 (17 Feb 1995)",
+     "kind": "module",
+     "bytes": 98456,
+     "sha256": "2532a0af7ed5411d7e6cafb5a60b3ccbd512356dbfaf30867d8df9a472585cac"
+    },
+    {
+     "title": "Squash",
+     "source": "Squash",
+     "version": "0.24 (31 Oct 1994)",
+     "kind": "module",
+     "bytes": 7204,
+     "sha256": "df065a313f82f6ea6569557c6dd30c6feaffc514e1baede9945f15a4e5d34b7a"
+    },
+    {
+     "title": "DOSFS",
+     "source": "DOSFS",
+     "version": "0.62 (28 Oct 2026)",
+     "kind": "module",
+     "bytes": 49136,
+     "sha256": "6e7fd9f3a72f97c1f1a56b164481451a3bc5d4d20273dec95f1d85a51683b36c"
+    }
+   ]
+  },
+  {
+   "name": "Extras floppy",
+   "sha256": "be13d01d9da20fbe953796db097363451f8ff52b6baaf0b88d9269db8f40b8b7",
+   "bytes": 819200,
+   "components": [
+    {
+     "title": "PDriver",
+     "source": "PDriver",
+     "version": "3.25 (20 Feb 1995)",
+     "kind": "module",
+     "bytes": 4796,
+     "sha256": "96907c021b840b9f51cf117a4c2e963de6975d3354fc806c0adc5d4b65021873",
+     "path": "!Printers.Modules.PDriver"
+    },
+    {
+     "title": "PDriverDP",
+     "source": "PDModules",
+     "version": "4.35 (13 Apr 1995)",
+     "kind": "module",
+     "bytes": 29180,
+     "sha256": "29575a3cff63667fd1dd1499436587d489010df89a37044bacbdd82e4afbf9f5",
+     "path": "!Printers.Modules.PDriverDP"
+    },
+    {
+     "title": "PDriverPS",
+     "source": "PDModules",
+     "version": "4.35 (13 Apr 1995)",
+     "kind": "module",
+     "bytes": 31932,
+     "sha256": "3f7d399686b5d5c14e64243a070866e212071ab1829c49832bd6d42932f428b7",
+     "path": "!Printers.Modules.PDriverPS"
+    },
+    {
+     "title": "PDumperSupport",
+     "source": "PDumperSpt",
+     "version": "1.18 (02 Mar 1995)",
+     "kind": "module",
+     "bytes": 7168,
+     "sha256": "b6d53ae362fd7324b23c3d2adedefe3b27132a83856c57678c1e02101ac49f09",
+     "path": "!Printers.Modules.PDumperSpt"
+    },
+    {
+     "title": "PDumperDM",
+     "source": "PDumpers",
+     "version": "1.14 (02 Mar 1995)",
+     "kind": "module",
+     "bytes": 5076,
+     "sha256": "59f0a0ca76efb042515b4b82dad564e52fd3a4f20969bd2ad718ac2adf3e6731",
+     "path": "!Printers.PDumpers.PDumperDM"
+    },
+    {
+     "title": "PDumperLJ",
+     "source": "PDumpers",
+     "version": "1.14 (02 Mar 1995)",
+     "kind": "module",
+     "bytes": 5196,
+     "sha256": "123c323feb54b8866eb4f6a783295c1f2fe47320bc0b00536b09dbc68e4a3a22",
+     "path": "!Printers.PDumpers.PDumperLJ"
+    },
+    {
+     "title": "DOSFS",
+     "source": "DOSFS",
+     "version": "0.62 (27 Oct 2026)",
+     "kind": "module",
+     "bytes": 50992,
+     "sha256": "6dc485d83503d3bc26ebd0b2a1f1ff81c5e4700feb653d341e5a5c987406ecad",
+     "path": "DOSFS"
+    },
+    {
+     "title": "!Alarm",
+     "source": "Alarm",
+     "version": "2.70 (13-Feb-95)",
+     "kind": "files",
+     "files": 8,
+     "bytes": 83397,
+     "sha256": "f96fe92564c5f7d07c36081b2d2db57e292539c2dfd1e34881993fc38cc29eb3"
+    },
+    {
+     "title": "!Printers",
+     "source": "PrinterManager",
+     "version": "1.46 (29-Mar-95)",
+     "kind": "files",
+     "files": 55,
+     "bytes": 423000,
+     "sha256": "1f6ead4114a62485faaca98c6150c27aaa791c9fd73c47e55efa1aa8a4dfd8f8"
+    },
+    {
+     "title": "!Scrap",
+     "source": "ArcLibre/system/Scrap",
+     "version": "–",
+     "kind": "files",
+     "files": 5,
+     "bytes": 3204,
+     "sha256": "6284f8099307984fdf89e6b3484af971c97a706c2106638cc7d05718bf6ccdf9"
+    },
+    {
+     "title": "!System",
+     "source": "ArcLibre/system/System",
+     "version": "–",
+     "kind": "files",
+     "files": 5,
+     "bytes": 3298,
+     "sha256": "438deb7b7345fb06e9729b960211d4c09a5c1c77026fe977c924ed4a69b65cfd"
+    },
+    {
+     "title": "Printer definitions",
+     "source": "PrintDefs",
+     "version": "–",
+     "kind": "files",
+     "files": 3,
+     "bytes": 4001,
+     "sha256": "4233b392a34b7291da865103d9fe08bc9662753bea443b204d59847ee211c3e1"
+    },
+    {
+     "title": "Disc ReadMe",
+     "source": "ArcLibre",
+     "version": "–",
+     "kind": "files",
+     "files": 1,
+     "bytes": 5083,
+     "sha256": "3314672cfad9746375bb1bb7943325a3f51a5dc809d703b6d051e1625bfd6167"
+    }
+   ]
+  },
+  {
+   "name": "Edit demo hard disc",
+   "sha256": "64899ae98faf047cdd88c524bdf2be204e58c809637eb6f243ea38c989a40abf",
+   "bytes": 20152320,
+   "components": [
+    {
+     "title": "Demonstration documents",
+     "source": "ArcLibre",
+     "version": "–",
+     "kind": "files",
+     "files": 1,
+     "bytes": 84,
+     "sha256": "f7ce1f7057aee703e1b4a9e53c49d6f0db95e9ea7393021d04ee5ccea6b2760c"
+    },
+    {
+     "title": "Disc ReadMe",
+     "source": "ArcLibre",
+     "version": "–",
+     "kind": "files",
+     "files": 1,
+     "bytes": 35,
+     "sha256": "501ab9c481ca59448c58ec222a1522828c97a5cecfc503a64a54d83ab233a851"
+    }
+   ]
+  },
+  {
+   "name": "Draw demo hard disc",
+   "sha256": "6885b2edbd8b03efe1a136291043fabb730cecb55f1eb5ff21729cb138f72378",
+   "bytes": 20152320,
+   "components": [
+    {
+     "title": "Demonstration documents",
+     "source": "ArcLibre",
+     "version": "–",
+     "kind": "files",
+     "files": 2,
+     "bytes": 4808,
+     "sha256": "f255102a01dc22416b246719b381833d3a80c2fdf292592547a14ed058737d38"
+    },
+    {
+     "title": "Disc ReadMe",
+     "source": "ArcLibre",
+     "version": "–",
+     "kind": "files",
+     "files": 1,
+     "bytes": 35,
+     "sha256": "501ab9c481ca59448c58ec222a1522828c97a5cecfc503a64a54d83ab233a851"
+    }
+   ]
+  },
+  {
+   "name": "Paint demo hard disc",
+   "sha256": "79b1bd8b5a7a58aefaff972ad25079a1891fb2df18f7cf83300b65f9e36409ca",
+   "bytes": 20152320,
+   "components": [
+    {
+     "title": "Demonstration documents",
+     "source": "ArcLibre",
+     "version": "–",
+     "kind": "files",
+     "files": 1,
+     "bytes": 2232,
+     "sha256": "16276558359db66f2fa70fb6588d8932b4eb487bcdf5d45f19d3568dbf5d331a"
+    },
+    {
+     "title": "Disc ReadMe",
+     "source": "ArcLibre",
+     "version": "–",
+     "kind": "files",
+     "files": 1,
+     "bytes": 35,
+     "sha256": "501ab9c481ca59448c58ec222a1522828c97a5cecfc503a64a54d83ab233a851"
+    }
+   ]
+  }
+ ]
+}
