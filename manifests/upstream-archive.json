@@ -1,0 +1,3280 @@
+{
+  "note": "Private archive of the pinned upstream repositories, made by tools/archive_upstreams.py. The mirrors and bundles are evidence kept outside this repository; they are not distributed.",
+  "status": "PASS",
+  "repository_count": 91,
+  "revision_count": 95,
+  "repositories": [
+    {
+      "repository": "https://github.com/riscos-dot-info/gccsdk.git",
+      "refs": 100,
+      "bundle": {
+        "file": "github.com__riscos-dot-info__gccsdk.bundle",
+        "bytes": 130277456,
+        "sha256": "012e5b6789e53bf3eda8361bc4cb3257953230e3b056427d80b30ab25c654d2c"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "212d4567f007e7d30f4af3d6e1919a3d8a115b1c": {
+          "date": "2026-10-22T13:53:45+01:00",
+          "subject": "ASASM/decaof: compute versions from git or SVN",
+          "named_by": [
+            "manifests/toolchain.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "gcc4/recipe/files/gcc/libunixlib/COPYING",
+            "gcc4/recipe/files/gcc/libunixlib/doc/SCL/COPYING",
+            "gcc4/recipe/files/gcc/libunixlib/doc/UnixLib/COPYING",
+            "gcc4/riscos/armeabisupport/COPYING",
+            "gcc4/riscos/drenderer/COPYING",
+            "gcc4/riscos/elf2aif/COPYING",
+            "gcc4/riscos/gdbserver/COPYING",
+            "gcc4/riscos/ln/COPYING",
+            "gcc4/riscos/mkresfs/COPYING",
+            "gcc4/riscos/soloader/module2/LICENSE",
+            "tools/asasm/COPYING",
+            "tools/decaof/COPYING"
+          ],
+          "files_with_notices": 1261,
+          "files_total": 6236,
+          "licence_introduced": null,
+          "licence_introduced_elsewhere": null
+        },
+        "f79cb59110e2d13566678d923dadba0f97a1321d": {
+          "date": "2015-03-03T23:53:36+00:00",
+          "subject": "Build fixes for Ubuntu 12.04 - riscos-aof/as/Makefile: Disable -Wall as newer GCC is more strict about unused variables - gcc/gcc/c-parse.in: Fix up to work with newer Bison (tested 2.5, problem also applies with 3) - gcc/gcc/riscos.patches/gcc.c-parse.in.2.patch: Updated patch for Bison 2.5 (named so as not to clash with David Thomas' patch in r4977)",
+          "named_by": [
+            "manifests/c-toolchain.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "gcc/riscos-aof/as/COPYING",
+            "gcc/riscos-aof/decaof/COPYING",
+            "gcc/riscos-aof/drlink/COPYING",
+            "gcc/riscos-aof/infozip/LICENSE",
+            "gcc/riscos-aof/ld/COPYING",
+            "gcc/riscos-aof/resgen/COPYING",
+            "gcc/riscos-dist/docs/COPYING",
+            "gcc/riscos-misc/drenderer/COPYING"
+          ],
+          "files_with_notices": 1590,
+          "files_total": 3564,
+          "licence_introduced": null,
+          "licence_introduced_elsewhere": null
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Apps/Alarm.git",
+      "refs": 60,
+      "bundle": {
+        "file": "riscosopen__Sources__Apps__Alarm.bundle",
+        "bytes": 433503,
+        "sha256": "168637b0618deafa44a7c30eea6ab493cc63a2cd0296aa089f46a47f29b12530"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "ea4dc989e3121d63682cd6f8fce639667c501c7a": {
+          "date": "1996-11-05T09:17:54+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/desktop-utility-inputs.json"
+          ],
+          "pinned_files": 20,
+          "pinned_files_verified": 20,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 17,
+          "files_total": 38,
+          "licence_introduced": {
+            "commit": "ea4dc989e3121d63682cd6f8fce639667c501c7a",
+            "date": "1996-11-05T09:17:54+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Apps/Chars.git",
+      "refs": 44,
+      "bundle": {
+        "file": "riscosopen__Sources__Apps__Chars.bundle",
+        "bytes": 73784,
+        "sha256": "0a33ba5e28eaf2701080dad4547308b8c353892313677f4abc141e7abf223ec8"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "6360d0336eff8cfd3a4857b0500c13f7c9d32e77": {
+          "date": "1996-11-05T09:18:49+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/desktop-utility-inputs.json"
+          ],
+          "pinned_files": 16,
+          "pinned_files_verified": 16,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 10,
+          "files_total": 23,
+          "licence_introduced": {
+            "commit": "6360d0336eff8cfd3a4857b0500c13f7c9d32e77",
+            "date": "1996-11-05T09:18:49+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Apps/Draw.git",
+      "refs": 69,
+      "bundle": {
+        "file": "riscosopen__Sources__Apps__Draw.bundle",
+        "bytes": 1156232,
+        "sha256": "23f6f340ca7251a556a08154718af8ac204331893481d7587995d6667813ab6c"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "4a47260942c2263aad63fd26cebcbe332f386490": {
+          "date": "1996-11-05T09:19:40+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/graphics-app-inputs.json"
+          ],
+          "pinned_files": 59,
+          "pinned_files_verified": 59,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 70,
+          "files_total": 194,
+          "licence_introduced": {
+            "commit": "4a47260942c2263aad63fd26cebcbe332f386490",
+            "date": "1996-11-05T09:19:40+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Apps/EditApp.git",
+      "refs": 53,
+      "bundle": {
+        "file": "riscosopen__Sources__Apps__EditApp.bundle",
+        "bytes": 122114,
+        "sha256": "742af5c2c9150704b39f749132c2101221e6bb88330555810caaec76ea4f98bc"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "32d4c01ad1ecb99973cdb2b66af0238d8bff843b": {
+          "date": "1996-11-05T09:19:49+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-app-inputs.json"
+          ],
+          "pinned_files": 39,
+          "pinned_files_verified": 39,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 16,
+          "files_total": 48,
+          "licence_introduced": {
+            "commit": "32d4c01ad1ecb99973cdb2b66af0238d8bff843b",
+            "date": "1996-11-05T09:19:49+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Apps/Help.git",
+      "refs": 62,
+      "bundle": {
+        "file": "riscosopen__Sources__Apps__Help.bundle",
+        "bytes": 56691,
+        "sha256": "0090fbfb4c6a1d52a78157e6ebea65f0b52321b11fb5eb2b3d5f652e16733acc"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "01f0e2d2ee060eff698cc50d4c2a0731a8bf3d07": {
+          "date": "1996-11-05T09:19:54+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/desktop-utility-inputs.json"
+          ],
+          "pinned_files": 16,
+          "pinned_files_verified": 16,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 10,
+          "files_total": 23,
+          "licence_introduced": {
+            "commit": "01f0e2d2ee060eff698cc50d4c2a0731a8bf3d07",
+            "date": "1996-11-05T09:19:54+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Apps/Paint.git",
+      "refs": 100,
+      "bundle": {
+        "file": "riscosopen__Sources__Apps__Paint.bundle",
+        "bytes": 1250506,
+        "sha256": "9d24b271dade42d380e983efe3c3903fe7c2321c7b442f61e4fcd97f94e9e0f7"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "54e9d858ed04502897185b6396f063232a2f83b5": {
+          "date": "1996-11-05T09:20:37+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/graphics-app-inputs.json"
+          ],
+          "pinned_files": 44,
+          "pinned_files_verified": 44,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 58,
+          "files_total": 131,
+          "licence_introduced": {
+            "commit": "54e9d858ed04502897185b6396f063232a2f83b5",
+            "date": "1996-11-05T09:20:37+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Apps/SciCalc.git",
+      "refs": 32,
+      "bundle": {
+        "file": "riscosopen__Sources__Apps__SciCalc.bundle",
+        "bytes": 328018,
+        "sha256": "3eec0286bd974fd527f7779014a911c9a86e4c9e33e1d93bcf1a89936ffb6bc5"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "715a2c33121341677ba8256c28752e92e8108d2f": {
+          "date": "1996-11-05T09:21:12+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "docs/system-audit/reports/source-candidates.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 6,
+          "files_total": 17,
+          "licence_introduced": {
+            "commit": "715a2c33121341677ba8256c28752e92e8108d2f",
+            "date": "1996-11-05T09:21:12+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Desktop.git",
+      "refs": 81,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__Desktop.bundle",
+        "bytes": 90415,
+        "sha256": "868d334a6b153c47ab3a0bb84dfe4745ed2c5cf7066d083e132f6d5cf85ad548"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "4a444dda0d87eec121c2d2969cdaf1c842bc0e3e": {
+          "date": "1996-11-05T09:29:10+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/desktop-startup-inputs.json"
+          ],
+          "pinned_files": 5,
+          "pinned_files_verified": 5,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 4,
+          "files_total": 9,
+          "licence_introduced": {
+            "commit": "4a444dda0d87eec121c2d2969cdaf1c842bc0e3e",
+            "date": "1996-11-05T09:29:10+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/DragASprit.git",
+      "refs": 61,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__DragASprit.bundle",
+        "bytes": 47271,
+        "sha256": "9cf788e583bd9649bb696059b16fa9830dc13be3b547d44a0750a99d878e6f25"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "31057aec4e4f93497ac66d5f8c83ede58d08322e": {
+          "date": "1996-11-05T09:29:15+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-action-inputs.json",
+            "manifests/desktop-startup-inputs.json"
+          ],
+          "pinned_files": 10,
+          "pinned_files_verified": 10,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 9,
+          "files_total": 14,
+          "licence_introduced": {
+            "commit": "31057aec4e4f93497ac66d5f8c83ede58d08322e",
+            "date": "1996-11-05T09:29:15+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Filer.git",
+      "refs": 108,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__Filer.bundle",
+        "bytes": 423136,
+        "sha256": "97f192aa3cbed3604e050541a5416c1b61c47a1a24d498404a3950335c337050"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "d2d9cf8ae3226a33e05b4be2f4e7dbb7a95ee10d": {
+          "date": "1996-11-05T09:29:33+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/desktop-startup-inputs.json"
+          ],
+          "pinned_files": 57,
+          "pinned_files_verified": 57,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 55,
+          "files_total": 69,
+          "licence_introduced": {
+            "commit": "d2d9cf8ae3226a33e05b4be2f4e7dbb7a95ee10d",
+            "date": "1996-11-05T09:29:33+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/FilerAct.git",
+      "refs": 79,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__FilerAct.bundle",
+        "bytes": 205714,
+        "sha256": "966c3059f65db23c27090dc59ad96cb8429c40889a4166383acb293c35e700bf"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "e2c9bb13ec47443521e1e13fef55abbfc213239d": {
+          "date": "1996-11-05T09:29:42+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-c-inputs.json",
+            "manifests/desktop-startup-inputs.json"
+          ],
+          "pinned_files": 30,
+          "pinned_files_verified": 30,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 28,
+          "files_total": 45,
+          "licence_introduced": {
+            "commit": "e2c9bb13ec47443521e1e13fef55abbfc213239d",
+            "date": "1996-11-05T09:29:42+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/FilerSWIs.git",
+      "refs": 51,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__FilerSWIs.bundle",
+        "bytes": 22217,
+        "sha256": "8ba4bdedad00234f552431f3e66ae3e21bd1eb1763db956442cf40c181593f76"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "e76e9cdf66526a6f1a822b65bb8dd0ee1ac7003f": {
+          "date": "1996-11-05T09:29:44+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-action-inputs.json"
+          ],
+          "pinned_files": 6,
+          "pinned_files_verified": 6,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 4,
+          "files_total": 10,
+          "licence_introduced": {
+            "commit": "e76e9cdf66526a6f1a822b65bb8dd0ee1ac7003f",
+            "date": "1996-11-05T09:29:44+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Filter.git",
+      "refs": 71,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__Filter.bundle",
+        "bytes": 73334,
+        "sha256": "a6dc8ba28967ddc4ffe4ee9a6ca6a295279dbf1ecc95059899dd07ebc9704c3d"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "0728a78f554bdc46cac5043ba8a21941e6da3775": {
+          "date": "1996-11-05T09:29:48+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/task-services-inputs.json"
+          ],
+          "pinned_files": 13,
+          "pinned_files_verified": 13,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 11,
+          "files_total": 17,
+          "licence_introduced": {
+            "commit": "0728a78f554bdc46cac5043ba8a21941e6da3775",
+            "date": "1996-11-05T09:29:48+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Free.git",
+      "refs": 72,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__Free.bundle",
+        "bytes": 82247,
+        "sha256": "97306835bbef063140a635739499d8633bc2ad7b01c2d13c8567aa30a4378119"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "ad049d9991c69640cf46586e82a5ddb0669e0df0": {
+          "date": "1996-11-05T09:29:53+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/ram-filing-inputs.json"
+          ],
+          "pinned_files": 20,
+          "pinned_files_verified": 20,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 16,
+          "files_total": 25,
+          "licence_introduced": {
+            "commit": "ad049d9991c69640cf46586e82a5ddb0669e0df0",
+            "date": "1996-11-05T09:29:53+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Pinboard.git",
+      "refs": 86,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__Pinboard.bundle",
+        "bytes": 254309,
+        "sha256": "b99e8796263613fed7409d0b589d405589a5931fe5c27b9b7d09c54ea49f0413"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "128b61d89cdaea881fc8e44a482cc00a180ecc9b": {
+          "date": "1996-11-05T09:30:05+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/desktop-startup-inputs.json"
+          ],
+          "pinned_files": 28,
+          "pinned_files_verified": 28,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 26,
+          "files_total": 44,
+          "licence_introduced": {
+            "commit": "128b61d89cdaea881fc8e44a482cc00a180ecc9b",
+            "date": "1996-11-05T09:30:05+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/ShellCLI.git",
+      "refs": 64,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__ShellCLI.bundle",
+        "bytes": 47910,
+        "sha256": "374fbb270ddaa341f0afa4cb8c13512235ae5a71d335582c0a2a560f54b8f672"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "d31790b36e538b6eeffcfb663fb43f62e7871a99": {
+          "date": "1996-11-05T09:30:07+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/desktop-startup-inputs.json"
+          ],
+          "pinned_files": 8,
+          "pinned_files_verified": 8,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 5,
+          "files_total": 12,
+          "licence_introduced": {
+            "commit": "d31790b36e538b6eeffcfb663fb43f62e7871a99",
+            "date": "1996-11-05T09:30:07+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Switcher.git",
+      "refs": 108,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__Switcher.bundle",
+        "bytes": 306674,
+        "sha256": "c4a3f6f69b18fe61c01670e118212c0798f0390baa21769293d05b274d7817bc"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "36c0337f13d2446cc16f5d876f2944053f1eee91": {
+          "date": "1996-11-05T09:30:14+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-cohort.json",
+            "manifests/desktop-startup-inputs.json"
+          ],
+          "pinned_files": 7,
+          "pinned_files_verified": 7,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 10,
+          "files_total": 22,
+          "licence_introduced": {
+            "commit": "36c0337f13d2446cc16f5d876f2944053f1eee91",
+            "date": "1996-11-05T09:30:14+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/TaskWindow.git",
+      "refs": 82,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__TaskWindow.bundle",
+        "bytes": 163885,
+        "sha256": "cc688e9bc14f64f3747a1812814fa9521a5d32e5b63e47ce7def7a8101c5454c"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "9d0a32bfcc51b43840d28ef8a23713061834b6f2": {
+          "date": "1996-11-05T09:30:21+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/task-services-inputs.json"
+          ],
+          "pinned_files": 13,
+          "pinned_files_verified": 13,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 24,
+          "files_total": 34,
+          "licence_introduced": {
+            "commit": "9d0a32bfcc51b43840d28ef8a23713061834b6f2",
+            "date": "1996-11-05T09:30:21+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/Wimp.git",
+      "refs": 299,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__Wimp.bundle",
+        "bytes": 7204054,
+        "sha256": "e798e3cdce0818e10969bdafc2bc7d44ab0fe8af130bba330f4215a119b5f754"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "530acd4a18ffa97ce7a6b5b20fdef0a4db3ef647": {
+          "date": "1996-11-05T09:31:03+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/archimedes-furniture.json",
+            "manifests/components.json",
+            "manifests/desktop-assets.json",
+            "manifests/desktop-cohort.json",
+            "manifests/kernel-cohort.json"
+          ],
+          "pinned_files": 10,
+          "pinned_files_verified": 10,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 63,
+          "files_total": 168,
+          "licence_introduced": {
+            "commit": "530acd4a18ffa97ce7a6b5b20fdef0a4db3ef647",
+            "date": "1996-11-05T09:31:03+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Desktop/WimpUtils.git",
+      "refs": 51,
+      "bundle": {
+        "file": "riscosopen__Sources__Desktop__WimpUtils.bundle",
+        "bytes": 17945,
+        "sha256": "67e0beb64b6e3de676c38da182f7dda10e8ede024e6af20fb081ba4335335c98"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "717510785f21f01de3d286293c578732ec5aff37": {
+          "date": "1996-11-05T09:31:05+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "docs/system-audit/reports/source-candidates.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 5,
+          "files_total": 10,
+          "licence_introduced": {
+            "commit": "717510785f21f01de3d286293c578732ec5aff37",
+            "date": "1996-11-05T09:31:05+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ADFS/ADFS.git",
+      "refs": 89,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__ADFS__ADFS.bundle",
+        "bytes": 540196,
+        "sha256": "ad530358f8cf3d3b526080f25e97fb0d949869faca9d42950e8eb9f29263d45c"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "b32ebc4dd79436ecb942c773759583cd7365b178": {
+          "date": "1996-11-05T09:31:39+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/module-cohort.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 16,
+          "pinned_files_verified": 16,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 88,
+          "files_total": 149,
+          "licence_introduced": {
+            "commit": "b32ebc4dd79436ecb942c773759583cd7365b178",
+            "date": "1996-11-05T09:31:39+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ADFS/ADFSFiler.git",
+      "refs": 83,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__ADFS__ADFSFiler.bundle",
+        "bytes": 215053,
+        "sha256": "1ad736436defa2c6896d45e82ce59c09eab7a66fc0151a7cb421c59e3b75b2ad"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "029abac31548974a095d876bd99427b1c5f664fc": {
+          "date": "1996-11-05T09:31:43+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/desktop-startup-inputs.json"
+          ],
+          "pinned_files": 11,
+          "pinned_files_verified": 11,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 7,
+          "files_total": 18,
+          "licence_introduced": {
+            "commit": "029abac31548974a095d876bd99427b1c5f664fc",
+            "date": "1996-11-05T09:31:43+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/FileCore.git",
+      "refs": 151,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__FileCore.bundle",
+        "bytes": 1000493,
+        "sha256": "081d993455d3032e48d4f8554b739e355382afc4d738892093d38e60aeb84c5f"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "708e0ddb5a077e68690a1719038368860081e785": {
+          "date": "1996-11-05T09:32:39+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/module-cohort.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 16,
+          "pinned_files_verified": 16,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 87,
+          "files_total": 156,
+          "licence_introduced": {
+            "commit": "708e0ddb5a077e68690a1719038368860081e785",
+            "date": "1996-11-05T09:32:39+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/FileSwitch.git",
+      "refs": 121,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__FileSwitch.bundle",
+        "bytes": 594015,
+        "sha256": "5ee794a48521870f4aa168afd2d95255f57961ef5c8b08f1b7800f57d1f82629"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "93c7e2e094c314940237f6256e77edae2486419b": {
+          "date": "1996-11-05T09:32:52+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/kernel-cohort.json",
+            "manifests/module-cohort.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 28,
+          "pinned_files_verified": 28,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 35,
+          "files_total": 55,
+          "licence_introduced": {
+            "commit": "93c7e2e094c314940237f6256e77edae2486419b",
+            "date": "1996-11-05T09:32:52+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ImageFS/DOSFS.git",
+      "refs": 108,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__ImageFS__DOSFS.bundle",
+        "bytes": 421946,
+        "sha256": "1b5e96c34dca963c2efdb31f2e3156829224c1783f3511a9d845250d0dc34e72"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "ec870faf21127aba600c58b3571115ac164e40f3": {
+          "date": "1996-11-05T09:33:10+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/dosfs-inputs.json"
+          ],
+          "pinned_files": 34,
+          "pinned_files_verified": 34,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 37,
+          "files_total": 49,
+          "licence_introduced": {
+            "commit": "ec870faf21127aba600c58b3571115ac164e40f3",
+            "date": "1996-11-05T09:33:10+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/NetFS/NetFS.git",
+      "refs": 60,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__NetFS__NetFS.bundle",
+        "bytes": 145790,
+        "sha256": "f8a419f5d33e92c8b68282e94acfd8bfd1a0db94920ed08bb52168cd2491b229"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "3b392f000e60fdc44c885f4e05100349b15d3a38": {
+          "date": "1996-11-05T09:33:19+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/network-inputs.json"
+          ],
+          "pinned_files": 16,
+          "pinned_files_verified": 16,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 17,
+          "files_total": 27,
+          "licence_introduced": {
+            "commit": "3b392f000e60fdc44c885f4e05100349b15d3a38",
+            "date": "1996-11-05T09:33:19+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/NetFS/NetFiler.git",
+      "refs": 61,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__NetFS__NetFiler.bundle",
+        "bytes": 75018,
+        "sha256": "b185f61247c4bbe823174d91caccab094d3c76defb88672adf8a67c3bd5caca5"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "e0076648687f4cec1a685cee59b164164ab4f593": {
+          "date": "1996-11-05T09:33:12+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/network-inputs.json"
+          ],
+          "pinned_files": 6,
+          "pinned_files_verified": 6,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 4,
+          "files_total": 11,
+          "licence_introduced": {
+            "commit": "e0076648687f4cec1a685cee59b164164ab4f593",
+            "date": "1996-11-05T09:33:12+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/NetPrint.git",
+      "refs": 56,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__NetPrint.bundle",
+        "bytes": 65180,
+        "sha256": "d4c29ef8e5ab93aa9f225ccd0f1e00562848c26bc915cd2a4859a5938ccd01db"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "c7aa0ed874824eb9d396d2c1a814e9f4cad2ffa7": {
+          "date": "1996-11-05T09:33:23+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/network-inputs.json"
+          ],
+          "pinned_files": 10,
+          "pinned_files_verified": 10,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 10,
+          "files_total": 20,
+          "licence_introduced": {
+            "commit": "c7aa0ed874824eb9d396d2c1a814e9f4cad2ffa7",
+            "date": "1996-11-05T09:33:23+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/PipeFS.git",
+      "refs": 63,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__PipeFS.bundle",
+        "bytes": 68608,
+        "sha256": "372901875fb0d1f94be1921dfe2048d43ce4e50ec6edd694d9a5db738b3151d9"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "614e2725452d242c4f3d3c747d8790d74d7d5797": {
+          "date": "1996-11-05T09:33:43+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/stream-inputs.json"
+          ],
+          "pinned_files": 8,
+          "pinned_files_verified": 8,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 4,
+          "files_total": 12,
+          "licence_introduced": {
+            "commit": "614e2725452d242c4f3d3c747d8790d74d7d5797",
+            "date": "1996-11-05T09:33:43+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/RAMFS/RAMFS.git",
+      "refs": 81,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__RAMFS__RAMFS.bundle",
+        "bytes": 123815,
+        "sha256": "a69a1e18af1b84beef07ab9c2e4a9f57720882f713ce8961068ffa63ac23bfce"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "ef43a7ada8c3681c33031c9ab4d4761dabf3d13d": {
+          "date": "1996-11-05T09:33:49+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/ram-filing-inputs.json"
+          ],
+          "pinned_files": 22,
+          "pinned_files_verified": 22,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 17,
+          "files_total": 29,
+          "licence_introduced": {
+            "commit": "ef43a7ada8c3681c33031c9ab4d4761dabf3d13d",
+            "date": "1996-11-05T09:33:49+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/RAMFS/RAMFSFiler.git",
+      "refs": 60,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__RAMFS__RAMFSFiler.bundle",
+        "bytes": 40531,
+        "sha256": "fa55fdd76c7d1d8a6744fc32921c81d2abb8a5e9eb8148df0c0e36bbe060e83a"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "be30ead145d8f7c289f629cf540cb4d18c7cb47b": {
+          "date": "1996-11-05T09:33:51+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/ram-filing-inputs.json"
+          ],
+          "pinned_files": 8,
+          "pinned_files_verified": 8,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 5,
+          "files_total": 12,
+          "licence_introduced": {
+            "commit": "be30ead145d8f7c289f629cf540cb4d18c7cb47b",
+            "date": "1996-11-05T09:33:51+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ResourceFS/ResFiler.git",
+      "refs": 54,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__ResourceFS__ResFiler.bundle",
+        "bytes": 30788,
+        "sha256": "94a2c6a50eb2193dc2eae3ce3024c048c66e62a6ab05807a3492538cf25f267f"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "7bc149fa33f4a22e1e8383c4fb6041541e0b8773": {
+          "date": "1996-11-05T09:33:54+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-app-inputs.json"
+          ],
+          "pinned_files": 10,
+          "pinned_files_verified": 10,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 4,
+          "files_total": 12,
+          "licence_introduced": {
+            "commit": "7bc149fa33f4a22e1e8383c4fb6041541e0b8773",
+            "date": "1996-11-05T09:33:54+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/FileSys/ResourceFS/ResourceFS.git",
+      "refs": 67,
+      "bundle": {
+        "file": "riscosopen__Sources__FileSys__ResourceFS__ResourceFS.bundle",
+        "bytes": 56497,
+        "sha256": "fcee7207163b1f54afa769da5b0b9a3443d83735f34860bb0714829b4b7bf055"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "fce5556d0ea1b7456b9c534038a3e437293ef90c": {
+          "date": "1996-11-05T09:33:58+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/module-cohort.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 2,
+          "pinned_files_verified": 2,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 6,
+          "files_total": 14,
+          "licence_introduced": {
+            "commit": "fce5556d0ea1b7456b9c534038a3e437293ef90c",
+            "date": "1996-11-05T09:33:58+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/ARM.git",
+      "refs": 57,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__ARM.bundle",
+        "bytes": 35384,
+        "sha256": "fb16661805204e0f9a21e863cb67fbe72129747aad2785133fe5af7c17e49e41"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "9c748a12203cefca3df612ac5ed9d912dd0aae6a": {
+          "date": "1996-11-05T09:34:29+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "docs/system-audit/reports/source-candidates.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 10,
+          "files_total": 15,
+          "licence_introduced": {
+            "commit": "9c748a12203cefca3df612ac5ed9d912dd0aae6a",
+            "date": "1996-11-05T09:34:29+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Buffers.git",
+      "refs": 66,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__Buffers.bundle",
+        "bytes": 71452,
+        "sha256": "43fc44ebc8ef4f32a341a5430697ab85a965ddb5d0816bf1ad068a537ffb0c96"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "be2e051d01382492b65a1685d1f33e8ef4935444": {
+          "date": "1996-11-05T09:34:44+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-startup-inputs.json",
+            "manifests/kernel-cohort.json"
+          ],
+          "pinned_files": 11,
+          "pinned_files_verified": 11,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 11,
+          "files_total": 17,
+          "licence_introduced": {
+            "commit": "be2e051d01382492b65a1685d1f33e8ef4935444",
+            "date": "1996-11-05T09:34:44+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/DeviceFS.git",
+      "refs": 91,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__DeviceFS.bundle",
+        "bytes": 166558,
+        "sha256": "dfb46a9baf762e0004eeb5bb30d909040a7f9c5a3aeea5beefb660f0b95085c4"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "1d464cee133c220ff66d2f136284f633fe3f3086": {
+          "date": "1996-11-05T09:35:39+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/stream-inputs.json"
+          ],
+          "pinned_files": 24,
+          "pinned_files_verified": 24,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 19,
+          "files_total": 37,
+          "licence_introduced": {
+            "commit": "1d464cee133c220ff66d2f136284f633fe3f3086",
+            "date": "1996-11-05T09:35:39+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/FPASC.git",
+      "refs": 97,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__FPASC.bundle",
+        "bytes": 631992,
+        "sha256": "d53cce3f8c29c2b5f7bcac53f542cff392d3ffe94454e7f80592a922bf3f44a7"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "827b16098de462b3dadc6caadf62d30ed664c926": {
+          "date": "2010-05-21T23:34:57+00:00",
+          "subject": "Initial import on a vendor branch for ARM's BSD-licenced releases of the FPASC.",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/fpemulator.json"
+          ],
+          "pinned_files": 31,
+          "pinned_files_verified": 31,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 40,
+          "files_total": 59,
+          "licence_introduced": {
+            "commit": "f883cfd5964aa751a47012c0ea54626a26073e5d",
+            "date": "1996-11-05T09:35:56+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        },
+        "f883cfd5964aa751a47012c0ea54626a26073e5d": {
+          "date": "1996-11-05T09:35:56+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-cohort.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 6,
+          "files_total": 18,
+          "licence_introduced": {
+            "commit": "f883cfd5964aa751a47012c0ea54626a26073e5d",
+            "date": "1996-11-05T09:35:56+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/IIC.git",
+      "refs": 73,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__IIC.bundle",
+        "bytes": 40999,
+        "sha256": "ecd6638778c769361615bb42ddc49434df68ff86b106380241c2b6fa891e2754"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "3a9726dcc5cf61a5722dbcec9bc52f2468e9e57a": {
+          "date": "1996-11-05T09:35:58+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/clock-inputs.json"
+          ],
+          "pinned_files": 5,
+          "pinned_files_verified": 5,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 5,
+          "files_total": 9,
+          "licence_introduced": {
+            "commit": "3a9726dcc5cf61a5722dbcec9bc52f2468e9e57a",
+            "date": "1996-11-05T09:35:58+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Joystick.git",
+      "refs": 56,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__Joystick.bundle",
+        "bytes": 55902,
+        "sha256": "2087c91d68f5d3f6ee0acb1b60acca411ad2a9f8d2bd15e0caea19bd368878d4"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "2575b028f54b9a82946712fd74383a3f72b222a9": {
+          "date": "1996-11-05T09:36:11+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "docs/system-audit/reports/source-candidates.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 10,
+          "files_total": 21,
+          "licence_introduced": {
+            "commit": "2575b028f54b9a82946712fd74383a3f72b222a9",
+            "date": "1996-11-05T09:36:11+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Parallel.git",
+      "refs": 96,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__Parallel.bundle",
+        "bytes": 154976,
+        "sha256": "94b4dc2c92ffb2961febd06ac2f313ac5bcbf8dc8022c63c6d67ebad82ad1470"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "f9e3bcbbcc5849d4965077d5abafdd99db5954f0": {
+          "date": "1996-11-05T09:36:29+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/hardware-inputs.json"
+          ],
+          "pinned_files": 12,
+          "pinned_files_verified": 12,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 20,
+          "files_total": 26,
+          "licence_introduced": {
+            "commit": "f9e3bcbbcc5849d4965077d5abafdd99db5954f0",
+            "date": "1996-11-05T09:36:29+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Podule.git",
+      "refs": 79,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__Podule.bundle",
+        "bytes": 131002,
+        "sha256": "6d8eabc9c355fadd95a72048a132950d46999a9a9fb810068399faab9b14f474"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "b33cb3fa32376b243c94d3870b33697f30cd9a70": {
+          "date": "1996-11-05T09:37:01+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/hardware-inputs.json",
+            "manifests/kernel-cohort.json"
+          ],
+          "pinned_files": 13,
+          "pinned_files_verified": 13,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 14,
+          "files_total": 29,
+          "licence_introduced": {
+            "commit": "b33cb3fa32376b243c94d3870b33697f30cd9a70",
+            "date": "1996-11-05T09:37:01+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Portable.git",
+      "refs": 59,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__Portable.bundle",
+        "bytes": 83744,
+        "sha256": "626cda71867bcc173e883eab029c733b595645e1b4aa5a9935d05476fe58945b"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "e5f03547d739b9b5a5f58f719f769e7a9916fbf4": {
+          "date": "1996-11-05T09:37:06+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/kernel-cohort.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 14,
+          "files_total": 27,
+          "licence_introduced": {
+            "commit": "e5f03547d739b9b5a5f58f719f769e7a9916fbf4",
+            "date": "1996-11-05T09:37:06+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/RTCAdjust.git",
+      "refs": 54,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__RTCAdjust.bundle",
+        "bytes": 24147,
+        "sha256": "8b9c6f4bc34cec789a3cc8a2d46de964991153c57de3b2e443fce95d1d21554f"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "a0f37cd91cdd45e99d1643c77512a76b0f875d0e": {
+          "date": "1996-11-05T09:37:18+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/clock-inputs.json"
+          ],
+          "pinned_files": 4,
+          "pinned_files_verified": 4,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 4,
+          "files_total": 12,
+          "licence_introduced": {
+            "commit": "a0f37cd91cdd45e99d1643c77512a76b0f875d0e",
+            "date": "1996-11-05T09:37:18+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Serial.git",
+      "refs": 69,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__Serial.bundle",
+        "bytes": 136962,
+        "sha256": "48e762137cf0dccd384eaf0f32f1c9e2182bbd0f4f05bfc168f5bfc1c7ff6c42"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "4d0e504f000ea706a6d07c69e35d82380b02c797": {
+          "date": "1996-11-05T09:37:29+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/hardware-inputs.json",
+            "manifests/kernel-cohort.json"
+          ],
+          "pinned_files": 14,
+          "pinned_files_verified": 14,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 25,
+          "files_total": 31,
+          "licence_introduced": {
+            "commit": "4d0e504f000ea706a6d07c69e35d82380b02c797",
+            "date": "1996-11-05T09:37:29+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/SerialSpt.git",
+      "refs": 51,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__SerialSpt.bundle",
+        "bytes": 29609,
+        "sha256": "c17c4b5eca301f67503d32b31ce54b17e7d96d0ec3da8c52cdd8bd7ad34507b0"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "36b69cb232a28bd975545ea7eff3a75132d0eef0": {
+          "date": "1996-11-05T09:37:31+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/hardware-inputs.json"
+          ],
+          "pinned_files": 6,
+          "pinned_files_verified": 6,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 6,
+          "files_total": 12,
+          "licence_introduced": {
+            "commit": "36b69cb232a28bd975545ea7eff3a75132d0eef0",
+            "date": "1996-11-05T09:37:31+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Sound/Sound0.git",
+      "refs": 81,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__Sound__Sound0.bundle",
+        "bytes": 132395,
+        "sha256": "aa23e1afeb540d749d9491a79de350f73505436fab12ae72ded129469d88229c"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "9bd59f38c9b7caff055eff8ff308cce832e52b47": {
+          "date": "1996-11-05T09:37:42+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/kernel-cohort.json",
+            "manifests/sound-inputs.json"
+          ],
+          "pinned_files": 10,
+          "pinned_files_verified": 10,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 5,
+          "files_total": 17,
+          "licence_introduced": {
+            "commit": "9bd59f38c9b7caff055eff8ff308cce832e52b47",
+            "date": "1996-11-05T09:37:42+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Sound/Sound1.git",
+      "refs": 70,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__Sound__Sound1.bundle",
+        "bytes": 73865,
+        "sha256": "ff02011d64ca1f7c58288205e4552b42dc18f34a40376d1b224678a6b6dd629d"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "8b1dec5daa1229b3da2440b7e1fa686f5163c1bc": {
+          "date": "1996-11-05T09:37:46+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/sound-inputs.json"
+          ],
+          "pinned_files": 9,
+          "pinned_files_verified": 9,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 4,
+          "files_total": 16,
+          "licence_introduced": {
+            "commit": "8b1dec5daa1229b3da2440b7e1fa686f5163c1bc",
+            "date": "1996-11-05T09:37:46+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Sound/Sound2.git",
+      "refs": 68,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__Sound__Sound2.bundle",
+        "bytes": 51117,
+        "sha256": "0a2b4ebf71f3dbab4b87141b81b1fc9dde7d94625800c27027140042531b6819"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "92732881e2d81578cbdf837064a8e8d23f331279": {
+          "date": "1996-11-05T09:37:49+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/sound-inputs.json"
+          ],
+          "pinned_files": 8,
+          "pinned_files_verified": 8,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 4,
+          "files_total": 12,
+          "licence_introduced": {
+            "commit": "92732881e2d81578cbdf837064a8e8d23f331279",
+            "date": "1996-11-05T09:37:49+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Sound/Voices/Percussion.git",
+      "refs": 58,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__Sound__Voices__Percussion.bundle",
+        "bytes": 37705,
+        "sha256": "acebaa405363f160e3512aae33cef75b3e555f3ea9b571e3be2f84982a7ad56d"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "4df094f1ea6c1ab6d347bc587796b7f8a647f326": {
+          "date": "1996-11-05T09:37:56+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/sound-inputs.json"
+          ],
+          "pinned_files": 6,
+          "pinned_files_verified": 6,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 5,
+          "files_total": 10,
+          "licence_introduced": {
+            "commit": "4df094f1ea6c1ab6d347bc587796b7f8a647f326",
+            "date": "1996-11-05T09:37:56+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Sound/Voices/StringLib.git",
+      "refs": 42,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__Sound__Voices__StringLib.bundle",
+        "bytes": 36070,
+        "sha256": "a15b9cf4bb493bc71f9cc8d0ff4f7bd3cdfe72fc0d15f15825a72255dce2fc24"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "38468e6b620847a1eebe7f16a5648d51a0702200": {
+          "date": "1996-11-05T09:38:03+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/standard-utility-inputs.json"
+          ],
+          "pinned_files": 6,
+          "pinned_files_verified": 6,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 5,
+          "files_total": 10,
+          "licence_introduced": {
+            "commit": "38468e6b620847a1eebe7f16a5648d51a0702200",
+            "date": "1996-11-05T09:38:03+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/Sound/Voices/WaveSynth.git",
+      "refs": 63,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__Sound__Voices__WaveSynth.bundle",
+        "bytes": 72312,
+        "sha256": "0ede7039553e824fd0e6123538a16a1d8b2f551d4f3d858ac673f12b12c1db67"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "143b33d865036d6f9bc27136697a0b4252b1495c": {
+          "date": "1996-11-05T09:38:10+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/sound-inputs.json"
+          ],
+          "pinned_files": 6,
+          "pinned_files_verified": 6,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 8,
+          "files_total": 18,
+          "licence_introduced": {
+            "commit": "143b33d865036d6f9bc27136697a0b4252b1495c",
+            "date": "1996-11-05T09:38:10+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/HWSupport/SystemDevs.git",
+      "refs": 65,
+      "bundle": {
+        "file": "riscosopen__Sources__HWSupport__SystemDevs.bundle",
+        "bytes": 56028,
+        "sha256": "67c62cfe03267b36b64d28101ee94bf81bcc9720100ecfa90fa7a4a6e75605fa"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "32481c2bf1a836d989e5f3686653666c387c0d6e": {
+          "date": "1996-11-05T09:38:14+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/stream-inputs.json"
+          ],
+          "pinned_files": 10,
+          "pinned_files_verified": 10,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 8,
+          "files_total": 16,
+          "licence_introduced": {
+            "commit": "32481c2bf1a836d989e5f3686653666c387c0d6e",
+            "date": "1996-11-05T09:38:14+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Internat/IntKey.git",
+      "refs": 116,
+      "bundle": {
+        "file": "riscosopen__Sources__Internat__IntKey.bundle",
+        "bytes": 802113,
+        "sha256": "c6620f8e3df62ea5b62be3b83fda09fac51570a6db07611d3d93bf87adf955c7"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "e2ab8c65d06e832e7444f73e1ff2bf3a40022583": {
+          "date": "1996-11-05T09:38:34+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/module-cohort.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 2,
+          "pinned_files_verified": 2,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 16,
+          "files_total": 60,
+          "licence_introduced": {
+            "commit": "e2ab8c65d06e832e7444f73e1ff2bf3a40022583",
+            "date": "1996-11-05T09:38:34+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Internat/Inter.git",
+      "refs": 78,
+      "bundle": {
+        "file": "riscosopen__Sources__Internat__Inter.bundle",
+        "bytes": 108464,
+        "sha256": "ceed63ddb5f7399c32a2950d7ec30657071211f969774815460e644a5be7d79a"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "e90aa354462e1d0f8826e3f19fc82b31f22c49d3": {
+          "date": "1996-11-05T09:38:18+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/module-cohort.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 2,
+          "pinned_files_verified": 2,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 6,
+          "files_total": 12,
+          "licence_introduced": {
+            "commit": "e90aa354462e1d0f8826e3f19fc82b31f22c49d3",
+            "date": "1996-11-05T09:38:18+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Internat/Messages.git",
+      "refs": 95,
+      "bundle": {
+        "file": "riscosopen__Sources__Internat__Messages.bundle",
+        "bytes": 413264,
+        "sha256": "41cf8af00c5a886874f89baf75b12fff9042ba2c82b63d7d696d85fb7b8db122"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "210c2af5b84654d9fa7e7ab179ef18834852f3e4": {
+          "date": "1996-11-05T09:40:11+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/module-cohort.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 1,
+          "pinned_files_verified": 1,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 19,
+          "files_total": 54,
+          "licence_introduced": {
+            "commit": "210c2af5b84654d9fa7e7ab179ef18834852f3e4",
+            "date": "1996-11-05T09:40:11+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Internat/MsgTrans.git",
+      "refs": 74,
+      "bundle": {
+        "file": "riscosopen__Sources__Internat__MsgTrans.bundle",
+        "bytes": 97910,
+        "sha256": "422f31d6a1ef3cc2ec0d53e55255f93b93a0b96f9df78c2b798b7e0b24502011"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "2a006cd1d002bda2d7454764fe4b93f734f17598": {
+          "date": "1996-11-05T09:40:19+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/kernel-cohort.json",
+            "manifests/module-cohort.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 1,
+          "pinned_files_verified": 1,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 10,
+          "files_total": 18,
+          "licence_introduced": {
+            "commit": "2a006cd1d002bda2d7454764fe4b93f734f17598",
+            "date": "1996-11-05T09:40:19+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Internat/Territory/TerritoryManager.git",
+      "refs": 91,
+      "bundle": {
+        "file": "riscosopen__Sources__Internat__Territory__TerritoryManager.bundle",
+        "bytes": 159873,
+        "sha256": "b49ae245e6909dd9c7d1837c2576c091522e3011dd27b425cd88f1d389697007"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "e2654fe5c068ae403d13cb09f03e5162895a736f": {
+          "date": "1996-11-05T09:40:32+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/kernel-cohort.json",
+            "manifests/module-cohort.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 3,
+          "pinned_files_verified": 3,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 16,
+          "files_total": 29,
+          "licence_introduced": {
+            "commit": "e2654fe5c068ae403d13cb09f03e5162895a736f",
+            "date": "1996-11-05T09:40:32+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Internat/Territory/TerritoryModule.git",
+      "refs": 47,
+      "bundle": {
+        "file": "riscosopen__Sources__Internat__Territory__TerritoryModule.bundle",
+        "bytes": 259841,
+        "sha256": "8cb5171265f8058f33e4d1e3202dec209f3514bab4d31045026a5c07f6451360"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "24e19b0ecea527441e5c72a8c945e6a1c6be99d9": {
+          "date": "1998-09-14T11:21:07+00:00",
+          "subject": "Japanese, UK and USA territories merged into one source tree.",
+          "named_by": [
+            "licenses/uk-resource-provenance/provenance.json"
+          ],
+          "pinned_files": 3,
+          "pinned_files_verified": 3,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 17,
+          "files_total": 25,
+          "licence_introduced": {
+            "commit": "3ffcf6850e4203cad99b429e81acee2c9476731e",
+            "date": "1998-09-14T11:05:20+00:00",
+            "subject": "created by srccommit."
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Internat/Territory/UK.git",
+      "refs": 48,
+      "bundle": {
+        "file": "riscosopen__Sources__Internat__Territory__UK.bundle",
+        "bytes": 33617,
+        "sha256": "65f879a0954e44329a945d627d95b3e481f913e6f9a5d6c29ca582cc099e5478"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "55aa82c8862f02d9db5bb4b2a9350dc8baf97192": {
+          "date": "1996-11-05T09:40:39+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/module-cohort.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 3,
+          "pinned_files_verified": 3,
+          "evidence": "per-file notices only",
+          "licence_files": [],
+          "files_with_notices": 15,
+          "files_total": 22,
+          "licence_introduced": null,
+          "licence_introduced_elsewhere": null
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Kernel.git",
+      "refs": 737,
+      "bundle": {
+        "file": "riscosopen__Sources__Kernel.bundle",
+        "bytes": 4343740,
+        "sha256": "0801f9a101f9e55b13b8eeb4ead2105959d64c5ad58c5adcdb14e4ba83a5cd22"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "3da129d209b2c78d19f6c28d9a8f15cd6f1c3bfc": {
+          "date": "1996-11-05T09:41:48+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/kernel-cohort.json",
+            "manifests/module-cohort.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 48,
+          "pinned_files_verified": 48,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 100,
+          "files_total": 168,
+          "licence_introduced": {
+            "commit": "53da419a39cfe088ca200b71658997fad3175020",
+            "date": "1996-11-05T09:40:48+00:00",
+            "subject": "Clean reimport of hdr.RISCOS (real commit date 2008-03-28 by bavison), without any of the 3rd party allocations."
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Lib/OSLib.git",
+      "refs": 8,
+      "bundle": {
+        "file": "riscosopen__Sources__Lib__OSLib.bundle",
+        "bytes": 925634,
+        "sha256": "f937c8f73789006cd37b240dc49892a38a5c7abd47adfa6391f47c0d104ca50b"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "3eeb69d103defa42dc77999d9fcecb4af89d05d6": {
+          "date": "2008-10-17T00:13:19+00:00",
+          "subject": "Initial import on vendor branch for public releases of OSLib library.",
+          "named_by": [
+            "patches/desktop-startup/README.md"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "Copying",
+            "Dist/Copying"
+          ],
+          "files_with_notices": 150,
+          "files_total": 335,
+          "licence_introduced": null,
+          "licence_introduced_elsewhere": null
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Lib/RISC_OSLib.git",
+      "refs": 225,
+      "bundle": {
+        "file": "riscosopen__Sources__Lib__RISC_OSLib.bundle",
+        "bytes": 1737401,
+        "sha256": "3c26cf74e199bf2c414f3b26f62705c4c279bf8cd7c1bf03d9f91e2006d914e8"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "5e08cc7c4aae4163c8c964e5c19ac033f7d5fb85": {
+          "date": "1996-11-05T09:25:44+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-c-inputs.json"
+          ],
+          "pinned_files": 246,
+          "pinned_files_verified": 246,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 243,
+          "files_total": 269,
+          "licence_introduced": {
+            "commit": "5e08cc7c4aae4163c8c964e5c19ac033f7d5fb85",
+            "date": "1996-11-05T09:25:44+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Networking/BBCEconet.git",
+      "refs": 34,
+      "bundle": {
+        "file": "riscosopen__Sources__Networking__BBCEconet.bundle",
+        "bytes": 20870,
+        "sha256": "8f82485ad03166e450b7d9c5ff4f66abeebfa7705d1c5d30848e4611d4ea5b91"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "5a1db236887c5c9da3f6176b49799b40c495f934": {
+          "date": "1996-11-05T09:28:33+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/network-inputs.json"
+          ],
+          "pinned_files": 5,
+          "pinned_files_verified": 5,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 7,
+          "files_total": 11,
+          "licence_introduced": {
+            "commit": "5a1db236887c5c9da3f6176b49799b40c495f934",
+            "date": "1996-11-05T09:28:33+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Networking/Econet.git",
+      "refs": 71,
+      "bundle": {
+        "file": "riscosopen__Sources__Networking__Econet.bundle",
+        "bytes": 195982,
+        "sha256": "4a88e043e534b4fcd38fab08ef1e8421f538e9ddbcd57b50903871ff1078267b"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "413ae41f105d8fa01f72ccb6c425cdc1ed0c4e0b": {
+          "date": "1996-11-05T09:28:48+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/desktop-startup-inputs.json",
+            "manifests/network-inputs.json"
+          ],
+          "pinned_files": 14,
+          "pinned_files_verified": 14,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 22,
+          "files_total": 52,
+          "licence_introduced": {
+            "commit": "413ae41f105d8fa01f72ccb6c425cdc1ed0c4e0b",
+            "date": "1996-11-05T09:28:48+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Networking/NetStatus.git",
+      "refs": 36,
+      "bundle": {
+        "file": "riscosopen__Sources__Networking__NetStatus.bundle",
+        "bytes": 22529,
+        "sha256": "21ec4ade459eb5b6c0d4ced87cc3d31ebac50065f91dc14ca235057cd3322d49"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "3e8e96c5cbfff5a5824e9a1f0d3498a501d4ce11": {
+          "date": "1996-11-05T09:28:56+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/network-inputs.json"
+          ],
+          "pinned_files": 4,
+          "pinned_files_verified": 4,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 6,
+          "files_total": 10,
+          "licence_introduced": {
+            "commit": "3e8e96c5cbfff5a5824e9a1f0d3498a501d4ce11",
+            "date": "1996-11-05T09:28:56+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Printing/Modules/MakePSFont.git",
+      "refs": 70,
+      "bundle": {
+        "file": "riscosopen__Sources__Printing__Modules__MakePSFont.bundle",
+        "bytes": 60293,
+        "sha256": "d69d26f30098d9181cf34e0af19933344fcdc49edaa4cc2424eafd21e2a03a3a"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "3a303276d3fc5ec6c8d7294a7f9ba63d8874250a": {
+          "date": "1996-11-05T09:48:22+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/printing-inputs.json"
+          ],
+          "pinned_files": 2,
+          "pinned_files_verified": 2,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 23,
+          "files_total": 31,
+          "licence_introduced": {
+            "commit": "3a303276d3fc5ec6c8d7294a7f9ba63d8874250a",
+            "date": "1996-11-05T09:48:22+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Printing/Modules/PDModules.git",
+      "refs": 92,
+      "bundle": {
+        "file": "riscosopen__Sources__Printing__Modules__PDModules.bundle",
+        "bytes": 424485,
+        "sha256": "f29ee4b137f15282674d949ac693efd6ae3024ceeb69bd2f0692c9834453b686"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "d5db212e15135c64e3d7fc215d4a31ab93a6585d": {
+          "date": "1996-11-05T09:48:43+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/printing-inputs.json"
+          ],
+          "pinned_files": 63,
+          "pinned_files_verified": 63,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 64,
+          "files_total": 69,
+          "licence_introduced": {
+            "commit": "d5db212e15135c64e3d7fc215d4a31ab93a6585d",
+            "date": "1996-11-05T09:48:43+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Printing/Modules/PDriver.git",
+      "refs": 79,
+      "bundle": {
+        "file": "riscosopen__Sources__Printing__Modules__PDriver.bundle",
+        "bytes": 62276,
+        "sha256": "97bb67f843c3e2cb07715abb8f7a2caf40b10c6862459a9e91bac31126faf362"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "de4185f8a1dcdb7ce57ef9e6a7fbad8a4c8a2d71": {
+          "date": "1996-11-05T09:48:49+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-cohort.json",
+            "manifests/printing-inputs.json"
+          ],
+          "pinned_files": 8,
+          "pinned_files_verified": 8,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 10,
+          "files_total": 17,
+          "licence_introduced": {
+            "commit": "de4185f8a1dcdb7ce57ef9e6a7fbad8a4c8a2d71",
+            "date": "1996-11-05T09:48:49+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Printing/Modules/PDumperSpt.git",
+      "refs": 65,
+      "bundle": {
+        "file": "riscosopen__Sources__Printing__Modules__PDumperSpt.bundle",
+        "bytes": 94970,
+        "sha256": "f8e215e43de843dea0ec43c8fed158483e386b987b78a762ee24e60aa9767eb1"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "0748768b18f559be1731fbc8a6be231bdbf5c4f3": {
+          "date": "1996-11-05T09:48:53+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/printing-inputs.json"
+          ],
+          "pinned_files": 11,
+          "pinned_files_verified": 11,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 12,
+          "files_total": 17,
+          "licence_introduced": {
+            "commit": "0748768b18f559be1731fbc8a6be231bdbf5c4f3",
+            "date": "1996-11-05T09:48:53+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Printing/PDumpers.git",
+      "refs": 89,
+      "bundle": {
+        "file": "riscosopen__Sources__Printing__PDumpers.bundle",
+        "bytes": 274352,
+        "sha256": "b759c96676afa45fcc6c49d3c99c74c47f0fa4110f66440354d1a2125f3b9218"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "45c309a19b63e8137ab401fd22c127658668af11": {
+          "date": "1996-11-05T09:49:32+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/printing-inputs.json"
+          ],
+          "pinned_files": 48,
+          "pinned_files_verified": 48,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 114,
+          "files_total": 119,
+          "licence_introduced": {
+            "commit": "45c309a19b63e8137ab401fd22c127658668af11",
+            "date": "1996-11-05T09:49:32+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Printing/PrintDefs.git",
+      "refs": 105,
+      "bundle": {
+        "file": "riscosopen__Sources__Printing__PrintDefs.bundle",
+        "bytes": 516452,
+        "sha256": "08155d0a7641a9a83be2628ee7022b4e5a5c3aede9a6403412a48665ec37c4fc"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "763f4cabce7972b2ee10f5a2d23574d620600553": {
+          "date": "2003-03-05T00:26:00+00:00",
+          "subject": "All of the PDFs for desktop machines went missing somewhere in time,this restores them all and also adds a USBMap,which is used to autodetect USB printers and map it to a PDF leaf name.",
+          "named_by": [
+            "manifests/printing-inputs.json"
+          ],
+          "pinned_files": 4,
+          "pinned_files_verified": 4,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 5,
+          "files_total": 310,
+          "licence_introduced": {
+            "commit": "d2b17b20b14cc83f622a11d1aba17a847f34c5dd",
+            "date": "1996-11-21T11:20:25+00:00",
+            "subject": "Import from SrcFiler"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Printing/PrinterManager.git",
+      "refs": 78,
+      "bundle": {
+        "file": "riscosopen__Sources__Printing__PrinterManager.bundle",
+        "bytes": 1579571,
+        "sha256": "dfd64e06eea137f508bd510a8adf8cdc820a871626e75653dcf37fb288957955"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "8b91b0070ad814d5fd35c078c3dfa0c8391bcda3": {
+          "date": "1996-11-05T09:48:14+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/printing-inputs.json"
+          ],
+          "pinned_files": 59,
+          "pinned_files_verified": 59,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 38,
+          "files_total": 143,
+          "licence_introduced": {
+            "commit": "8b91b0070ad814d5fd35c078c3dfa0c8391bcda3",
+            "date": "1996-11-05T09:48:14+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/BASIC.git",
+      "refs": 131,
+      "bundle": {
+        "file": "riscosopen__Sources__Programmer__BASIC.bundle",
+        "bytes": 825451,
+        "sha256": "ba80477698dc544c6aafd670570ae024a8d577c31eb8372c37396d42520e796c"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "9a232a360592d98d0333f223c3c5bd9b0f6e562a": {
+          "date": "1996-11-05T09:50:00+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-app-inputs.json"
+          ],
+          "pinned_files": 25,
+          "pinned_files_verified": 25,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 5,
+          "files_total": 27,
+          "licence_introduced": {
+            "commit": "9a232a360592d98d0333f223c3c5bd9b0f6e562a",
+            "date": "1996-11-05T09:50:00+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/Debugger.git",
+      "refs": 107,
+      "bundle": {
+        "file": "riscosopen__Sources__Programmer__Debugger.bundle",
+        "bytes": 366461,
+        "sha256": "cbd70537db2ebf9e19267cdce131c5d7538e2574780b97fba57f8c9402263482"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "973b1967d8ff1c48dcd138d1d27f1721217228b8": {
+          "date": "1996-11-05T09:50:06+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/debugger-inputs.json"
+          ],
+          "pinned_files": 10,
+          "pinned_files_verified": 10,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 7,
+          "files_total": 19,
+          "licence_introduced": {
+            "commit": "973b1967d8ff1c48dcd138d1d27f1721217228b8",
+            "date": "1996-11-05T09:50:06+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/HdrSrc.git",
+      "refs": 407,
+      "bundle": {
+        "file": "riscosopen__Sources__Programmer__HdrSrc.bundle",
+        "bytes": 707372,
+        "sha256": "e9152ee1aac9d7612d3c1a1eb5004e185c8e45ce5426c917182fe945123f4ac7"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "403c6dd8bce92d0629634cbf57f68f43b2f30d38": {
+          "date": "2008-03-21T16:59:40+00:00",
+          "subject": "Finally, a releasable HdrSrc!",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/module-cohort.json",
+            "manifests/network-inputs.json",
+            "manifests/printing-inputs.json",
+            "manifests/public-interface-files.json",
+            "manifests/public-message-inputs.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 14,
+          "pinned_files_verified": 14,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 99,
+          "files_total": 102,
+          "licence_introduced": {
+            "commit": "c9113ab79d9ca2ccc49a9b7518911132ca9ffa1b",
+            "date": "1996-11-05T09:21:31+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        },
+        "c9113ab79d9ca2ccc49a9b7518911132ca9ffa1b": {
+          "date": "1996-11-05T09:21:31+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/kernel-cohort.json",
+            "manifests/restoration-inputs.json"
+          ],
+          "pinned_files": 3,
+          "pinned_files_verified": 3,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 47,
+          "files_total": 49,
+          "licence_introduced": {
+            "commit": "c9113ab79d9ca2ccc49a9b7518911132ca9ffa1b",
+            "date": "1996-11-05T09:21:31+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/HostFS.git",
+      "refs": 61,
+      "bundle": {
+        "file": "riscosopen__Sources__Programmer__HostFS.bundle",
+        "bytes": 33835,
+        "sha256": "78e19df14a423623134ff2b066d5df1cab09ccc0ecc172784289b59b2d12d00d"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "68871b3b53395a2b31e6641141dae0983b5b3982": {
+          "date": "1996-11-05T09:50:16+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-cohort.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 11,
+          "files_total": 28,
+          "licence_introduced": {
+            "commit": "68871b3b53395a2b31e6641141dae0983b5b3982",
+            "date": "1996-11-05T09:50:16+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/Obey.git",
+      "refs": 66,
+      "bundle": {
+        "file": "riscosopen__Sources__Programmer__Obey.bundle",
+        "bytes": 65168,
+        "sha256": "3584591eb079b9d634e4b529976945e4e9a54b267377570bdeebbfbf5b1955b9"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "9fd2629acfcd9125960b704c42f1b259a45840ac": {
+          "date": "1996-11-05T09:50:24+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-startup-inputs.json"
+          ],
+          "pinned_files": 7,
+          "pinned_files_verified": 7,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 4,
+          "files_total": 11,
+          "licence_introduced": {
+            "commit": "9fd2629acfcd9125960b704c42f1b259a45840ac",
+            "date": "1996-11-05T09:50:24+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Programmer/Squash.git",
+      "refs": 61,
+      "bundle": {
+        "file": "riscosopen__Sources__Programmer__Squash.bundle",
+        "bytes": 69022,
+        "sha256": "648df1d3bc544e942ac65f351792fedb7574224f17bd984db993763868fa3685"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "a21ce91e3d0a1a8c04f3e0dd72683a6d7fa2ab76": {
+          "date": "1996-11-05T09:42:02+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-utility-inputs.json",
+            "manifests/module-cohort.json"
+          ],
+          "pinned_files": 26,
+          "pinned_files_verified": 26,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 25,
+          "files_total": 31,
+          "licence_introduced": {
+            "commit": "a21ce91e3d0a1a8c04f3e0dd72683a6d7fa2ab76",
+            "date": "1996-11-05T09:42:02+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/SystemRes/Configure.git",
+      "refs": 40,
+      "bundle": {
+        "file": "riscosopen__Sources__SystemRes__Configure.bundle",
+        "bytes": 281703,
+        "sha256": "9f59c5d39d2ca573b539a410c3d5c04a7eb8ec7dc6072cfb18d18e1c766976b5"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "2fb77e8dc4c0ebac6c32d62614168afb8dcff714": {
+          "date": "2022-09-21T20:38:26+00:00",
+          "subject": "[550] Reorder the backdrop thumbnail sprites",
+          "named_by": [
+            "manifests/configure-inputs.json"
+          ],
+          "pinned_files": 2,
+          "pinned_files_verified": 2,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 53,
+          "files_total": 77,
+          "licence_introduced": {
+            "commit": "d129c3c69fbf6911b5351cd7efc3281ee7651908",
+            "date": "1996-11-05T09:53:38+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Utilities/Patches/IRQUtils2.git",
+      "refs": 48,
+      "bundle": {
+        "file": "riscosopen__Sources__Utilities__Patches__IRQUtils2.bundle",
+        "bytes": 12157,
+        "sha256": "77b20ea73d4754184bdc02104e52f46de6d1c3b3a5207d054f5005e6bb44568f"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "1984643f955e1c99daee6afc355aa0f5195642d7": {
+          "date": "1996-11-05T09:40:40+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "docs/system-audit/reports/source-candidates.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 4,
+          "files_total": 8,
+          "licence_introduced": {
+            "commit": "1984643f955e1c99daee6afc355aa0f5195642d7",
+            "date": "1996-11-05T09:40:40+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/Colours.git",
+      "refs": 88,
+      "bundle": {
+        "file": "riscosopen__Sources__Video__Render__Colours.bundle",
+        "bytes": 305417,
+        "sha256": "0dd23b482942b2d7ff8e2a25f470e4b433203a07a1d73c04f414a63a104d8203"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "873e823dc654dcd2deb964c69651e43db6221c77": {
+          "date": "1996-11-05T09:42:24+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-cohort.json",
+            "manifests/kernel-cohort.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 47,
+          "files_total": 85,
+          "licence_introduced": {
+            "commit": "873e823dc654dcd2deb964c69651e43db6221c77",
+            "date": "1996-11-05T09:42:24+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/DrawMod.git",
+      "refs": 66,
+      "bundle": {
+        "file": "riscosopen__Sources__Video__Render__DrawMod.bundle",
+        "bytes": 97725,
+        "sha256": "e2738c27c3ff788ccc9544c429bddc72393495fe25aa0fc0539373c49b1b455b"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "733b687f97b89f37806086e1e4df358c7cf6a0a9": {
+          "date": "1996-11-05T09:42:29+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-cohort.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 11,
+          "files_total": 16,
+          "licence_introduced": {
+            "commit": "733b687f97b89f37806086e1e4df358c7cf6a0a9",
+            "date": "1996-11-05T09:42:29+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/Fonts/FontManager.git",
+      "refs": 110,
+      "bundle": {
+        "file": "riscosopen__Sources__Video__Render__Fonts__FontManager.bundle",
+        "bytes": 854143,
+        "sha256": "d92474ee4504441a1c60c7b28764d4039893609c0edc5fcd83f865bfd67bca8a"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "f883f98662b95d16a03129835883f79a935910fd": {
+          "date": "1996-11-05T09:43:54+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-assets.json",
+            "manifests/desktop-cohort.json",
+            "manifests/kernel-cohort.json"
+          ],
+          "pinned_files": 1,
+          "pinned_files_verified": 1,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 86,
+          "files_total": 175,
+          "licence_introduced": {
+            "commit": "f883f98662b95d16a03129835883f79a935910fd",
+            "date": "1996-11-05T09:43:54+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/Fonts/ROMFonts.git",
+      "refs": 112,
+      "bundle": {
+        "file": "riscosopen__Sources__Video__Render__Fonts__ROMFonts.bundle",
+        "bytes": 859258,
+        "sha256": "9810b3c2ac6eb9a484b22d0ca1f2bf5eea0ffdddb4c494024d5aad57aaf07064"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "2aa781763cc8ee15b140f88b9e1ccc3e00b082b5": {
+          "date": "1996-11-05T09:44:29+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-assets.json",
+            "manifests/desktop-cohort.json"
+          ],
+          "pinned_files": 29,
+          "pinned_files_verified": 29,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 4,
+          "files_total": 39,
+          "licence_introduced": {
+            "commit": "2aa781763cc8ee15b140f88b9e1ccc3e00b082b5",
+            "date": "1996-11-05T09:44:29+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/Hourglass.git",
+      "refs": 66,
+      "bundle": {
+        "file": "riscosopen__Sources__Video__Render__Hourglass.bundle",
+        "bytes": 50923,
+        "sha256": "f6a7e5734543e8655da2c9e14e1d63b4c65b49a5fad6d6eee6a3da6e6639c6d5"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "05fb084b53d85b555a0a87d9c61ec04079e90bf3": {
+          "date": "1996-11-05T09:44:32+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-cohort.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 9,
+          "files_total": 16,
+          "licence_introduced": {
+            "commit": "05fb084b53d85b555a0a87d9c61ec04079e90bf3",
+            "date": "1996-11-05T09:44:32+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/ScrBlank.git",
+      "refs": 66,
+      "bundle": {
+        "file": "riscosopen__Sources__Video__Render__ScrBlank.bundle",
+        "bytes": 57686,
+        "sha256": "363ae45b6f17d3fa662b93da4ecfec58c4e4070f21acd9c37a192e54baa57edb"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "4e46226be050754707e7ba8a2eacb5228d7ad00c": {
+          "date": "1998-04-23T12:00:53+00:00",
+          "subject": "Included ScreenBlanker_Control SWI Reason code 5 (Read Timeout2) for non-LCD builds.",
+          "named_by": [
+            "docs/standard-utilities/RESULTS.md"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 7,
+          "files_total": 16,
+          "licence_introduced": {
+            "commit": "9d17f822bccc749fa9d345301eb95573fb90c444",
+            "date": "1996-11-05T09:45:00+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        },
+        "9d17f822bccc749fa9d345301eb95573fb90c444": {
+          "date": "1996-11-05T09:45:00+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/standard-utility-inputs.json"
+          ],
+          "pinned_files": 7,
+          "pinned_files_verified": 7,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 6,
+          "files_total": 12,
+          "licence_introduced": {
+            "commit": "9d17f822bccc749fa9d345301eb95573fb90c444",
+            "date": "1996-11-05T09:45:00+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/SprExtend.git",
+      "refs": 157,
+      "bundle": {
+        "file": "riscosopen__Sources__Video__Render__SprExtend.bundle",
+        "bytes": 1554419,
+        "sha256": "fa2abc3c99ce606f12b86598982a56509e8bea538093123e6989c3c94cb1e582"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "0ca1c4b36a786fced03e53e63f1524cba73ed834": {
+          "date": "1996-11-05T09:45:28+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/desktop-startup-inputs.json"
+          ],
+          "pinned_files": 11,
+          "pinned_files_verified": 11,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 59,
+          "files_total": 91,
+          "licence_introduced": {
+            "commit": "0ca1c4b36a786fced03e53e63f1524cba73ed834",
+            "date": "1996-11-05T09:45:28+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/SpriteUtil.git",
+      "refs": 48,
+      "bundle": {
+        "file": "riscosopen__Sources__Video__Render__SpriteUtil.bundle",
+        "bytes": 21389,
+        "sha256": "2bf98af45e5d413b13fcc546516a11c193e76545e05f4c97c34c94f132ff586c"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "b74d38f3b2b69d1b6cda5377c4b102de1f5be10f": {
+          "date": "1996-11-05T09:45:35+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/desktop-action-inputs.json"
+          ],
+          "pinned_files": 11,
+          "pinned_files_verified": 11,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 5,
+          "files_total": 13,
+          "licence_introduced": {
+            "commit": "b74d38f3b2b69d1b6cda5377c4b102de1f5be10f",
+            "date": "1996-11-05T09:45:35+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Sources/Video/Render/Super.git",
+      "refs": 59,
+      "bundle": {
+        "file": "riscosopen__Sources__Video__Render__Super.bundle",
+        "bytes": 35473,
+        "sha256": "52298fceddf3c6b17186e6f32d6fbcefab22a4e5b7efa9f948f4052cf620a112"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "a929788bc868b1f0e4451b1a23fa7bdcf5f5234b": {
+          "date": "1996-11-05T09:45:37+00:00",
+          "subject": "Import from cleaned 360 CD",
+          "named_by": [
+            "manifests/components.json",
+            "manifests/desktop-cohort.json"
+          ],
+          "pinned_files": 0,
+          "pinned_files_verified": 0,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 7,
+          "files_total": 11,
+          "licence_introduced": {
+            "commit": "a929788bc868b1f0e4451b1a23fa7bdcf5f5234b",
+            "date": "1996-11-05T09:45:37+00:00",
+            "subject": "Import from cleaned 360 CD"
+          }
+        }
+      },
+      "fsck": "PASS"
+    },
+    {
+      "repository": "https://gitlab.riscosopen.org/RiscOS/Tools/Sources/tokenise.git",
+      "refs": 4,
+      "bundle": {
+        "file": "riscosopen__Tools__Sources__tokenise.bundle",
+        "bytes": 13470,
+        "sha256": "1429e119c524c0cc0c981132002c24394f9980946e190b37cbd5299e4c65f1e4"
+      },
+      "status": "PASS",
+      "failures": [],
+      "revisions": {
+        "d6ea854482663935562dc4c1bc2cde4bf3b570aa": {
+          "date": "2019-11-05T22:01:38+00:00",
+          "subject": "Rewrite makefile to use CApp",
+          "named_by": [
+            "third_party/README.md"
+          ],
+          "pinned_files": 4,
+          "pinned_files_verified": 4,
+          "evidence": "LICENSE file and per-file notices",
+          "licence_files": [
+            "LICENSE"
+          ],
+          "files_with_notices": 5,
+          "files_total": 9,
+          "licence_introduced": {
+            "commit": "dbb9cd9ac7fc921ea42c387aa1a560acc0aeb059",
+            "date": "2003-11-19T17:18:15+00:00",
+            "subject": "Initial import of sources for tokenise."
+          }
+        }
+      },
+      "fsck": "PASS"
+    }
+  ]
+}
