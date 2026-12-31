@@ -1,6 +1,6 @@
 # Status
 
-ArcLibre 0.10.0. The exact ROMs, disc and test reports of the current release
+ArcLibre 0.11.0. The exact ROMs, disc and test reports of the current release
 are recorded in [manifests/arclibre-desktop-release.json](../manifests/arclibre-desktop-release.json)
 and summarised in [the integration record](archimedes-desktop/reports/integration.json).
 
@@ -10,9 +10,9 @@ The 2 MB ROM holds the kernel and 73 modules, almost all built from the
 original Acorn sources. DOSFS, !Alarm and printing, which RISC OS 3.11 had in
 ROM, are on the extras disc, and the 4 MB ROM has them built in. !Calc,
 !Configure, the palette utility and ARM3Support are new ArcLibre
-replacements written to match the 3.11 originals, because their sources
-aren't public. [The gap matrix](system-audit/GAPS.md) compares the set with
-3.11's, module by module. 20 KB of the 2 MB ROM is free.
+replacements, because the originals' sources aren't public. The first three
+do the same jobs with windows of ArcLibre's own design. [The gap matrix](system-audit/GAPS.md) compares the set with
+3.11's, module by module. 18 KB of the 2 MB ROM is free.
 
 The extras disc also has !System and !Scrap, new ArcLibre applications set
 up as Acorn's: where applications find shared modules (and installers put
