@@ -446,19 +446,23 @@
   "user_evidence": [
     {
       "path": "docs/system-audit/reports/riscos311-rommodules-1.png",
-      "sha256": "7bc4bd792fff8c428e38073e5c9457d8e70de3c7e9bcd08d7e47b88bca5d665f"
+      "sha256": "7bc4bd792fff8c428e38073e5c9457d8e70de3c7e9bcd08d7e47b88bca5d665f",
+      "note": "Screenshot removed from the repository on 31 December 2026; the hash identifies it."
     },
     {
       "path": "docs/system-audit/reports/riscos311-rommodules-2.png",
-      "sha256": "dcfa1021830eab50c5eaa65714655ba09bcc7cd15259187ae9f67c53169b4515"
+      "sha256": "dcfa1021830eab50c5eaa65714655ba09bcc7cd15259187ae9f67c53169b4515",
+      "note": "Screenshot removed from the repository on 31 December 2026; the hash identifies it."
     },
     {
       "path": "docs/system-audit/reports/riscos311-rommodules-3.png",
-      "sha256": "c2db8d5fe4a19d52d53ad56744899cfa6beaf54e7729c9838c1e978f6cc3b39d"
+      "sha256": "c2db8d5fe4a19d52d53ad56744899cfa6beaf54e7729c9838c1e978f6cc3b39d",
+      "note": "Screenshot removed from the repository on 31 December 2026; the hash identifies it."
     },
     {
       "path": "docs/system-audit/reports/riscos311-rommodules-4.png",
-      "sha256": "d225089d11f2fe46a62661493ec441651bbf980bd2ef6b83e4d299b4b48a710c"
+      "sha256": "d225089d11f2fe46a62661493ec441651bbf980bd2ef6b83e4d299b4b48a710c",
+      "note": "Screenshot removed from the repository on 31 December 2026; the hash identifies it."
     }
   ]
 }

@@ -189,10 +189,11 @@ listed with the basis recorded for it.
 - **Measurement screenshots** (used for !Calc, !Configure and PaletteUtil):
   who took them, on what, and where they are now is **not established**. None
   is in the repository. All 23 committed PNG files were looked at: 16 are
-  ArcLibre captures, three are the ArcLibre icon, and the other four are below.
-- **Four real 3.11 screens are in the repository**:
+  ArcLibre captures, three are the ArcLibre icon, and the other four, since
+  removed, are below.
+- **Four real 3.11 screens were in the repository** until 31 December 2026:
   `docs/system-audit/reports/riscos311-rommodules-1.png` to `-4.png`, supplied
   by the project owner as evidence of 3.11's module list. They show a
   `*ROMModules` listing, and the first also shows the 3.11 icon bar with its
-  icons. They are in the 0.10.0 source and evidence archives, but in no ROM or
-  disc. The list itself is in `manifests/riscos311-module-baseline.json`.
+  icons. They remain in the Git history and in the 0.10.0 source and evidence
+  archives, but were in no ROM or disc. The list itself is in `manifests/riscos311-module-baseline.json`.

@@ -14,11 +14,9 @@ than source filenames or the existence of headers.
 
 ## Reference and method
 
-The user supplied four `*ROMModules` screenshots on 26 October 2026:
-[1](reports/riscos311-rommodules-1.png),
-[2](reports/riscos311-rommodules-2.png),
-[3](reports/riscos311-rommodules-3.png),
-[4](reports/riscos311-rommodules-4.png).
+The user supplied four `*ROMModules` screenshots on 26 October 2026. They
+showed Acorn's 3.11 desktop, so they were removed from this repository on
+31 December 2026; the baseline manifest keeps their names and SHA-256 hashes.
 Together they cover all 88 system-ROM entries. Every title and version matches
 the earlier [published observed 3.11 listing](https://www.chiark.greenend.org.uk/~theom/riscos/mods/311.html).
 That web listing was initially obtained through its search-index copy after
