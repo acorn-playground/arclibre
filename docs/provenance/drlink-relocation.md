@@ -2,7 +2,9 @@
 
 Drlink, the linker in GCCSDK 3.4.6, is a GPL host tool. For some output
 formats it adds code of its own to the file it writes. This records whether
-any of that code is in a released ArcLibre image. **None is.**
+any of that code is in a released ArcLibre ROM or disc image. **None is.** The
+evidence archive published with each release is different: it holds test
+programs with Drlink's program header. See "The evidence archive" below.
 
 Checked on 31 December 2026 against ArcLibre 0.10.0 and 0.9.1.
 
@@ -47,7 +49,7 @@ The printing and Alarm discs hold no Drlink-linked file: their modules are
 assembler, and their programs are BASIC.
 
 Test programs built by `tests/build_*_app.py` use `-aif`, whose header does
-contain Drlink code. They are built during testing and are not in any image.
+contain Drlink code. They are in no ROM or release disc.
 
 ## How it was checked
 
@@ -63,6 +65,25 @@ contain Drlink code. They are built during testing and are not in any image.
    was `MOV R0,#0` to `MOV R3,#0`, four instructions that clear four
    registers, at eight places in each ROM. No match is longer than those
    four words. The one-word array is too short to search for; point 1 covers it.
+
+## The evidence archive
+
+Each release also has an evidence archive (`arclibre-VERSION-evidence.tar.gz`),
+which keeps the test programs and test discs. Every file in the 0.10.0 archive
+that isn't a log, report, picture or nested archive (1,757 files) was searched
+for any six distinctive consecutive words of the arrays in `stdcode.c`:
+
+- **Drlink's AIF header is in it**: in the `client.aif` of the `ram-app`,
+  `squash-app`, `stream-app`, `task-service-app` and `utility-app` tests, and in
+  the `application.adf` test disc beside each. This is `aifcode`, the header and
+  a short routine that clears memory.
+- **Drlink's relocation routines are not in it**: neither `modcode` nor
+  `relocode` matched.
+
+`aifcode` is in the same GPL file, and no output exception was found, so the
+question of its terms does arise for those five test programs. Whether they
+should stay in published evidence archives is a decision for the maintainer.
+The 0.9.1 archive is built the same way.
 
 ## The disc DOSFS
 
