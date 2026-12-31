@@ -139,7 +139,7 @@ traces and independent final-ROM byte audits accompany each trial. Existing
 desktop, filing, sound, Edit, Draw/Paint and private game gates remain required.
 Final exact-ROM evidence is recorded in `reports/` after those gates complete.
 
-Current integrated ROM SHA-256: `e905575c4e064b9153138076ab05681067f760a2efbedbcc0c126662259ccce1`.
+ROM SHA-256 when this was written (for the present one, see [STATUS](../STATUS.md)): `e905575c4e064b9153138076ab05681067f760a2efbedbcc0c126662259ccce1`.
 The image has 73 joined modules (74 identities including the kernel's
 UtilityModule) and uses **2,076,436 of 2,097,152 bytes**, leaving
 **20,716 bytes (20.2 KiB)** free. PaletteUtil 0.10 is 4,916 bytes, with independently

@@ -1,55 +1,55 @@
 {
   "status": "PASS",
-  "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+  "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
   "checks": [
     {
       "report": "build/arclibre/acceptance.json",
       "status": "PASS",
-      "sha256": "02e5705d7ed43d4f4b89148bbd4ed2cea67edf5280c9f4316caba7a589ee1df6",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "1408d700429e70a190bd69057d328232b9939c5bbab1fdc32a7c56ca9ef5501a",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3,
       "application_cold_boots": 3
     },
     {
       "report": "build/sprite-commands/acceptance.json",
       "status": "PASS",
-      "sha256": "bb340dd1aa78373585359c614c58d6e52d1ea24e8785ac918b251d59c707abfb",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "950c13c367eada63352e83e8d1d5618fe34efa794eb12c5ee4d3f98021a28abc",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/palette/acceptance.json",
       "status": "PASS",
-      "sha256": "db14ca55c265e07b2d0327aad845f8248d69ca5f1606a0dd8e24050c4c2886c3",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "dc341fc337815ee678a7350292ddece03f1d98db9954c3c926ad5cd8f56aab2e",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/sound/acceptance.json",
       "status": "PASS",
-      "sha256": "b93674ad25189b85751c160f24081afd80b75d301f6d7fd92a53028454c76456",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "fd35d28208110727ff2ea0cedb645485888c8409f907320d2900bec2147cd98c",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/desktop-actions/acceptance.json",
       "status": "PASS",
-      "sha256": "677c2d97aae8f0063b4606e03d971b0e6dce4ce83425b0ae9878a26ab677a284",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "45bbcefa2f998a8f8ed746084023158f84cdc36b93a3a263e37ddd31c61304bc",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/desktop-c-runtime/acceptance.json",
       "status": "PASS",
-      "sha256": "8d2a3347024515868873cbe82e4d27220d06b0d22644c2ee670346ec807e7bfc",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "40a1c288498fc6e7a9d7323e2581989fbc9a74e544f94064d0e5cd75c260f875",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/desktop-apps/acceptance/acceptance.json",
       "status": "PASS",
-      "sha256": "81422ba392e85142cd78cc61bf72df9b0f00e05aef3b8a6e9633f4c908d7005d",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "3f548aebd4cc630e5be60c323fe6dda5351769dff37b409a13fa7a5c1e75388b",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3,
       "independent_cold_boots": 6,
       "trials": 3
@@ -57,8 +57,8 @@
     {
       "report": "build/graphics-apps/acceptance/acceptance.json",
       "status": "PASS",
-      "sha256": "549f52fdabdbf45c35f6e0d81485e80636885b58544c0e1f4ab44dfec0cc8c0c",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "45810f1da06d014af8b02ce7ee5fdae3649e5eca9f0ba5503b2b32806ad06b47",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3,
       "independent_cold_boots": 12,
       "trials_per_app": 3
@@ -66,8 +66,8 @@
     {
       "report": "build/app-workflows/acceptance.json",
       "status": "PASS",
-      "sha256": "015aa0a450f7f227821a0801796b2c8846fdcaa7486c4d76fc38ec6025bfd6c4",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "4c3b73fe7868ac8fd0464c56a4cbb2fc9401ff7780780945e43b68f7b56f1aa0",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3,
       "independent_cold_boots": 18,
       "trials_per_app": 3
@@ -75,161 +75,161 @@
     {
       "report": "build/task-service-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "da5097a263cc721746d83349ba37c1c140ff8dbced273c83d908b1eb6a5b5de3",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "d250d29380a4c2ec15cc9f1761d2596545dd053c6e7be54ff93e16cf2ee163b3",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3,
       "cold_machines": 6
     },
     {
       "report": "build/menu-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "900e797cfcc025c31b70603a57741a7a7ef62ee35d535078b7d9f207ff4631fe",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "2897dbe3082529054c7faa6f6ffdffd432e5fb09778ac41243b6f5d4e27f6ce9",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/menu-tests/negative-control.json",
       "status": "PASS",
-      "sha256": "f88a08d6c515fc2e2b8f549d541eb4bfc67c027ea693e6d571c64da70db85f90",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711"
+      "sha256": "59f3177aa05620aca652d7207e5bfd6a4bf95823600b7e40e6a1ef2e647f21ee",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5"
     },
     {
       "report": "build/stream-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "00a13db17ddc1ae629a6dafa651b9174a25aa89ef6b7200cd88895a20ab781d4",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "facf4d144b9f330e91acc1bfd08da1a3851d87a19e33c46d1fd5937d5db206fa",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/ram-filing-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "013e0107f4a6b40ee6f5755d498e72171912e2ef6f05ef380a13ac6810a02a1e",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "2784fd163355109f38bbbc9e65de1f41b0fe4fe536407d0710f5258bb384b03c",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/utility-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "409bbd9fbf19c77a5391144fc631c83686cca9c7ab5573ac44fdc1e917fd953c",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "d93e58aca1f8d65259d5bc8d7a47b4465e7b3bd6b8600d4ca91a2adb8226c87a",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/dosfs-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "e85e9e48975aa2745d1a17703d003c2c0155bb60e020402a37232ad7731f060f",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "de50a61665b5d4754bcb7272490ad51f9693876515d4e847902b5986f39c69ab",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/format-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "cdfb66f6a85aec83c21beb52847a7eb1fb10abaf838632ee8b73d72647bdbe4c",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "c69cb8f35ebc95bdb6fba37c64fc81da6f7f8a3bd742f8c9a2a36df2362ee177",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/dosfs-format-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "27c6364e78357d5bff82095aed6b5f4360e8a240ff446a82207db57d9a787ca3",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "8e1ab9bf4b078c9189e88944fbc4a18056b02b0a259f5943e7f9e7c58a7811ed",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/new-io-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "bd5b637e15e634c7bd5cff318da86cdd777e8e457fb1e5fbef4328c0b7ee0ee8",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "be8b9dac892478ceea0ec7ca5724ce4f2a556cc9498aa3c90d7c85f3192ec92b",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/arm3-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "73e130178d948d00c8962a76be3a2b3d52dadea8acfa0e678407b9f667962cfa",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "2323dd64f206274607c170ffefba1ccc5c670b0bf27f3efb03b2b5379411fe8e",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/network-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "dd13b2a49338aab105013483b0ff21c3abf1698287148a660c8a6478d9aa553b",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "fc7a5fdc6ef69c2ee791d9d1fac4bb5cb3a5827141cbc551d90942e49ac50da8",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/netfs-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "0daed2b9478b800925eb86fa09b6bb6969be007a57eb67ab7b903ab0ef339e87",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "e1f20f9968f0b36a0b14aae42a2d910771b6996dee42d8edbfbc0e4163c01107",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/hardware-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "06d0579a478de520a239e9f802d3f1d2aa5eefe1195104ace03bf664971b4b3d",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "9d027527cb72d10d757c588bb3e6ef446465ccb99786366d517150647ce7c740",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/printing-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "feab175c4ba4abfdcf10b50e5b6e2ae6b76544c4c2e42c3870adf478d96caa59",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "c3db4fe34d898a574b378159f7223edd3a2093f141f8f93022f4cd577772374b",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/extras-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "01e1349dbd8529ace64792c35b5353b7c004bb229b004bc8d2ca798f751d98dc",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "02b0af6c0ec70f138f2b2f9ca88dcb168d314bec51e8448d68e8c28631c18778",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/debugger-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "b2cd5f55bfe917f46cfebfbb7799096b942dd36d31efdd7fc5fc6256232c355d",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "c1f58027beb5e8fef9b463e394d622eeabf8ada07e7a1c63e6c33e8a99ed91de",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/clock-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "a4d37d1ecb27a2085e6d3f5e8e8c58261d69012e400c8e7e0fc217a22b39067d",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "8a9987af70b5c03a1eb28fbed23b2e974e6a729e175404e87b67e3d7285255b7",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/squash-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "dec1008f339d6aec5f6fa1f691be18ac392193abceb032b7e48afdb9a122616d",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "1c1f118f38435af22ceb1b30591ed5ee4d00295d6b24a8e3237769dbe45e5d66",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots": 3
     },
     {
       "report": "build/basic-utility-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "9672f2246acd3d4994ef2ef51f4d8e56478e0655d54ba9299320585609966cfa",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+      "sha256": "755a3b376009873118d7c2e5edcfa17907491b33956f631568fef48249dc7841",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
       "cold_boots_per_application": 3
     },
     {
       "report": "build/stream-tests/sleep-negative.json",
       "status": "PASS",
-      "sha256": "789a38b3a8716874ad7a8df5ae2386e3c46dc3e9d61dfb5af772fad0f9df4d1f",
-      "rom_sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711"
+      "sha256": "4cdfbe54c2345563f17dd9b1bc031c233ca7672c326a6ebf373efd11d197afbd",
+      "rom_sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5"
     },
     {
       "report": "build/rom-4m-tests/acceptance.json",
       "status": "PASS",
-      "sha256": "86cb6f24cc1cacdc31abc84277bf96c0f7517f535d724985497b9b0d15dce3a5",
-      "rom_sha256": "c359020f9218f4955935e3a2c3572e7aea1085e78dbb0c1b0c812f7d1caa7b2a",
+      "sha256": "61909a0bae0b993ab66d39ebf407b277ed48ff51f7a8cb4fb71f9e1089a6a249",
+      "rom_sha256": "030ec613623cbca313afbc5dc1c0b545e7f6552975f104dae0b0811a8148b9f3",
       "cold_boots": 3
     }
   ],
-  "build_reproducibility_sha256": "28bc2814c93938563e438bde3edc17012b97e12644ae25b6eec8de206dfcb9f1",
-  "kernel_sha256": "680ed499a3b39fe1c47354246a59c117c9e6c3871165ba2921e518b07cc02e0e",
+  "build_reproducibility_sha256": "5306fe27051078f73bc3ad1d1c354e9e06e7c1c2a08c811b014b1143eb6b1d2b",
+  "kernel_sha256": "5a30b5ca25cb06c486e3650861063a209885bae7e9c7e435cc89504cc1f76a6b",
   "emulator_unchanged": true,
-  "used_bytes": 2076916,
-  "free_bytes": 20236,
+  "used_bytes": 2078736,
+  "free_bytes": 18416,
   "compatibility_scope": "Bounded desktop/application gates; not complete RISC OS 3.11 compatibility"
 }

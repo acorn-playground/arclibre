@@ -25,11 +25,11 @@ applies wherever a component is shipped.
 
 <!-- component table: tools/component_table.py -->
 
-ArcLibre 0.10.0. Components in each image: 2 MB ROM 74, 4 MB ROM 82, Extras floppy 13, Edit demo hard disc 2, Draw demo hard disc 2, Paint demo hard disc 2.
+ArcLibre 0.11.0. Components in each image: 2 MB ROM 74, 4 MB ROM 82, Extras floppy 13, Edit demo hard disc 2, Draw demo hard disc 2, Paint demo hard disc 2.
 
 | Component | Version | Shipped in | Origin | Licence | Evidence |
 |---|---|---|---|---|---|
-| Kernel | 3.60 source; reports 3.11 (7 Dec 2026) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
+| Kernel | 3.60 source; reports 3.11 (31 Dec 2026) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
 | ADFS | 3.13 (24 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [restoration-inputs](manifests/restoration-inputs.json) |
 | ADFSFiler | 0.83 (09 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-startup-inputs](manifests/desktop-startup-inputs.json) |
 | !Alarm (application files) | 2.70 (13-Feb-95) | Extras floppy | Recovered Acorn source | Apache-2.0 | [desktop-utility-inputs](manifests/desktop-utility-inputs.json) |
@@ -39,10 +39,10 @@ ArcLibre 0.10.0. Components in each image: 2 MB ROM 74, 4 MB ROM 82, Extras flop
 | BASICTrans | 2.00 (13 May 1993) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-app-inputs](manifests/desktop-app-inputs.json) |
 | BBCEconet | 0.16 (28 Jun 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [network-inputs](manifests/network-inputs.json) |
 | BufferManager | 0.24 (31 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-startup-inputs](manifests/desktop-startup-inputs.json) |
-| !Calc | 1.00 (ArcLibre, 27 Oct 2026) | 2 MB ROM, 4 MB ROM | New ArcLibre code | Apache-2.0 | [calc-inputs](manifests/calc-inputs.json), [independent-components](docs/provenance/independent-components.md) |
+| !Calc | 2.00 (ArcLibre, 31 Dec 2026) | 2 MB ROM, 4 MB ROM | New ArcLibre code | Apache-2.0 | [calc-inputs](manifests/calc-inputs.json), [independent-components](docs/provenance/independent-components.md) |
 | !Chars | 1.18 (15 Sep 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-utility-inputs](manifests/desktop-utility-inputs.json) |
 | ColourTrans | 1.64 (10 Mar 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-inputs](manifests/desktop-inputs.json), [desktop-cohort](manifests/desktop-cohort.json), [assessment](licenses/desktop/ASSESSMENT.md) |
-| !Configure | 1.00 (ArcLibre, 27 Oct 2026) | 2 MB ROM, 4 MB ROM | New ArcLibre code; nine icons are recovered Acorn artwork | Apache-2.0 | [configure-inputs](manifests/configure-inputs.json), [independent-components](docs/provenance/independent-components.md) |
+| !Configure | 2.00 (ArcLibre, 31 Dec 2026) | 2 MB ROM, 4 MB ROM | New ArcLibre code; nine icons are recovered Acorn artwork | Apache-2.0 | [configure-inputs](manifests/configure-inputs.json), [independent-components](docs/provenance/independent-components.md) |
 | Debugger | 1.45 (28 Oct 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [debugger-inputs](manifests/debugger-inputs.json) |
 | Demonstration documents | – | Edit demo hard disc, Draw demo hard disc, Paint demo hard disc | New ArcLibre text or test documents | Apache-2.0 | [contents](manifests/shipped-components.json) |
 | Desktop | 2.50 (07 Feb 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-startup-inputs](manifests/desktop-startup-inputs.json) |
@@ -77,7 +77,7 @@ ArcLibre 0.10.0. Components in each image: 2 MB ROM 74, 4 MB ROM 82, Extras flop
 | NetStatus | 2.06 (01 May 1991) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [network-inputs](manifests/network-inputs.json) |
 | Obey | 0.33 (17 Nov 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [desktop-startup-inputs](manifests/desktop-startup-inputs.json) |
 | !Paint | 1.94 (17 Feb 1995) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [graphics-app-inputs](manifests/graphics-app-inputs.json) |
-| PaletteUtil | 0.10 (ArcLibre, 27 Oct 2026) | 2 MB ROM, 4 MB ROM | New ArcLibre code | Apache-2.0 | [components](manifests/components.json), [independent-components](docs/provenance/independent-components.md) |
+| PaletteUtil | 1.00 (ArcLibre, 31 Dec 2026) | 2 MB ROM, 4 MB ROM | New ArcLibre code | Apache-2.0 | [components](manifests/components.json), [independent-components](docs/provenance/independent-components.md) |
 | ParallelDeviceDriver | 0.43 (13 Aug 1994) | 2 MB ROM, 4 MB ROM | Recovered Acorn source | Apache-2.0 | [hardware-inputs](manifests/hardware-inputs.json) |
 | PDriver | 3.25 (20 Feb 1995) | 4 MB ROM, Extras floppy | Recovered Acorn source | Apache-2.0 | [printing-inputs](manifests/printing-inputs.json) |
 | PDriverDP | 4.35 (13 Apr 1995) | 4 MB ROM, Extras floppy | Recovered Acorn source | Apache-2.0 | [printing-inputs](manifests/printing-inputs.json) |

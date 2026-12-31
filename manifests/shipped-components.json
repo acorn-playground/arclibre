@@ -1,19 +1,19 @@
 {
  "note": "Generated from the release images by tools/component_table.py.",
- "version": "0.10.0",
+ "version": "0.11.0",
  "images": [
   {
    "name": "2 MB ROM",
-   "sha256": "2f1919688bb80a738745e6fd0c8d10ece6f91948502810c73b4cc40c8d12a711",
+   "sha256": "ccd0832d38a925c9076d320e7423917656fdeadfd4fc74ccfaca57a5463bcba5",
    "bytes": 2097152,
    "components": [
     {
      "title": "Kernel",
      "source": "Kernel",
-     "version": "3.11 (7 Dec 2026)",
+     "version": "3.11 (31 Dec 2026)",
      "kind": "module",
      "bytes": 145132,
-     "sha256": "ed5c09ce72b4c8b1d5959f620ac0809609578981b2a2f9fec9c172a618da7d21"
+     "sha256": "883f55b353d8fd68bf1eb23cb99ccdb86f0a487ffc103e1f1027859fea5520a7"
     },
     {
      "title": "FileSwitch",
@@ -44,8 +44,8 @@
      "source": "Messages",
      "version": "0.79 (01 Feb 1995)",
      "kind": "module",
-     "bytes": 403700,
-     "sha256": "d482b59944989bafaf4d5009413b52fa91f74f6f563aff4dde9e48af30834511"
+     "bytes": 403716,
+     "sha256": "ec67aed127ff00ca9fe2c94eea8ebdaa0fba7abf24c00ac56ef38afae44edc14"
     },
     {
      "title": "TerritoryManager",
@@ -258,18 +258,18 @@
     {
      "title": "!Calc",
      "source": "ArcCalc",
-     "version": "1.00 (ArcLibre, 27 Oct 2026)",
+     "version": "2.00 (ArcLibre, 31 Dec 2026)",
      "kind": "module",
-     "bytes": 4952,
-     "sha256": "2a0a18be1987e299a770627a0a07715da858f740fa265bbb5915d498a98c55cd"
+     "bytes": 5632,
+     "sha256": "b37eb2064635ef30dd39b593a6ae421698937a0a61a4123a4f8a56d9c75860be"
     },
     {
      "title": "!Configure",
      "source": "ArcConfigure",
-     "version": "1.00 (ArcLibre, 27 Oct 2026)",
+     "version": "2.00 (ArcLibre, 31 Dec 2026)",
      "kind": "module",
-     "bytes": 24932,
-     "sha256": "8c77fc9d8e5ae5cfe4e51ac870576eb49c9f4fc853b8a09d9fec98862704982d"
+     "bytes": 24320,
+     "sha256": "d492774df3149b07e656af52c895ac68d970ba9f27ae50446e9197abd639f513"
     },
     {
      "title": "SoundDMA",
@@ -362,10 +362,10 @@
     {
      "title": "PaletteUtil",
      "source": "ArcPalette",
-     "version": "0.10 (ArcLibre, 27 Oct 2026)",
+     "version": "1.00 (ArcLibre, 31 Dec 2026)",
      "kind": "module",
-     "bytes": 4916,
-     "sha256": "77a242362e79391f41fd8690ec195f92b6951500994f4fcbe411fc3f86307b1b"
+     "bytes": 6632,
+     "sha256": "390f70cc2066ca1e053ea6d8af5c753d62107cf7be451aca9aca1e969ddee8f3"
     },
     {
      "title": "FilterManager",
@@ -548,8 +548,8 @@
      "source": "ARM3Support",
      "version": "1.00 (27 Oct 2026)",
      "kind": "module",
-     "bytes": 1156,
-     "sha256": "c56befa133643e5f8534057569c68a60fdef59980be385a8a3c9844b9a27cbbc"
+     "bytes": 1176,
+     "sha256": "159f84f4b2fc1f2204ca975d153a102af13ba3e7dd6224343e48ad9e06c643ce"
     },
     {
      "title": "SharedCLibrary",
@@ -557,7 +557,7 @@
      "version": "4.79 (01 Mar 1995)",
      "kind": "module",
      "bytes": 185056,
-     "sha256": "b30a8ee8b46808873e6f0805b479408f142709b20f172b0b349c9ab62427dac5"
+     "sha256": "bf264ccac3fa2fabdcf5f58af3bcd18d5d7e0bbe2ddd9da603c58f9d53268187"
     },
     {
      "title": "Filer_Action",
@@ -565,7 +565,7 @@
      "version": "0.39 (31 Oct 1994)",
      "kind": "module",
      "bytes": 32256,
-     "sha256": "0487d132f1e9fb907a11a4532b0be15babe55e1f160fe797433caa5d0440e7bb"
+     "sha256": "a71e518d4d7ace7fb819a6a6211724a52327370d66e7ead9b8a7539250863b2a"
     },
     {
      "title": "!Edit",
@@ -573,7 +573,7 @@
      "version": "1.54 (23 Feb 1995)",
      "kind": "module",
      "bytes": 17588,
-     "sha256": "d45d4bb59360fd6c8ec5e2265cb4f0536b3746ef4089aec57c17ceedc0717ed8"
+     "sha256": "8ea63eaf7433b1a1b2e40784df4d3b33371f680282f19994636a66a9af8cc52e"
     },
     {
      "title": "!Draw",
@@ -581,7 +581,7 @@
      "version": "1.09 (07 Mar 1995)",
      "kind": "module",
      "bytes": 180576,
-     "sha256": "e3472f4c93e1f028881bcb71529c89e00b3381047691a42e5d94439f0b012d2d"
+     "sha256": "5a06551f3fc8f0da793a3d2e538ca091280f47d10e691f21c024f896b2331515"
     },
     {
      "title": "!Paint",
@@ -589,7 +589,7 @@
      "version": "1.94 (17 Feb 1995)",
      "kind": "module",
      "bytes": 98456,
-     "sha256": "92b4a467c7f068946e828b104e5b6b3962273c91d8879a0a469eee31860f89f2"
+     "sha256": "6f6046adf3977af7fabe519e3cad6b3d9791fcd028909a57e935ad0c22d406d3"
     },
     {
      "title": "Squash",
@@ -597,22 +597,22 @@
      "version": "0.24 (31 Oct 1994)",
      "kind": "module",
      "bytes": 7204,
-     "sha256": "f92d4cc34de96f0cec2bee896dbe4467b5d67c5315ecd0a9d847c1759a91fe22"
+     "sha256": "e8259876037e0d3f252781bb2b74f25d56bd6a0884ae596bc8e0ea62a13c647a"
     }
    ]
   },
   {
    "name": "4 MB ROM",
-   "sha256": "c359020f9218f4955935e3a2c3572e7aea1085e78dbb0c1b0c812f7d1caa7b2a",
+   "sha256": "030ec613623cbca313afbc5dc1c0b545e7f6552975f104dae0b0811a8148b9f3",
    "bytes": 4194304,
    "components": [
     {
      "title": "Kernel",
      "source": "Kernel",
-     "version": "3.11 (7 Dec 2026)",
+     "version": "3.11 (31 Dec 2026)",
      "kind": "module",
      "bytes": 145132,
-     "sha256": "ed5c09ce72b4c8b1d5959f620ac0809609578981b2a2f9fec9c172a618da7d21"
+     "sha256": "883f55b353d8fd68bf1eb23cb99ccdb86f0a487ffc103e1f1027859fea5520a7"
     },
     {
      "title": "FileSwitch",
@@ -643,8 +643,8 @@
      "source": "Messages",
      "version": "0.79 (01 Feb 1995)",
      "kind": "module",
-     "bytes": 850080,
-     "sha256": "d829fc13902d8024e90bd2e40af0f89a8c4700f0d9a8ce0a5e54bcdeb9d67275"
+     "bytes": 850096,
+     "sha256": "b3e7818adf9a5f789acccbd1b78696ff2927c34958deda70a0a22d874f50c4f3"
     },
     {
      "title": "TerritoryManager",
@@ -865,18 +865,18 @@
     {
      "title": "!Calc",
      "source": "ArcCalc",
-     "version": "1.00 (ArcLibre, 27 Oct 2026)",
+     "version": "2.00 (ArcLibre, 31 Dec 2026)",
      "kind": "module",
-     "bytes": 4952,
-     "sha256": "2a0a18be1987e299a770627a0a07715da858f740fa265bbb5915d498a98c55cd"
+     "bytes": 5632,
+     "sha256": "b37eb2064635ef30dd39b593a6ae421698937a0a61a4123a4f8a56d9c75860be"
     },
     {
      "title": "!Configure",
      "source": "ArcConfigure",
-     "version": "1.00 (ArcLibre, 27 Oct 2026)",
+     "version": "2.00 (ArcLibre, 31 Dec 2026)",
      "kind": "module",
-     "bytes": 24932,
-     "sha256": "8c77fc9d8e5ae5cfe4e51ac870576eb49c9f4fc853b8a09d9fec98862704982d"
+     "bytes": 24320,
+     "sha256": "d492774df3149b07e656af52c895ac68d970ba9f27ae50446e9197abd639f513"
     },
     {
      "title": "SoundDMA",
@@ -969,10 +969,10 @@
     {
      "title": "PaletteUtil",
      "source": "ArcPalette",
-     "version": "0.10 (ArcLibre, 27 Oct 2026)",
+     "version": "1.00 (ArcLibre, 31 Dec 2026)",
      "kind": "module",
-     "bytes": 4916,
-     "sha256": "77a242362e79391f41fd8690ec195f92b6951500994f4fcbe411fc3f86307b1b"
+     "bytes": 6632,
+     "sha256": "390f70cc2066ca1e053ea6d8af5c753d62107cf7be451aca9aca1e969ddee8f3"
     },
     {
      "title": "FilterManager",
@@ -1203,8 +1203,8 @@
      "source": "ARM3Support",
      "version": "1.00 (27 Oct 2026)",
      "kind": "module",
-     "bytes": 1156,
-     "sha256": "c56befa133643e5f8534057569c68a60fdef59980be385a8a3c9844b9a27cbbc"
+     "bytes": 1176,
+     "sha256": "159f84f4b2fc1f2204ca975d153a102af13ba3e7dd6224343e48ad9e06c643ce"
     },
     {
      "title": "SharedCLibrary",
@@ -1212,7 +1212,7 @@
      "version": "4.79 (01 Mar 1995)",
      "kind": "module",
      "bytes": 185056,
-     "sha256": "ffcaae07333a37fda5e7f542346127f9c67a775038e9d489d67cdf535ccc597c"
+     "sha256": "16981b180bfbf0b7775029331a92f71be013c42dd8cf66fec03694bba0d2d37a"
     },
     {
      "title": "Filer_Action",
@@ -1220,7 +1220,7 @@
      "version": "0.39 (31 Oct 1994)",
      "kind": "module",
      "bytes": 32256,
-     "sha256": "f6c6e486e542eb3e2a87a75dc86ff0be28583cd2fdc1964d639fd29f7efd5026"
+     "sha256": "ebd5c3f0f99d1b9c53227805551f1dc4e4c3e06b539742f1ab130ef5fad9e7a1"
     },
     {
      "title": "!Edit",
@@ -1228,7 +1228,7 @@
      "version": "1.54 (23 Feb 1995)",
      "kind": "module",
      "bytes": 17588,
-     "sha256": "653fc3c60b5ec9c140ed1180c8be14a8ae66b217c30496410e04df1b4d093006"
+     "sha256": "05b2bb3b9e248dc6967f99ea73b6e65ccfd267abec392b89fcee9adb1f9b2dae"
     },
     {
      "title": "!Draw",
@@ -1236,7 +1236,7 @@
      "version": "1.09 (07 Mar 1995)",
      "kind": "module",
      "bytes": 180576,
-     "sha256": "2516a4b1049705c10a7a7b437b02905efdf46689bdb578a4171cdf1d8c72f483"
+     "sha256": "6b3ba8537ab91eacbe76ddd3c3d8ddc99987874135dfb71d469091d2e62f50a4"
     },
     {
      "title": "!Paint",
@@ -1244,7 +1244,7 @@
      "version": "1.94 (17 Feb 1995)",
      "kind": "module",
      "bytes": 98456,
-     "sha256": "2532a0af7ed5411d7e6cafb5a60b3ccbd512356dbfaf30867d8df9a472585cac"
+     "sha256": "e03bb383b6aed8c16c8f8112084c3046536778c644bda4e33736dd9499276c5b"
     },
     {
      "title": "Squash",
@@ -1252,7 +1252,7 @@
      "version": "0.24 (31 Oct 1994)",
      "kind": "module",
      "bytes": 7204,
-     "sha256": "df065a313f82f6ea6569557c6dd30c6feaffc514e1baede9945f15a4e5d34b7a"
+     "sha256": "c8ed80f6945c1a8eb8b0c651ddf1ea611db41e9c74409da1f9115a422d70aa96"
     },
     {
      "title": "DOSFS",
@@ -1260,13 +1260,13 @@
      "version": "0.62 (28 Oct 2026)",
      "kind": "module",
      "bytes": 49136,
-     "sha256": "6e7fd9f3a72f97c1f1a56b164481451a3bc5d4d20273dec95f1d85a51683b36c"
+     "sha256": "fbe97600303b020e19a56359f093de4e235a5df6f64e57ff26da96af0f8e51f3"
     }
    ]
   },
   {
    "name": "Extras floppy",
-   "sha256": "be13d01d9da20fbe953796db097363451f8ff52b6baaf0b88d9269db8f40b8b7",
+   "sha256": "195e329b5d93a9a88c87549ddadb19fad87584d57f1ac559e890522ef08185a7",
    "bytes": 819200,
    "components": [
     {
@@ -1328,8 +1328,8 @@
      "source": "DOSFS",
      "version": "0.62 (27 Oct 2026)",
      "kind": "module",
-     "bytes": 50992,
-     "sha256": "6dc485d83503d3bc26ebd0b2a1f1ff81c5e4700feb653d341e5a5c987406ecad",
+     "bytes": 50484,
+     "sha256": "a2e03025cfb04440f631b095e5fe23dc727798b79d0dd6d8cff1aa9bd44ebe50",
      "path": "DOSFS"
     },
     {
@@ -1356,8 +1356,8 @@
      "version": "–",
      "kind": "files",
      "files": 5,
-     "bytes": 3204,
-     "sha256": "6284f8099307984fdf89e6b3484af971c97a706c2106638cc7d05718bf6ccdf9"
+     "bytes": 3586,
+     "sha256": "a208446e86e60bae98ccad95cb06c54f113918921867be9e41153ef193a47c71"
     },
     {
      "title": "!System",
@@ -1365,8 +1365,8 @@
      "version": "–",
      "kind": "files",
      "files": 5,
-     "bytes": 3298,
-     "sha256": "438deb7b7345fb06e9729b960211d4c09a5c1c77026fe977c924ed4a69b65cfd"
+     "bytes": 3567,
+     "sha256": "9c75d285a751e776d3f7ea148ae362156fced8cd762a82a84ed08d38b42464f4"
     },
     {
      "title": "Printer definitions",
